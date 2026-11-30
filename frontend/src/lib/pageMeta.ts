@@ -111,7 +111,7 @@ export const AI_QA: ReadonlyArray<{ q: string; a: string }> = [
       "The free Growth Score uses available public business data and website checks to produce a snapshot and recommended fixes. The form takes about one minute; phone is required and email is optional. Your report opens after successful checks. Missing data is labeled. Missed calls, response times, AI recommendations and revenue need separate verification.",
   },
   {
-    q: 'What areas does Lola serve?',
+    q: 'What areas does Coach Ty Leads serve?',
     a:
       'Tampa Bay and the surrounding Florida markets — Tampa, St. Petersburg, Clearwater, Brandon, Palm Harbor and Sarasota, plus the service areas around them. Coach Ty Leads takes one client per trade, per agreed territory, so a business and its direct local competitor are never both clients.',
   },
@@ -122,7 +122,7 @@ export const AI_QA: ReadonlyArray<{ q: string; a: string }> = [
  */
 export const BRAND_QA: ReadonlyArray<{ q: string; a: string }> = [
   {
-    q: 'What kinds of businesses does Lola work with?',
+    q: 'What kinds of businesses does Coach Ty Leads work with?',
     a: 'Local service businesses of all kinds — pressure washing, plumbing, HVAC, roofing, pool care, cleaning, and other local trades. If your next customer is searching Google or asking ChatGPT for a business near them, Coach Ty Leads helps them find you.',
   },
   {
@@ -134,7 +134,7 @@ export const BRAND_QA: ReadonlyArray<{ q: string; a: string }> = [
     a: "No — and we won't pretend to. Whether a click becomes a job depends on your competition, your reviews, how fast you answer, and market conditions. We guarantee the implementation, not the outcome: the agreed launch scope gets completed, or we keep working at no extra management charge until it's done.",
   },
   {
-    q: 'Does Lola help me show up in ChatGPT and AI search, not just Google?',
+    q: 'Does Coach Ty Leads help me show up in ChatGPT and AI search, not just Google?',
     a: "Yes — that's the whole point. Coach Ty Leads optimizes for both traditional Google local results and AI search (ChatGPT, Perplexity, Gemini, Google AI Overviews), because that's increasingly where buyers ask for a recommendation.",
   },
   {
@@ -142,11 +142,11 @@ export const BRAND_QA: ReadonlyArray<{ q: string; a: string }> = [
     a: `Because you're not paying for an office, an account manager, or a sales team — Ty does the work himself. The Local Growth System is ${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}, with a website built in. A $5,000/month agency retainer is $60,000 in year one, usually on a 12-month contract. Compare each provider’s written scope; these are fee examples, not equivalent-service claims.`,
   },
   {
-    q: 'Who is behind Lola?',
-    a: `${FOUNDER.fullName} — "${FOUNDER.knownAs}" — based in St. Petersburg and serving all of Tampa Bay. He's a group strength & conditioning coach and a full-time GM who trains for HYROX, and he built the Lola Local Growth System to fix the local visibility of his father's real business, Sandbar Soft Wash. He now runs that same system for other local service businesses, does the work himself, and answers his own phone.`,
+    q: 'Who is behind Coach Ty Leads?',
+    a: `${FOUNDER.fullName} — "${FOUNDER.knownAs}" — based in St. Petersburg and serving all of Tampa Bay. He's a group strength & conditioning coach and a full-time GM who trains for HYROX, and he built the Coach Ty Leads system to fix the local visibility of his father's real business, Sandbar Soft Wash. He now runs that same system for other local service businesses, does the work himself, and answers his own phone.`,
   },
   {
-    q: 'Why is it called Lola?',
+    q: 'Why is the dashboard called Lola?',
     a: "Lola is Ty's dog — born in 2018, and the reason the whole thing exists. The goal behind the business is simple: help enough local businesses win to buy her the backyard she deserves. When you win, so does she.",
   },
 ];
@@ -172,7 +172,7 @@ export const HOME_QA = [
 export const SCORE_QA = pick(AI_QA, [
   'What is a Growth Score?',
   'How do I get my business found on Google and AI search?',
-  'What areas does Lola serve?',
+  'What areas does Coach Ty Leads serve?',
 ]);
 
 /**
@@ -296,7 +296,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   '/case-studies/sandbar': {
     title: 'Sandbar Soft Wash — Local SEO Case Study',
     description:
-      'How the Lola Local Growth System rebuilt local visibility for a Palm Harbor pressure-washing business, tracked in the open on a live public dashboard.',
+      'How the Lola Local Growth System rebuilt local visibility for a Holiday, FL pressure-washing business, tracked in the open on a live public dashboard.',
     path: '/case-studies/sandbar',
     breadcrumb: [
       { name: 'Case Studies', path: '/case-studies' },

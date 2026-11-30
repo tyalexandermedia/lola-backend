@@ -33,12 +33,12 @@ export default function SandbarCaseStudy() {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: 'Sandbar Soft Wash — Local Visibility Case Study',
-        description: 'How Lola rebuilt local visibility for Sandbar Soft Wash in Palm Harbor, FL — tracked in the open on a live public dashboard.',
+        description: 'How Lola rebuilt local visibility for Sandbar Soft Wash in Holiday, FL — tracked in the open on a live public dashboard.',
         author: { '@type': 'Person', '@id': 'https://tyalexandermedia.com#person' },
         publisher: { '@id': `${SITE_ORIGIN}/#business` },
         about: 'Sandbar Soft Wash',
         mentions: [
-          { '@type': 'LocalBusiness', name: 'Sandbar Soft Wash', url: 'https://www.sandbarsoftwash.com', address: { '@type': 'PostalAddress', addressLocality: 'Palm Harbor', addressRegion: 'FL', addressCountry: 'US' } },
+          { '@type': 'LocalBusiness', name: 'Sandbar Soft Wash', url: 'https://www.sandbarsoftwash.com', address: { '@type': 'PostalAddress', addressLocality: 'Holiday', addressRegion: 'FL', addressCountry: 'US' } },
         ],
         url: `${SITE_ORIGIN}/case-studies/sandbar`,
         inLanguage: 'en-US',
@@ -84,7 +84,7 @@ export default function SandbarCaseStudy() {
         />
 
         <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">
-          Case Study · Palm Harbor, FL · Pressure Washing
+          Case Study · Holiday, FL · Pressure Washing
         </p>
         <h1
           className="mt-4 font-bold leading-[1.05] tracking-[-0.02em] text-white"
@@ -98,7 +98,7 @@ export default function SandbarCaseStudy() {
         </h1>
         <p className="mt-5 max-w-[720px] text-[16px] leading-[1.6] text-ink-2 sm:text-[18px]">
           The original proof story. Lola was built to fix Sandbar — Coach Ty&apos;s father&apos;s
-          15+ year master-certified pressure-washing business in Palm Harbor, FL. Great
+          15+ year pressure-washing business in Holiday, FL, Trident Master Certified for pavers. Great
           work, dialed crew, near-invisible on Google. Here&apos;s what the playbook actually
           did. See the live site at{' '}
           <a href="https://www.sandbarsoftwash.com" target="_blank" rel="noreferrer" className="text-gold underline-offset-2 hover:underline">sandbarsoftwash.com</a>.
@@ -144,7 +144,7 @@ export default function SandbarCaseStudy() {
               Who they are
             </p>
             <ul className="mt-3 flex flex-col gap-2.5 text-[14px] leading-[1.55] text-ink-2 sm:text-[15px]">
-              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Family-owned soft wash + pressure washing operation in Palm Harbor, FL</span></li>
+              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Family-owned soft wash + pressure washing operation in Holiday, FL</span></li>
               <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Master certified · eco-friendly chemicals · fully insured</span></li>
               <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Coach Ty&apos;s father&apos;s real business — the reason Lola exists</span></li>
               <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Service area covers 20+ cities across Tampa Bay + Pinellas County</span></li>
@@ -360,7 +360,7 @@ export default function SandbarCaseStudy() {
 
       <div className="mt-12 pb-10 text-center text-[12px] leading-[1.6] text-ink-4 sm:mt-16">
         <p>Ty Alexander Media · Tampa Bay</p>
-        <p className="mt-1">© 2026 · Built with Lola 🐾</p>
+        <p className="mt-1">© 2026 · Coach Ty Leads · Tampa Bay</p>
       </div>
     </main>
   );

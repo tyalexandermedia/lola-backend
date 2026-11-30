@@ -1190,7 +1190,7 @@ function ResultsFooter({ audit, cta }: { audit: AuditResult; cta: ResultsCta }) 
       {/* SECTION 3 — Minimal footer */}
       <div className="mx-auto mt-14 max-w-[640px] pb-10 text-center text-[12px] leading-[1.6] text-ink-4 sm:mt-20 sm:pb-14">
         <p>Ty Alexander Media · Tampa Bay</p>
-        <p className="mt-1">© 2026 · Built with Lola 🐾</p>
+        <p className="mt-1">© 2026 · Coach Ty Leads · Tampa Bay</p>
       </div>
     </footer>
   );

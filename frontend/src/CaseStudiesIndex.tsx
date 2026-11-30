@@ -41,7 +41,7 @@ export default function CaseStudiesIndex() {
             '@type': 'ListItem',
             position: 1,
             url: `${SITE_ORIGIN}/case-studies/sandbar`,
-            name: 'Sandbar Soft Wash — Palm Harbor, FL',
+            name: 'Sandbar Soft Wash — Holiday, FL',
           },
         ],
       },

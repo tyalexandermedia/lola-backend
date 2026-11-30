@@ -879,7 +879,7 @@ export default function VsPage({ slug }: { slug: string }) {
       {/* Footer */}
       <div className="mt-12 pb-10 text-center text-[12px] leading-[1.6] text-ink-4 sm:mt-16">
         <p>Ty Alexander Media · Tampa Bay</p>
-        <p className="mt-1">© 2026 · Built with Lola 🐾</p>
+        <p className="mt-1">© 2026 · Coach Ty Leads · Tampa Bay</p>
       </div>
     </main>
   );

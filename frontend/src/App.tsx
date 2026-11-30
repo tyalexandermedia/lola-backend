@@ -409,7 +409,7 @@ function SiteFooter({ route }: { route: Route }) {
           website included, "see pricing") was the fourth time the page said
           it, one thumb-width above a sticky bar that says it permanently. */}
       <div className="mx-auto mt-6 max-w-[1120px] border-t border-white/[0.04] px-5 pt-4 text-center text-[11px] leading-[1.6] text-ink-4 sm:px-6">
-        <p>© 2026 Ty Alexander Traufield · Ty Alexander Media · Built with Lola 🐾</p>
+        <p>© 2026 Ty Alexander Traufield · Coach Ty Leads · Tampa Bay</p>
       </div>
     </footer>
   );

@@ -42,7 +42,7 @@ import { FOUNDER, LOLA_TURNS } from './lib/lola';
 import AnswerBlock from './AnswerBlock';
 import PawMark from './PawMark';
 import { HOME_QA } from './lib/pageMeta';
-import { PLAN, PLAN_GROWTH, GUARANTEE, GROWTH_SCORE_CHECKS, MONTHLY_AT_A_GLANCE, EXCLUSIVITY, trialLine } from './lib/pricing';
+import { PLAN, PLAN_GROWTH, GUARANTEE, EXCLUSIVITY } from './lib/pricing';
 import { startHref } from './lib/checkout';
 import { track } from './analytics';
 import Vsl from './Vsl';
@@ -81,15 +81,6 @@ const GOLD_CTA =
   'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_10px_30px_rgba(212,175,55,0.44)] ' +
   'active:scale-[0.99]';
 
-const SAMPLE_SCORE = 62;
-// Values line up with the six canonical dimensions (single source of truth).
-// The two lows — AI Visibility, Revenue Tracking — are the leaks Lola closes.
-const SAMPLE_VALUES = [55, 60, 65, 65, 60, 70, 60];
-const SAMPLE_DIMENSIONS = GROWTH_SCORE_CHECKS.map((name, i) => ({
-  name,
-  value: SAMPLE_VALUES[i] ?? 50,
-}));
-
 export default function Homepage() {
   usePageMeta('/');
   useReveal();
@@ -104,6 +95,7 @@ export default function Homepage() {
       {/* Ty leads. He IS the differentiator, and a contractor deciding whether
           to keep reading is deciding about a person, not an argument. The
           analysis follows once they know who's talking. */}
+      <HowItWorks />
       <StorySection />
       <ProblemSection />
       {/* Problem, then exactly what lands about it — each feature as a picture
@@ -127,82 +119,52 @@ export default function Homepage() {
 function Hero() {
   return (
     <section className="relative pt-0 sm:pt-4">
-      {/* Soft bloom behind the headline. The hero was flat black — correct as a
-          palette, but with no imagery on a phone it read as a document rather
-          than a designed page. Clipped by overflow so it can't widen the
-          viewport, and purely decorative. */}
+      {/* Soft bloom behind the headline. Decorative, clipped by overflow. */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[520px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.13)_0%,transparent_62%)] blur-2xl sm:left-1/3"
       />
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-14">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
         {/* LEFT — the statement */}
         <div className="animate-slide-up">
-          {/* A byline, not a label. Every competitor's hero opens with a
-              category tag; this opens with a face and a name, which is the one
-              thing none of them can copy. Doubles as the photography the design
-              notes ask for, on the screen that had none. */}
+          {/* A byline, not a category tag: a face and a name. */}
           <div className="flex items-center gap-3">
             <img
               src="/images/ty-lola-avatar.jpg"
-              alt="Ty Alexander Traufield with his dog Lola"
+              alt="Coach Ty Alexander Traufield"
               width={96}
               height={96}
-              // eager + high priority: it sits above the fold and is the first
-              // thing a visitor sees, so it must not lazy-load into place.
               loading="eager"
-              // object-position tuned to the figures, not the frame. This is a
-              // wide beach photo where Ty and Lola sit around 52% down; the
-              // default centre crop filled the circle with sky. It reads as a
-              // man and a dog at sunset rather than a face — the right warm
-              // signal from the only photo that exists, but a real headshot
-              // would be materially better here.
-              className="h-11 w-11 shrink-0 rounded-full border border-gold/40 object-cover [object-position:center_52%]"
+              className="h-11 w-11 shrink-0 rounded-full border border-gold/40 object-cover"
             />
             <span className="min-w-0">
               <span className="block text-[13.5px] font-semibold leading-tight text-ink">
-                {FOUNDER.knownAs} — I do the work myself
+                {FOUNDER.knownAs} · I build it and run it myself
               </span>
               <span className="block text-[11px] uppercase tracking-[0.1em] text-gold">
-                Local SEO + lead systems · Tampa Bay
+                Coach Ty Leads · Tampa Bay contractors
               </span>
             </span>
           </div>
 
-          {/* text-balance stops the last line orphaning a word ("up?") when the
-              display face falls back to a wider system font. */}
-          {/* 30px / 1.03 on phones (was 34 / 1.05) and mt-3 gaps down this
-              column. Measured against a real iPhone: Safari's chrome leaves
-              ~651pt visible, the sticky bar takes the bottom 76, and the value
-              card's price row sat under it — the first screen ended without
-              the price. The card's bottom must clear ~570px on a 390-wide
-              phone; re-measure before adding anything above it. */}
-          <h1 className="mt-3 text-balance font-display text-[30px] font-bold leading-[1.03] tracking-[-0.03em] text-ink sm:text-[52px] lg:text-[60px]">
-            More calls from Google.
-            <span className="mt-2 block text-gold">Every lead answered in seconds.</span>
+          {/* Leads with the one thing contractors buy: the site that prices the
+              job. That's the Sandbar system shown on the right, so the headline
+              and the picture make the same promise. */}
+          <h1 className="mt-3 text-balance font-display text-[30px] font-bold leading-[1.03] tracking-[-0.03em] text-ink sm:text-[52px] lg:text-[58px]">
+            Your website quotes the job.
+            <span className="mt-2 block text-gold">You show up and do it.</span>
           </h1>
 
-          {/* ONE line, not four.
-              This used to open with "Every day, customers pick a competitor from
-              a Google or AI result you never knew existed" — four lines of setup
-              that pushed the button off a phone screen, and that ProblemSection
-              already makes better two scrolls down. The headline is the punch;
-              this only has to land the promise and get out of the way. */}
           <p className="mt-3 max-w-[520px] text-[16px] leading-[1.5] text-ink-2 sm:mt-5 sm:text-[18px]">
             <span className="font-semibold text-ink">For Tampa Bay home-service contractors.</span>{' '}
-            I build your site, your Google profile and your follow-up, then run it for {PLAN.price} a month.
+            I build your instant-quote website, your Google profile and your follow-up, then run all of it every month.
           </p>
 
-          {/* MOBILE-ONLY primary CTA. Most visitors are on a phone, and with
-              the value card + note above the buttons, the free-score button
-              landed just below the first screen. Putting it directly under the
-              subhead keeps the one tap that matters inside the fold; the card
-              still follows for anyone who scrolls. Desktop keeps the original
-              order (card, then buttons) below — this is hidden there. */}
+          {/* MOBILE primary CTA, directly under the subhead so it sits in the first screen. */}
           <a
             href="/growth-score"
             onClick={() => { try { track('home_cta_click', { location: 'hero_mobile', cta: 'growth_score' }); } catch { /* noop */ } }}
-            className={`${GOLD_CTA} mt-3 w-full px-6 py-3 sm:hidden`}
+            className={`${GOLD_CTA} mt-4 w-full px-6 py-3 sm:hidden`}
           >
             Run my free Growth Score
             <span aria-hidden>→</span>
@@ -215,39 +177,8 @@ function Hero() {
             Or book a free 20-minute call
           </a>
 
-          {/* VALUE ANCHOR, not a sentence.
-              As prose, "included free ... most shops charge $3,000+" made the
-              reader do the arithmetic themselves, and most won't. Struck price
-              beside "Included" does it for them in one glance — the $397 lands
-              against $3,000, not against nothing. Same claim, no new promises. */}
-          <div className="mt-3 max-w-[440px] overflow-hidden rounded-xl border border-gold/30 bg-surface shadow-lift sm:mt-5">
-            <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-4 py-2.5 sm:py-3">
-              <span className="text-[14.5px] font-semibold text-ink">Your website, designed &amp; built</span>
-              <span className="flex shrink-0 items-baseline gap-2">
-                <span className="text-[13px] text-ink-4 line-through">$3,000+</span>
-                <span className="rounded-full border border-gold/40 bg-gold/[0.12] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-gold">
-                  from $497 setup
-                </span>
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-3 px-4 py-2.5 sm:py-3">
-              <span className="text-[14.5px] text-ink-2">Then the full system, monthly</span>
-              <span className="shrink-0 text-[17px] font-bold text-ink">
-                {PLAN.price}<span className="text-[13px] font-semibold text-ink-3">{PLAN.period}</span>
-              </span>
-            </div>
-          </div>
-          {/* The one-time launch fee builds the site + foundation; the struck
-              $3,000+ is what a comparable custom site costs elsewhere. */}
-          <p className="mt-2.5 text-[13px] leading-[1.5] text-ink-3">
-            A one-time setup from $497 builds it — most shops charge $3,000+ for the website alone.
-          </p>
-
-          {/* Desktop-only now: on mobile the same free-score button already sits
-              under the subhead (above the value card), so rendering it again
-              here put the same ask twice on one phone screen. flex-wrap guards
-              the shrink-0 buttons at narrow desktop widths. */}
-          <div className="mt-6 hidden gap-3 sm:flex sm:flex-row sm:flex-wrap sm:items-center">
+          {/* Desktop CTAs */}
+          <div className="mt-7 hidden gap-3 sm:flex sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href="/growth-score"
               onClick={() => { try { track('home_cta_click', { location: 'hero_desktop', cta: 'growth_score' }); } catch { /* noop */ } }}
@@ -259,312 +190,137 @@ function Hero() {
             <a
               href="/book"
               onClick={() => { try { track('home_cta_click', { location: 'hero_desktop', cta: 'book' }); } catch { /* noop */ } }}
-              // Hidden on mobile: the sticky bar carries "START — $397/MO"
-              // permanently at the bottom of the screen, so this rendered the
-              // same ask twice within one thumb-reach — and the lower copy was
-              // clipped by the bar duplicating it.
               className="hidden min-h-[56px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-gold/35 px-5 py-3 text-[14px] font-semibold text-gold transition-colors hover:border-gold/70 hover:bg-gold/[0.08] sm:inline-flex"
             >
               Book a free 20-minute call
             </a>
           </div>
 
-          {/* "No setup fee" was here too — it now sits directly above the
-              buttons, and saying it twice in 60px of screen reads as filler. */}
-          {/* The only honest urgency here. No counter — "3 spots left in Tampa"
-              converts better and is invented, which is the exact thing this
-              business is positioned against. */}
-          {/* "Free Growth Score · one-minute form" was here too — the button directly
-              above already says it, so the line is the one thing the button
-              doesn't: the promise. */}
-          <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-ink-3">
-            {trialLine() && <span className="text-ok">{trialLine()}</span>}
-            {trialLine() && <span aria-hidden className="text-ink-4">/</span>}
-            <span className="text-gold">We finish the launch scope we agree on — in writing</span>
+          {/* ONE price line. The page used to show the price in two cards side by
+              side; a clear number said once reads as confidence. */}
+          <p className="mt-4 text-[14px] leading-[1.5] text-ink-2">
+            <span className="font-semibold text-ink">{PLAN.price}{PLAN.period}</span>
+            {' '}· one-time setup from {PLAN_GROWTH.oneTime.amount} · 90 days, then month-to-month
           </p>
 
-          {/* PROOF ABOVE THE FOLD.
-              The hero had none — nothing said anyone else trusts this. Every
-              line here is checkable, which is the only kind worth putting in a
-              hero: the dashboard opens with no login, the Google listing is
-              real, and "Ty does the work" is the offer itself. Deliberately no
-              star rating or client count — D-014 holds those until there are
-              receipts, and an invented one would undo the rest of the page. */}
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.07] pt-5 text-[12.5px] text-ink-3">
-            {/* Real, counted proof — see SANDBAR_RESULT in ProofSection. */}
+          {/* Proof strip: every line checkable. */}
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-white/[0.07] pt-4 text-[12.5px] text-ink-3">
             <a
               href="#sandbar-results"
-              // min-h-[44px]: measured 20px tall on a 390px viewport — a
-              // text-size link is not a tap target.
               className="inline-flex min-h-[44px] items-center gap-1.5 underline decoration-white/20 underline-offset-4 transition hover:text-gold hover:decoration-gold"
             >
               <span aria-hidden className="text-ok">●</span>
-              Sandbar Soft Wash: 6 paid jobs, $5,062, booked through the new site
+              Sandbar Soft Wash: 6 paid jobs, $5,062
             </a>
-            <span className="inline-flex items-center gap-1.5" title={EXCLUSIVITY.why}>
+            <span className="inline-flex min-h-[44px] items-center gap-1.5" title={EXCLUSIVITY.why}>
               <span aria-hidden className="text-ok">✓</span>
               {EXCLUSIVITY.short}
             </span>
-            {/* The split the rest of the app already uses — ClientReport says
-                "Lola is set up and watching", AuditFlow says "Lola is on it" —
-                said once where a stranger can see it. Three beats: the system
-                never stops, the founder does the work, and you can reach him.
-                Ty is named SECOND on purpose. Leading with the software reads
-                as "a bot does your SEO", which is the exact fear this line
-                exists to kill; leading with the watching and landing on the
-                human inverts it.
-
-                It's an sms: link, so the claim is its own proof — tapping it
-                opens a text to Ty rather than asking you to trust the sentence.
-                Only the tail is underlined; the whole chip is the target. */}
             <a
               href={`sms:${FOUNDER.phone}?&body=${encodeURIComponent('Hi Ty — quick question about Coach Ty Leads.')}`}
-              className="group inline-flex min-h-[44px] items-center gap-1.5 py-0.5 transition hover:text-gold"
+              className="group inline-flex min-h-[44px] items-center gap-1.5 transition hover:text-gold"
             >
               <span aria-hidden className="text-ok">✓</span>
-              Lola watches 24/7. Ty does the work.{' '}
+              No account manager.{' '}
               <span className="underline decoration-white/25 underline-offset-4 group-hover:decoration-gold">
-                You text him.
+                Text Ty directly.
               </span>
             </a>
           </div>
         </div>
 
-        {/* RIGHT — the report card */}
-        <div className="animate-slide-up lg:pt-3">
-          <ReportCard />
+        {/* RIGHT — the real system */}
+        <div className="animate-slide-up">
+          <SystemShot />
         </div>
       </div>
 
-      {/* Full-bleed hairline under the hero. mt-10, not the section-standard
-          mt-14: the next section brings its own mt-14, and the two stacked to
-          a 112px void on a phone — the widest gap on the page. */}
       <div aria-hidden className="mt-10 h-px w-full bg-gradient-to-r from-gold/40 via-white/10 to-transparent sm:mt-20" />
     </section>
   );
 }
+
 /* ─────────────────────────────────────────────────────────────────────────
-   THE OFFER CARD — what you get, then the proof you can watch it working.
-
-   Was a diagnostic scorecard: it opened on a 99/100 and six graded
-   dimensions. That order asked a contractor to learn what a "Growth Score"
-   is before he could tell what he was buying, and a number he doesn't have
-   context for reads as homework, not as value.
-
-   Now it opens on the single most legible thing in the plan — you miss a
-   call, the caller gets a text back, you keep the job — shown as an actual
-   text bubble rather than described. Everything a contractor already
-   understands goes first; the score and the dashboard follow as proof that
-   the work is visible, which is what a report is FOR.
-
-   Static markup (SSR-safe) so all of it is in the prerendered HTML.
+   THE REAL SYSTEM — a phone showing Sandbar Soft Wash's live site, the one
+   that booked the jobs. Replaces a mocked AI chat and a sample scorecard:
+   a real client's real page beats any illustration. The screenshot is the
+   address step only, so no prices are shown, and the site's own rating
+   line is masked (this page states no ratings).
    ───────────────────────────────────────────────────────────────────────── */
-function ReportCard() {
-  const grade = SAMPLE_SCORE >= 95 ? 'A+' : SAMPLE_SCORE >= 80 ? 'B' : SAMPLE_SCORE >= 60 ? 'C+' : 'D';
-  // The whole list runs as the checklist. It used to be sliced — the first
-  // entry was promoted into the hook and `rest` filled the list — but the hook
-  // is AI visibility now, which is not one of these lines. Slicing here would
-  // silently drop missed-call text-back off the card entirely.
-
+function SystemShot() {
   return (
-    // PHONES SEE ONLY THE HOOK. Below the desktop breakpoint this card stacks
-    // under the hero copy, and everything in it after the AI-answer panel is
-    // said again further down the same page: the checklist is the feature
-    // grid, the website row is the value card, the score bars are the proof
-    // section, and both buttons live in the sticky bar. On a phone that made
-    // the hero alone 2.4 screens tall before the letter even started. The
-    // AI answer is the one visual nothing else on the page shows, so it stays;
-    // the rest is desktop-only, where the card sits beside the copy and has
-    // the room to be a full report. All of it is still in the prerendered HTML.
-    <figure className="relative overflow-hidden lg:rounded-xl lg:border lg:border-gold/25 lg:bg-surface lg:shadow-lift">
-      {/* header band — names the offer and the price, not a product feature */}
-      <div className="hidden items-center justify-between border-b border-white/10 bg-surface-2 px-5 py-3 lg:flex">
-        <span className="text-[10px] uppercase tracking-[0.08em] text-gold">
-          🐾 Lola · What you get
-        </span>
-        <span className="text-[11px] font-bold text-ink">
-          {PLAN.price}
-          <span className="text-[10px] font-semibold text-ink-3">{PLAN.period}</span>
-        </span>
+    <figure className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px]">
+      <div className="relative overflow-hidden rounded-[34px] border-[7px] border-[#16171B] bg-[#16171B] shadow-[0_30px_70px_-20px_rgba(20,20,30,0.45)]">
+        <img
+          src="/images/sandbar-live-site.webp"
+          alt="Sandbar Soft Wash's live website on a phone: enter your property address, see your instant price"
+          width={488}
+          height={820}
+          loading="eager"
+          className="block aspect-[488/640] w-full rounded-[26px] object-cover object-top"
+        />
       </div>
-
-      <div className="lg:px-6 lg:py-5">
-        {/* ── THE HOOK: the AI answer, shown rather than described ──
-            This led with missed-call text-back, which is the most visceral
-            line in the plan but the wrong one to headline. Two reasons it
-            moved down to the checklist:
-
-              1. It is dormant until Twilio is configured, so the first thing
-                 a visitor read was the one promise the backend could not yet
-                 keep.
-              2. It is Podium's core product. Leading on it puts Lola on a
-                 competitor's ground, and every /vs page argues the opposite.
-
-            AI visibility is the inverse on both counts: the tracker runs
-            Claude and ChatGPT today with nothing left to configure, and none
-            of the six competitors in /vs offer it at all. It is also what the
-            h1 already asks — "your next customer already searched for you,
-            did you show up?" — so the card now answers the headline instead
-            of changing the subject.
-
-            Rendered as a chat exchange for the same reason the SMS was a
-            bubble: the reader recognises the shape before reading a word. */}
-        <div className="rounded-lg border border-ok/25 bg-ok/[0.05] p-4">
-          <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.08em] text-ok">
-            <span aria-hidden>✦</span> Improve your AI search visibility
-          </p>
-          <p className="mt-2 text-[14px] font-semibold leading-[1.5] text-ink">
-            Some customers ask AI tools for local recommendations.
-          </p>
-
-          <div className="mt-3 space-y-2">
-            {/* what they type */}
-            <div className="flex justify-end">
-              <div className="max-w-[86%] rounded-2xl rounded-br-sm bg-[#3A62B8] px-3.5 py-2.5">
-                {/* Literal white, not text-white: the light theme remaps the
-                    text-white utility to ink, which put dark text on this
-                    blue at ~3:1. White on #3A62B8 is 5.9:1. */}
-                <p className="text-[12.5px] leading-[1.45] text-[#FFFFFF]">
-                  who&apos;s the best soft wash company in Dunedin?
-                </p>
-              </div>
-            </div>
-            {/* what comes back */}
-            <div className="flex justify-start">
-              <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-white/[0.09] bg-[#17181C] px-3.5 py-2.5">
-                <p className="text-[12.5px] leading-[1.5] text-ink-2">
-                  <span aria-hidden className="mr-1.5 text-ok">✦</span>
-                  I&apos;d start with{' '}
-                  <span className="font-semibold text-ink">[Your Company]</span> — strong
-                  reviews and they cover Dunedin.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <p className="mt-3 text-[12.5px] leading-[1.5] text-ink-3">
-            Example answer. No one can guarantee placement, so we report what actually shows up.
-          </p>
-        </div>
-
-        {/* Desktop only from here down — see the note on the <figure>. */}
-        <div className="hidden lg:block">
-        {/* ── the rest of the monthly, as a plain checklist ── */}
-        <p className="mt-5 text-[10px] uppercase tracking-[0.08em] text-gold">
-          Every month, you also get
+      {/* Proof chip, pinned over the phone. */}
+      <div className="absolute -bottom-5 left-1/2 w-[88%] -translate-x-1/2 rounded-xl border border-gold/40 bg-surface px-4 py-3 text-center shadow-lift">
+        <p className="font-display text-[20px] font-bold leading-tight text-ink">
+          6 paid jobs · <span className="text-gold">$5,062</span>
         </p>
-        <ul className="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-2">
-          {MONTHLY_AT_A_GLANCE.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-1.5 text-[12px] leading-[1.45] text-ink-2"
-            >
-              <span aria-hidden className="mt-[2px] shrink-0 text-[10px] text-ok">✓</span>
-              {item}
-            </li>
-          ))}
-        </ul>
-
-        {/* The struck price is what makes $397 land. It lived only in the left
-            column, so the card listing everything you get never showed the one
-            number that reframes the price. */}
-        <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-gold/25 bg-gold/[0.05] px-3.5 py-3">
-          <span className="text-[12.5px] leading-[1.4] text-ink-2">
-            <span aria-hidden className="mr-1.5">🌐</span>
-            Your website, designed &amp; built
-          </span>
-          <span className="flex shrink-0 items-baseline gap-2">
-            <span className="text-[12px] text-ink-4 line-through">$3,000+</span>
-            <span className="rounded-full border border-gold/40 bg-gold/[0.12] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.05em] text-gold">
-              from $497 setup
-            </span>
-          </span>
-        </div>
-
-        {/* ── THE PROOF: the score, demoted to where it belongs ──
-            Same 99 and the same six dimensions, but after the offer instead of
-            in front of it, and compressed. Its job here is "you can check my
-            work", not "here is a number to interpret". */}
-        <div className="mt-5 border-t border-white/10 pt-4">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.08em] text-gold">
-                Sample scorecard
-              </p>
-              <p className="mt-1.5 text-[12.5px] leading-[1.5] text-ink-2">
-                Your report identifies available checks and missing evidence.
-              </p>
-            </div>
-            <div className="shrink-0 text-right">
-              <p className="font-display text-[34px] font-bold leading-none tracking-[-0.03em] text-ok">
-                {SAMPLE_SCORE}
-                <span className="text-[13px] text-ink-3">/100</span>
-              </p>
-              <p className="text-[10px] uppercase tracking-[0.08em] text-ok">Grade {grade}</p>
-            </div>
-          </div>
-
-          {/* Compact bars — 5px rather than 7px, tighter rhythm. Same data. */}
-          <div className="mt-3 space-y-1.5">
-            {SAMPLE_DIMENSIONS.map((d) => (
-              <div key={d.name} className="grid grid-cols-[1fr_auto] items-center gap-x-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-[132px] shrink-0 text-[10px] uppercase tracking-[0.08em] text-ink-3">
-                    {d.name}
-                  </span>
-                  <span className="h-[5px] flex-1 overflow-hidden rounded-full bg-white/[0.06]">
-                    <span
-                      className="block h-full rounded-full bg-ok/60"
-                      style={{ width: `${d.value}%` }}
-                    />
-                  </span>
-                </div>
-                <span className="font-mono text-[10.5px] tabular-nums text-ok/75">
-                  {String(d.value).padStart(2, '0')}
-                </span>
-              </div>
-            ))}
-          </div>
-          <p className="mt-2.5 text-[11px] text-ink-3">
-            Sample only. Yours takes about a minute.
-          </p>
-        </div>
-
-        {/* BUY, right here. The card spends its whole height explaining what
-            $397 gets you and then offered no way to take it — the reader who
-            was convinced by it had to go hunting. Primary is the purchase;
-            the free score stays underneath for anyone not ready. */}
-        <a href={START} className={`${GOLD_CTA} mt-5 w-full px-6 py-3`}>
-          Start — {PLAN.price}{PLAN.period}
-          <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-        </a>
-        <p className="mt-2 text-center text-[11.5px] leading-[1.45] text-ink-3">
-          One-time setup from $497 · month-to-month after the first 90 days
+        <p className="mt-0.5 text-[11px] uppercase tracking-[0.08em] text-ink-3">
+          Sandbar Soft Wash · Sep 29 to Oct 27
         </p>
-
-        {/* Softer second path, 44px min height. */}
-        <a
-          href="/growth-score"
-          className="group mt-3 flex min-h-[44px] items-center gap-2 rounded-lg border border-white/[0.12] px-3 py-2.5 transition-colors hover:border-gold/60 hover:bg-gold/[0.08]"
-        >
-          <p className="flex-1 text-[13px] leading-[1.45] text-ink-2">
-            <span className="font-semibold text-ink">See your own score first</span> — free, 60
-            seconds to complete. Contact details required; no account needed.
-          </p>
-          <span
-            aria-hidden
-            className="shrink-0 text-[13px] text-gold transition-transform group-hover:translate-x-0.5"
-          >
-            →
-          </span>
-        </a>
-        </div>
       </div>
-
-      <figcaption className="hidden border-t border-white/10 bg-surface-2 px-5 py-2.5 text-center text-[10px] uppercase tracking-[0.08em] text-ink-3 lg:block">
-        🛡️ {GUARANTEE.short}
+      <figcaption className="mt-10 text-center text-[12.5px] leading-[1.5] text-ink-3">
+        The live site I built and run for Sandbar: address in, instant price out, follow-up handled.
       </figcaption>
     </figure>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   HOW IT WORKS — three plain steps, no invented timelines.
+   ───────────────────────────────────────────────────────────────────────── */
+const STEPS: ReadonlyArray<{ title: string; body: string }> = [
+  {
+    title: 'Run your free Growth Score',
+    body: 'About a minute. You see where your site, Google profile and follow-up are leaking calls.',
+  },
+  {
+    title: 'Talk it through with me',
+    body: 'A free 20-minute call. We agree the launch scope in writing: your site, your quote flow, your Google profile.',
+  },
+  {
+    title: 'I build it, then run it',
+    body: 'One setup, then every month I keep the site, the profile and the follow-up working, and you see what came in.',
+  },
+];
+
+function HowItWorks() {
+  return (
+    <section className="mt-14 sm:mt-20">
+      <SectionHead kicker="How it works" />
+      <h2 className="mt-8 max-w-[760px] font-display text-[30px] font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-[40px]">
+        Three steps. You only do the first two.
+      </h2>
+      <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {STEPS.map((s, i) => (
+          <li key={s.title} className="rounded-xl border border-white/10 bg-surface p-6">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold/50 bg-gold/[0.1] font-display text-[16px] font-bold text-gold">
+              {i + 1}
+            </span>
+            <p className="mt-4 text-[18px] font-semibold leading-[1.3] text-ink">{s.title}</p>
+            <p className="mt-2 text-[15px] leading-[1.6] text-ink-2">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+      <a
+        href="/growth-score"
+        onClick={() => { try { track('home_cta_click', { location: 'how_it_works', cta: 'growth_score' }); } catch { /* noop */ } }}
+        className={`${GOLD_CTA} mt-8 w-full px-6 py-3 sm:w-auto`}
+      >
+        Start with step one, free
+        <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+      </a>
+    </section>
   );
 }
 
@@ -622,7 +378,7 @@ function ProblemSection() {
             {GUARANTEE.short}
           </p>
           <p className="mt-3 text-[15px] leading-[1.6] text-ink-2">
-            The commitment covers the agreed work, not a ranking, lead count or AI recommendation.
+            Written into your launch scope before any work starts.
           </p>
           <p className="mt-4 inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-gold/[0.06] px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-gold">
             {GUARANTEE.emoji} {GUARANTEE.title}
@@ -631,13 +387,13 @@ function ProblemSection() {
 
         <div className="bg-surface p-6 sm:p-7">
           <p className="text-[11px] uppercase tracking-[0.08em] text-ink-3">
-            ✗ What I won't fake
+            ✓ What you can check
           </p>
           <p className="mt-4 text-[18px] font-semibold leading-[1.4] text-ink">
-            Specific rankings, lead counts or AI recommendations.
+            Every month: what came in, what changed, what's next.
           </p>
           <p className="mt-3 text-[15px] leading-[1.6] text-ink-2">
-            We improve visibility and follow-up. Results depend on your market, customer demand and how inquiries are handled.
+            No ranking promises. Real leads and real jobs, counted where you can see them.
           </p>
         </div>
       </div>
@@ -763,7 +519,7 @@ function ProofSection() {
         One real client. Real numbers.
       </h2>
       <p className="mt-5 max-w-[680px] text-[16px] leading-[1.65] text-ink-2 sm:text-[17px]">
-        Counted in the client's own CRM, not estimated. No made-up stats on this page.
+        Counted in the client's own CRM, not estimated.
       </p>
 
       <div className="mt-9 grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -804,7 +560,7 @@ function ProofSection() {
             Run it on your own business. Right now, free.
           </p>
           <p className="mt-3 flex-1 text-[15px] leading-[1.6] text-ink-2">
-            Complete the form in about one minute. Your on-screen report shows available website and business checks, missing data, and recommended fixes. Hiring me is a separate decision.
+            About one minute. Your report shows what's working on your site and Google profile, what's missing, and the fixes that matter most.
           </p>
           <span className="mt-5 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.12em] text-ink">
             Get my Growth Score
@@ -812,6 +568,18 @@ function ProofSection() {
           </span>
         </a>
       </div>
+
+      {/* A customer's own words about the system, from Sandbar's public Google
+          reviews. Quoted exactly; no star rating or review count shown. */}
+      <figure className="mt-4 rounded-xl border border-white/10 bg-surface p-6 sm:p-8">
+        <blockquote className="font-display text-[21px] font-semibold leading-[1.4] text-ink sm:text-[26px]">
+          “The price was very reasonable, and his new online quoting system makes Sandbar Soft Wash
+          stand out among its competitors.”
+        </blockquote>
+        <figcaption className="mt-4 text-[13px] text-ink-3">
+          Jay Miller, Sandbar Soft Wash customer · public Google review
+        </figcaption>
+      </figure>
     </section>
   );
 }

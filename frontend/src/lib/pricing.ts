@@ -307,7 +307,7 @@ export const PLAN: Plan = {
     'Call, form and UTM tracking on your Lola dashboard',
     'A direct line to Ty — 1-business-day replies and a monthly strategy call, not an account manager',
   ],
-  terms: 'From $497/month + a one-time setup from $497. 90-day initial term, then month-to-month.',
+  terms: '$497/month + a one-time setup from $497. 90-day initial term, then month-to-month.',
   cta: PLAN_GROWTH.cta,
 };
 
