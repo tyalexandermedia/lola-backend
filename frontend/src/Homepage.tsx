@@ -998,7 +998,7 @@ function OfferSection() {
           <span className="font-display text-[26px] font-bold text-gold">00</span>
           <div>
             <p className="text-[17px] font-semibold text-ink">Free Growth Score · one-minute form</p>
-            <p className="mt-0.5 text-[14px] text-ink-2">Available website and business checks + recommended fixes. About one minute to complete; contact details required, no account needed.</p>
+            <p className="mt-0.5 text-[14px] text-ink-2">See what's working, what's missing and the fixes that matter most. About one minute, no account needed.</p>
           </div>
         </div>
         <span className="inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.1em] text-gold">

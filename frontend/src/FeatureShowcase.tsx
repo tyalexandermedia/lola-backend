@@ -48,7 +48,7 @@ const FEATURES: ReadonlyArray<{ icon: string; headline: string; worth: string; h
     icon: '🤖',
     headline: 'Improve your visibility in AI search.',
     worth: 'Clear information customers can find',
-    how: 'We improve service information and monitor AI mentions. Recommendations depend on the search engine and are not guaranteed.',
+    how: 'Clear, consistent service info across your site and listings, and a monthly check of what ChatGPT and Google's AI say about you.',
   },
   {
     icon: '🌐',
