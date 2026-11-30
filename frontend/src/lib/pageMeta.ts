@@ -279,6 +279,13 @@ export const PAGE_META: Record<string, PageMeta> = {
     path: '/apply',
     breadcrumb: [{ name: 'Get Started', path: '/apply' }],
   },
+  '/book': {
+    title: 'Book a Free Growth Call with Coach Ty',
+    description:
+      'Book a free 20-minute call with Coach Ty. Walk through your Growth Score and leave with the two highest-priority fixes for your Tampa Bay business.',
+    path: '/book',
+    breadcrumb: [{ name: 'Book a call', path: '/book' }],
+  },
   '/start': {
     title: 'Start Local SEO for Contractors — Tampa Bay',
     description:

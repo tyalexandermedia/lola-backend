@@ -684,6 +684,17 @@ export function ResultsStage({
           <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">→</span>
         </a>
 
+        {/* 2026-11-30: cold outreach sends owners here first, and most won't buy
+            off a score. Give them the call as a clear second step, not only
+            checkout. Calendar is the 20-Min Discovery Call behind /book. */}
+        <a
+          href="/book"
+          onClick={() => trackClick('book_clicked_report_hero', { score: audit.total_score })}
+          className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-gold/45 bg-gold/[0.06] px-6 text-[13px] font-semibold uppercase tracking-[0.05em] text-gold transition hover:border-gold/70 hover:bg-gold/[0.12] sm:h-14 sm:text-[14px]"
+        >
+          Or book a free 20-minute call with Ty
+        </a>
+
         {/* Micro-benefits — single row on desktop, stacked on mobile */}
         <ul className="mt-5 flex flex-col gap-2 text-[13px] text-ink-2 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-6 sm:gap-y-2">
           <li className="flex items-center gap-2">
@@ -1096,6 +1107,14 @@ function ResultsFooter({ audit, cta }: { audit: AuditResult; cta: ResultsCta }) 
 
         <p className="mt-3 text-center text-[12px] text-ink-3">
           {PLAN.terms} ·{' '}
+          <a
+            href="/book"
+            onClick={() => trackClick('book_clicked_report_footer', { score })}
+            className="text-gold underline-offset-2 hover:underline"
+          >
+            book a free 20-minute call
+          </a>{' '}
+          ·{' '}
           <a href={startSmsHref()} className="text-gold underline-offset-2 hover:underline">
             or text Ty first
           </a>

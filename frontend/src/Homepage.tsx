@@ -144,7 +144,7 @@ function Hero() {
               notes ask for, on the screen that had none. */}
           <div className="flex items-center gap-3">
             <img
-              src="/images/ty-lola-beach.jpg"
+              src="/images/ty-lola-avatar.jpg"
               alt="Ty Alexander Traufield with his dog Lola"
               width={96}
               height={96}
@@ -318,7 +318,7 @@ function Hero() {
                 opens a text to Ty rather than asking you to trust the sentence.
                 Only the tail is underlined; the whole chip is the target. */}
             <a
-              href={`sms:${FOUNDER.phone}?&body=${encodeURIComponent('Hi Ty — quick question about Lola.')}`}
+              href={`sms:${FOUNDER.phone}?&body=${encodeURIComponent('Hi Ty — quick question about Coach Ty Leads.')}`}
               className="group inline-flex min-h-[44px] items-center gap-1.5 py-0.5 transition hover:text-gold"
             >
               <span aria-hidden className="text-ok">✓</span>
