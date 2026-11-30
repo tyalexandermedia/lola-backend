@@ -378,7 +378,7 @@ function SiteFooter({ route }: { route: Route }) {
           <FooterLink href="/pricing">Pricing — $497/mo</FooterLink>
           <FooterLink href="/work">See sites we've built</FooterLink>
           <FooterLink href="/case-studies">Case studies</FooterLink>
-          <FooterLink href="/r/client/sandbar">Live Sandbar dashboard ↗</FooterLink>
+          <FooterLink href="/#sandbar-results">Sandbar results: 6 jobs, $5,062</FooterLink>
         </FooterCol>
 
         <FooterCol title="Compare">
