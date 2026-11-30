@@ -249,7 +249,8 @@ function Hero() {
    ───────────────────────────────────────────────────────────────────────── */
 function SystemShot() {
   return (
-    <figure className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px]">
+    <figure className="mx-auto w-full max-w-[300px] sm:max-w-[340px]">
+      <div className="relative">
       <div className="relative overflow-hidden rounded-[34px] border-[7px] border-[#16171B] bg-[#16171B] shadow-[0_30px_70px_-20px_rgba(20,20,30,0.45)]">
         <img
           src="/images/sandbar-live-site.webp"
@@ -261,13 +262,14 @@ function SystemShot() {
         />
       </div>
       {/* Proof chip, pinned over the phone. */}
-      <div className="absolute -bottom-5 left-1/2 w-[88%] -translate-x-1/2 rounded-xl border border-gold/40 bg-surface px-4 py-3 text-center shadow-lift">
+      <div className="absolute -bottom-6 left-1/2 w-[92%] -translate-x-1/2 rounded-xl border border-gold/40 bg-surface px-4 py-3 text-center shadow-lift">
         <p className="font-display text-[20px] font-bold leading-tight text-ink">
           6 paid jobs · <span className="text-gold">$5,062</span>
         </p>
-        <p className="mt-0.5 text-[11px] uppercase tracking-[0.08em] text-ink-3">
+        <p className="mt-0.5 whitespace-nowrap text-[10.5px] uppercase tracking-[0.06em] text-ink-3">
           Sandbar Soft Wash · Sep 29 to Oct 27
         </p>
+      </div>
       </div>
       <figcaption className="mt-10 text-center text-[12.5px] leading-[1.5] text-ink-3">
         The live site I built and run for Sandbar: address in, instant price out, follow-up handled.
