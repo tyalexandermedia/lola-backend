@@ -99,7 +99,7 @@ export default function QuoteMachine() {
           <span className="w-[42px]" aria-hidden />
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div className="p-5 sm:p-6 lg:min-h-[438px]">
           {phase === 'pick' && (
             <div className="demo-in">
               <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#F4D47C]">1 · Your trade</p>
