@@ -85,7 +85,7 @@ export default function QuoteMachine() {
 
   return (
     <div className="relative mx-auto w-full max-w-[420px]">
-      <div className="overflow-hidden rounded-[22px] border border-[#2A2F3A] bg-[#12151C] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.7)]">
+      <div className="overflow-hidden rounded-[22px] border border-[#2A2F3A] qm-panel shadow-[0_40px_90px_-30px_rgba(0,0,0,0.7)]">
         {/* window bar */}
         <div className="flex items-center justify-between border-b border-[#232834] px-4 py-2.5">
           <span className="flex items-center gap-1.5" aria-hidden>
@@ -170,7 +170,7 @@ export default function QuoteMachine() {
                   {trade.price}
                   <span className="ml-2 align-middle text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9B781A]">sample</span>
                 </p>
-                <span className="mt-3 inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#1A1B1F] text-[13px] font-semibold text-[#FFFFFF]">
+                <span className="mt-3 inline-flex h-10 w-full items-center justify-center rounded-lg qm-key text-[13px] font-semibold text-[#FFFFFF]">
                   Pick a day and book
                 </span>
               </div>

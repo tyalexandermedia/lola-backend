@@ -150,6 +150,13 @@
 .text-red-300 { color: #B91C1C !important; }
 .text-gold-bright { color: rgb(var(--gold)) !important; }
 
+/* ── Quote Machine dark surfaces (homepage hero) ─────────────────────────────
+   Plain classes so the #0…/#1… dark-hex flatten rule above can't turn the hero
+   white. Only the homepage hero, its demo card and the scoreboard use them. */
+.qm-night { background-color: #0B0D12; }
+.qm-panel { background-color: #12151C; }
+.qm-key { background-color: #1A1B1F; }
+
 /* ── Navy accent utilities (pricing page) ───────────────────────────────────
    Plain classes rather than Tailwind arbitrary values so they compose cleanly
    with the light-theme remaps above and can't be flattened by the #0…/#1…

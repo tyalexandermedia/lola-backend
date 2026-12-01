@@ -122,7 +122,7 @@ function Hero() {
   return (
     // Full-bleed dark band: the one place on the page that looks like a weapon,
     // not a brochure. Everything below returns to the warm light page.
-    <section className="relative left-1/2 right-1/2 -mx-[50vw] -mt-8 w-screen overflow-hidden bg-[#0B0D12] pb-10 pt-10 sm:-mt-12 sm:pb-14 sm:pt-16">
+    <section className="relative left-1/2 right-1/2 -mx-[50vw] -mt-8 w-screen overflow-hidden qm-night pb-10 pt-10 sm:-mt-12 sm:pb-14 sm:pt-16">
       {/* grid texture + gold glow, decorative */}
       <div
         aria-hidden
@@ -205,7 +205,7 @@ function Hero() {
         {/* SCOREBOARD — the real result, counted in Sandbar's own CRM. */}
         <a
           href="#sandbar-results"
-          className="mt-12 grid grid-cols-3 overflow-hidden rounded-2xl border border-[#2A2F3A] bg-[#12151C] text-center transition hover:border-[#F4D47C]/50"
+          className="mt-12 grid grid-cols-3 overflow-hidden rounded-2xl border border-[#2A2F3A] qm-panel text-center transition hover:border-[#F4D47C]/50"
         >
           <div className="col-span-3 border-b border-[#232834] px-4 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8B93A3] sm:text-[11px]">
             Sandbar Soft Wash · counted in their CRM · Sep 29 to Oct 27
