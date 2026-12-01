@@ -46,6 +46,8 @@ import { PLAN, PLAN_GROWTH, GUARANTEE, EXCLUSIVITY } from './lib/pricing';
 import { startHref } from './lib/checkout';
 import { track } from './analytics';
 import Vsl from './Vsl';
+import QuoteMachine from './QuoteMachine';
+import StatCounter from './StatCounter';
 import FeatureShowcase from './FeatureShowcase';
 import BeforeAfter from './BeforeAfter';
 import { usePageMeta } from './lib/seo';
@@ -118,124 +120,116 @@ export default function Homepage() {
    ───────────────────────────────────────────────────────────────────────── */
 function Hero() {
   return (
-    <section className="relative pt-0 sm:pt-4">
-      {/* Soft bloom behind the headline. Decorative, clipped by overflow. */}
+    // Full-bleed dark band: the one place on the page that looks like a weapon,
+    // not a brochure. Everything below returns to the warm light page.
+    <section className="relative left-1/2 right-1/2 -mx-[50vw] -mt-8 w-screen overflow-hidden bg-[#0B0D12] pb-10 pt-10 sm:-mt-12 sm:pb-14 sm:pt-16">
+      {/* grid texture + gold glow, decorative */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[520px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.13)_0%,transparent_62%)] blur-2xl sm:left-1/3"
+        className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:44px_44px]"
       />
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
-        {/* LEFT — the statement */}
-        <div className="animate-slide-up">
-          {/* A byline, not a category tag: a face and a name. */}
-          <div className="flex items-center gap-3">
-            <img
-              src="/images/ty-lola-avatar.jpg"
-              alt="Coach Ty Alexander Traufield"
-              width={96}
-              height={96}
-              loading="eager"
-              className="h-11 w-11 shrink-0 rounded-full border border-gold/40 object-cover"
-            />
-            <span className="min-w-0">
-              <span className="block text-[13.5px] font-semibold leading-tight text-ink">
-                {FOUNDER.knownAs} · I build it and run it myself
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 -top-40 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(244,212,124,0.18)_0%,transparent_65%)] blur-2xl"
+      />
+
+      <div className="relative mx-auto max-w-[1120px] px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
+          {/* LEFT — the statement */}
+          <div className="animate-slide-up">
+            <div className="flex items-center gap-3">
+              <img
+                src="/images/ty-lola-avatar.jpg"
+                alt="Coach Ty Alexander Traufield"
+                width={96}
+                height={96}
+                loading="eager"
+                className="h-11 w-11 shrink-0 rounded-full border border-[#F4D47C]/50 object-cover"
+              />
+              <span className="min-w-0">
+                <span className="block text-[13.5px] font-semibold leading-tight text-[#FFFFFF]">
+                  {FOUNDER.knownAs} · I build it and run it myself
+                </span>
+                <span className="block text-[11px] uppercase tracking-[0.12em] text-[#F4D47C]">
+                  Coach Ty Leads · Tampa Bay contractors
+                </span>
               </span>
-              <span className="block text-[11px] uppercase tracking-[0.1em] text-gold">
-                Coach Ty Leads · Tampa Bay contractors
-              </span>
-            </span>
+            </div>
+
+            <h1 className="mt-5 text-balance font-display text-[36px] font-bold leading-[1.0] tracking-[-0.035em] text-[#FFFFFF] sm:text-[56px] lg:text-[64px]">
+              Price the job before they call{' '}
+              <span className="text-[#F4D47C]">your competitor.</span>
+            </h1>
+
+            <p className="mt-5 max-w-[540px] text-[16.5px] leading-[1.55] text-[#C9CED8] sm:text-[18.5px]">
+              I build your instant-quote website, run your Google profile and text every lead back in seconds.{' '}
+              <span className="font-semibold text-[#FFFFFF]">You show up and do the work.</span>
+            </p>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a
+                href="/growth-score"
+                onClick={() => { try { track('home_cta_click', { location: 'hero', cta: 'growth_score' }); } catch { /* noop */ } }}
+                className={`${GOLD_CTA} w-full px-6 py-3 sm:w-auto`}
+              >
+                Run my free Growth Score
+                <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+              </a>
+              <a
+                href="/book"
+                onClick={() => { try { track('home_cta_click', { location: 'hero', cta: 'book' }); } catch { /* noop */ } }}
+                className="inline-flex min-h-[52px] items-center justify-center rounded-lg border border-[#F4D47C]/45 px-5 text-[14px] font-semibold text-[#F4D47C] transition-colors hover:bg-[#F4D47C]/10"
+              >
+                Book a free 20-minute call
+              </a>
+            </div>
+
+            <p className="mt-4 text-[14px] text-[#AEB5C2]">
+              <span className="font-semibold text-[#FFFFFF]">{PLAN.price}{PLAN.period}</span>
+              {' '}· setup from {PLAN_GROWTH.oneTime.amount} · 90 days, then month-to-month ·{' '}
+              <a
+                href={`sms:${FOUNDER.phone}?&body=${encodeURIComponent('Hi Ty — quick question about Coach Ty Leads.')}`}
+                className="underline decoration-[#AEB5C2]/40 underline-offset-4 hover:text-[#F4D47C]"
+              >
+                text Ty directly
+              </a>
+            </p>
           </div>
 
-          {/* Leads with the one thing contractors buy: the site that prices the
-              job. That's the Sandbar system shown on the right, so the headline
-              and the picture make the same promise. */}
-          <h1 className="mt-3 text-balance font-display text-[30px] font-bold leading-[1.03] tracking-[-0.03em] text-ink sm:text-[52px] lg:text-[58px]">
-            Your website quotes the job.
-            <span className="mt-2 block text-gold">You show up and do it.</span>
-          </h1>
-
-          <p className="mt-3 max-w-[520px] text-[16px] leading-[1.5] text-ink-2 sm:mt-5 sm:text-[18px]">
-            <span className="font-semibold text-ink">For Tampa Bay home-service contractors.</span>{' '}
-            I build your instant-quote website, your Google profile and your follow-up, then run all of it every month.
-          </p>
-
-          {/* MOBILE primary CTA, directly under the subhead so it sits in the first screen. */}
-          <a
-            href="/growth-score"
-            onClick={() => { try { track('home_cta_click', { location: 'hero_mobile', cta: 'growth_score' }); } catch { /* noop */ } }}
-            className={`${GOLD_CTA} mt-4 w-full px-6 py-3 sm:hidden`}
-          >
-            Run my free Growth Score
-            <span aria-hidden>→</span>
-          </a>
-          <a
-            href="/book"
-            onClick={() => { try { track('home_cta_click', { location: 'hero_mobile', cta: 'book' }); } catch { /* noop */ } }}
-            className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center text-[14px] font-semibold text-gold underline decoration-gold/40 underline-offset-4 sm:hidden"
-          >
-            Or book a free 20-minute call
-          </a>
-
-          {/* Desktop CTAs */}
-          <div className="mt-7 hidden gap-3 sm:flex sm:flex-row sm:flex-wrap sm:items-center">
-            <a
-              href="/growth-score"
-              onClick={() => { try { track('home_cta_click', { location: 'hero_desktop', cta: 'growth_score' }); } catch { /* noop */ } }}
-              className={`${GOLD_CTA} shrink-0 whitespace-nowrap px-6 py-3`}
-            >
-              Run my free Growth Score
-              <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-            </a>
-            <a
-              href="/book"
-              onClick={() => { try { track('home_cta_click', { location: 'hero_desktop', cta: 'book' }); } catch { /* noop */ } }}
-              className="hidden min-h-[56px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-gold/35 px-5 py-3 text-[14px] font-semibold text-gold transition-colors hover:border-gold/70 hover:bg-gold/[0.08] sm:inline-flex"
-            >
-              Book a free 20-minute call
-            </a>
-          </div>
-
-          {/* ONE price line. The page used to show the price in two cards side by
-              side; a clear number said once reads as confidence. */}
-          <p className="mt-4 text-[14px] leading-[1.5] text-ink-2">
-            <span className="font-semibold text-ink">{PLAN.price}{PLAN.period}</span>
-            {' '}· one-time setup from {PLAN_GROWTH.oneTime.amount} · 90 days, then month-to-month
-          </p>
-
-          {/* Proof strip: every line checkable. */}
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-white/[0.07] pt-4 text-[12.5px] text-ink-3">
-            <a
-              href="#sandbar-results"
-              className="inline-flex min-h-[44px] items-center gap-1.5 underline decoration-white/20 underline-offset-4 transition hover:text-gold hover:decoration-gold"
-            >
-              <span aria-hidden className="text-ok">●</span>
-              Sandbar Soft Wash: 6 paid jobs, $5,062
-            </a>
-            <span className="inline-flex min-h-[44px] items-center gap-1.5" title={EXCLUSIVITY.why}>
-              <span aria-hidden className="text-ok">✓</span>
-              {EXCLUSIVITY.short}
-            </span>
-            <a
-              href={`sms:${FOUNDER.phone}?&body=${encodeURIComponent('Hi Ty — quick question about Coach Ty Leads.')}`}
-              className="group inline-flex min-h-[44px] items-center gap-1.5 transition hover:text-gold"
-            >
-              <span aria-hidden className="text-ok">✓</span>
-              No account manager.{' '}
-              <span className="underline decoration-white/25 underline-offset-4 group-hover:decoration-gold">
-                Text Ty directly.
-              </span>
-            </a>
+          {/* RIGHT — try it */}
+          <div className="animate-slide-up">
+            <QuoteMachine />
           </div>
         </div>
 
-        {/* RIGHT — the real system */}
-        <div className="animate-slide-up">
-          <SystemShot />
-        </div>
+        {/* SCOREBOARD — the real result, counted in Sandbar's own CRM. */}
+        <a
+          href="#sandbar-results"
+          className="mt-12 grid grid-cols-3 overflow-hidden rounded-2xl border border-[#2A2F3A] bg-[#12151C] text-center transition hover:border-[#F4D47C]/50"
+        >
+          <div className="col-span-3 border-b border-[#232834] px-4 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8B93A3] sm:text-[11px]">
+            Sandbar Soft Wash · counted in their CRM · Sep 29 to Oct 27
+          </div>
+          <div className="px-2 py-5 sm:py-7">
+            <p className="font-display text-[34px] font-bold leading-none tracking-[-0.03em] text-[#FFFFFF] sm:text-[52px]">
+              <StatCounter value={SANDBAR_RESULT.jobs} />
+            </p>
+            <p className="mt-2 text-[11px] uppercase tracking-[0.1em] text-[#AEB5C2] sm:text-[12px]">paid jobs</p>
+          </div>
+          <div className="border-x border-[#232834] px-2 py-5 sm:py-7">
+            <p className="font-display text-[34px] font-bold leading-none tracking-[-0.03em] text-[#F4D47C] sm:text-[52px]">
+              <StatCounter value={5062} prefix="$" />
+            </p>
+            <p className="mt-2 text-[11px] uppercase tracking-[0.1em] text-[#AEB5C2] sm:text-[12px]">in paid work</p>
+          </div>
+          <div className="px-2 py-5 sm:py-7">
+            <p className="font-display text-[34px] font-bold leading-none tracking-[-0.03em] text-[#FFFFFF] sm:text-[52px]">
+              <StatCounter value={28} />
+            </p>
+            <p className="mt-2 text-[11px] uppercase tracking-[0.1em] text-[#AEB5C2] sm:text-[12px]">days</p>
+          </div>
+        </a>
       </div>
-
-      <div aria-hidden className="mt-10 h-px w-full bg-gradient-to-r from-gold/40 via-white/10 to-transparent sm:mt-20" />
     </section>
   );
 }
@@ -547,28 +541,10 @@ function ProofSection() {
           </span>
         </a>
 
-        {/* self-proof — better than any case study, because it's about them.
-            Desktop only: on a phone the same free-score ask is already in the
-            hero, the offer block, the closing section and the sticky bar, so
-            this card was the fifth copy of one button. */}
-        <a
-          href="/growth-score"
-          className="group hidden flex-col rounded-xl border border-white/12 bg-surface p-6 transition-colors hover:border-gold/40 sm:p-7 lg:flex"
-        >
-          <p className="text-[11px] uppercase tracking-[0.08em] text-ink-3">
-            Or skip my proof entirely
-          </p>
-          <p className="mt-4 text-[19px] font-semibold leading-[1.35] text-ink">
-            Run it on your own business. Right now, free.
-          </p>
-          <p className="mt-3 flex-1 text-[15px] leading-[1.6] text-ink-2">
-            About one minute. Your report shows what's working on your site and Google profile, what's missing, and the fixes that matter most.
-          </p>
-          <span className="mt-5 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.12em] text-ink">
-            Get my Growth Score
-            <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-          </span>
-        </a>
+        {/* The real site that booked those jobs. */}
+        <div className="flex items-center justify-center rounded-xl border border-white/10 bg-surface-2 px-6 pb-12 pt-8">
+          <SystemShot />
+        </div>
       </div>
 
       {/* A customer's own words about the system, from Sandbar's public Google
