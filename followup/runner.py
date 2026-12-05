@@ -5,12 +5,12 @@ Walks enrolled leads (db/followups.py) through a 3-touch cadence so a free
 Growth Score turns into a sale:
 
     Step 1  (~24h)  Nudge  — "did you see your score? here's the #1 fix" + checkout
-    Step 2  (~72h)  Proof  — the 90-Day Promise + exclusivity
+    Step 2  (~72h)  Proof  — the launch commitment + one-client-per-trade exclusivity
     Step 3  (~7d)   Final  — EMAIL ONLY, the offer stated plainly one last time
 
 There's a SECOND sequence, kind='build', for people who have already paid. It
 used to upsell them from a $997 one-time build to a $297/mo retainer; with a
-single $397/month plan there is nothing to upsell, so it now chases the thing
+single $497/month plan there is nothing to upsell, so it now chases the thing
 that actually blocks delivery — the 2-minute intake at /apply. Checkout takes a
 card; it doesn't tell Ty what the business does.
 
@@ -40,14 +40,14 @@ from db import followups
 from reviews.sms import send_sms, twilio_enabled
 
 # ── Config (env-overridable; hours) ───────────────────────────────────────
-PUBLIC_APP_URL = os.getenv("PUBLIC_APP_URL", "https://www.coachtyalexander.com").rstrip("/")
+PUBLIC_APP_URL = os.getenv("PUBLIC_APP_URL", "https://www.coachtyleads.com").rstrip("/")
 # Checkout, not a calendar. These emails used to point at a Google Calendar
 # booking link; Ty doesn't sell on calls, and a booking form is a slower, lossier
 # ask than the Payment Link the rest of the site now uses.
 CHECKOUT_URL = os.getenv(
     "STRIPE_MONTHLY_URL", "https://buy.stripe.com/00w3cu8e6g3lcLTcTD3oA0c"
 ).strip()
-PLAN_PRICE = os.getenv("FOLLOWUP_PLAN_PRICE", "$397/month")
+PLAN_PRICE = os.getenv("FOLLOWUP_PLAN_PRICE", "$497/month")
 from api_clients.ghl import outbound_via_ghl
 
 RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip() or None
@@ -79,7 +79,7 @@ def _days(name: str, default_days: float) -> float:
 # ── Post-purchase onboarding nudges ────────────────────────────────────────
 # This branch used to nurture $997 Full Build buyers toward a $297/mo "Lola
 # Managed" upsell. Both of those products are retired: there is one plan, and a
-# "build" row is now someone who is already paying $397/month. Pitching them a
+# "build" row is now someone who is already paying $497/month. Pitching them a
 # monthly they already have is the worst email we could send.
 #
 # What they actually need is the intake form. Checkout collects a card, not a
@@ -146,7 +146,7 @@ def _email_wrap(title: str, body_html: str) -> str:
 </td></tr>
 <tr><td style="padding:0 28px 26px;color:#8a8f98;font-size:12px;line-height:1.6;">
 Coach Ty · Ty Alexander Media · Tampa Bay, FL<br>
-You're getting this because you ran a free Growth Score at lola.tyalexandermedia.com. Reply STOP and I'll take you off follow-ups.
+You're getting this because you ran a free Growth Score at coachtyleads.com. Reply STOP and I'll take you off follow-ups.
 </td></tr>
 </table></td></tr></table></body></html>"""
 
@@ -172,39 +172,39 @@ def _content(step: int, row: dict) -> dict:
         html = _email_wrap(
             "Did you catch your Growth Score?",
             f"""<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">Hey {name}, it's Ty. Your Growth Score came with your first fix already written — the title tag for your page. Paste it in and it works; that one's yours free.</p>
-<p style="margin:0 0 18px;font-size:15px;line-height:1.65;">Three left: your Google Business Profile description, your first GBP post, and the schema that decides whether AI can read your business at all. <a href="{report}" style="color:#B8860B;">👉 Re-open your score</a> — or I do all of it, plus build you a new site, for {PLAN_PRICE}.</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.65;">Three left: your Google Business Profile description, your first GBP post, and the schema that decides whether AI can read your business at all. <a href="{report}" style="color:#B8860B;">👉 Re-open your score</a> — or I do all of it done-for-you, with a new site built in, on the Lola Local Growth System ({PLAN_PRICE} + a one-time setup from $497).</p>
 <p style="margin:0 0 22px;">{_btn(CHECKOUT_URL, f"Start my monthly — {PLAN_PRICE} →")} &nbsp; <a href="{pricing}" style="color:#B8860B;font-weight:700;">or see what's included</a></p>""",
         )
         text = (
             f"Hey {name}, it's Ty. Your Growth Score came with your first fix written and ready "
             f"to paste — that one's free. Three left: GBP description, first post, and your "
-            f"schema. Re-open it: {report} — or I do all of it plus build your site for "
-            f"{PLAN_PRICE}: {CHECKOUT_URL}"
+            f"schema. Re-open it: {report} — or I do all of it done-for-you, site built in, on "
+            f"the Lola Local Growth System ({PLAN_PRICE} + setup from $497): {CHECKOUT_URL}"
         )
         sms = (
             f"Hey {name}, it's Lola 🐾 Your first fix is written and waiting in your score: "
-            f"{report} — or Ty does all of it plus builds your site: {PLAN_PRICE}, {pricing}"
+            f"{report} — or Ty does all of it done-for-you, site built in: {PLAN_PRICE} + setup from $497, {pricing}"
         )
         return {"subject": subject, "html": html, "text": text, "sms": sms}
 
     if step == 2:
-        subject = "I'll put the guarantee in writing"
+        subject = "The honest version of what I charge"
         html = _email_wrap(
-            "The 90-Day Promise",
-            f"""<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">Most agencies want $2,000–$5,000/mo and a 6-month contract. Mine is {PLAN_PRICE} — and your website design is included free. No setup fee, no build charge. Cancel anytime after the first 3 months.</p>
-<p style="margin:0 0 18px;font-size:15px;line-height:1.65;"><strong>And it's guaranteed:</strong> we pick your 5 money keywords together in week 1. If I don't get you ranking on page one or in the map pack within 90 days, your next 2 months are free. No fine print.</p>
-<p style="margin:0 0 18px;font-size:15px;line-height:1.65;">One more thing worth knowing: I take one client per trade, per city. I can't rank two soft-wash companies in the same town against each other — so I don't take the second one.</p>
+            "One price, one client per trade",
+            f"""<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">Most agencies want $2,000–$5,000/mo and a 6-month contract. Mine is the Lola Local Growth System — {PLAN_PRICE} plus a one-time setup from $497, with a conversion-focused website built in. 90-day initial term, then month-to-month.</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.65;"><strong>Here's my commitment:</strong> we pick your 5 money keywords together in week 1, and I do the agreed work — site, Google Business Profile, posts, the schema AI reads. I won't promise you a ranking or a lead count; anyone who does is guessing. I promise the work gets done, and if it isn't, I keep working at no extra charge until it is.</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.65;">One more thing worth knowing: I take one client per trade, per city. I can't work for two soft-wash companies in the same town against each other — so I don't take the second one.</p>
 <p style="margin:0 0 22px;">{_btn(CHECKOUT_URL, f"Start my monthly — {PLAN_PRICE} →")}</p>""",
         )
         text = (
-            f"{PLAN_PRICE} — website design included free, no setup fee, cancel anytime after 3 "
-            "months. Backed by the 90-Day Promise: we pick your 5 money keywords in week 1, and "
-            "if I don't get you ranking on page one or in the map pack within 90 days, your next "
-            f"2 months are free. Start: {CHECKOUT_URL}"
+            f"The Lola Local Growth System — {PLAN_PRICE} plus a one-time setup from $497, site "
+            "built in. 90-day initial term, then month-to-month. We pick your 5 money keywords in "
+            "week 1 and I do the agreed work; I won't promise a ranking, but I keep working at no "
+            f"extra charge until the work is done. One client per trade, per city. Start: {CHECKOUT_URL}"
         )
         sms = (
-            f"{name}, it's {PLAN_PRICE} and your site build is included free — backed by my "
-            f"90-Day Promise: ranking in 90 days or your next 2 months are free. {CHECKOUT_URL}"
+            f"{name}, it's {PLAN_PRICE} + a one-time setup from $497, site built in. I won't promise "
+            f"a ranking — I promise the work gets done. One client per trade, per city. {CHECKOUT_URL}"
         )
         return {"subject": subject, "html": html, "text": text, "sms": sms}
 
@@ -213,14 +213,14 @@ def _content(step: int, row: dict) -> dict:
     html = _email_wrap(
         "One last thing",
         f"""<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">I won't keep bugging you, {name} — but you ran your Growth Score for a reason, and every week you're not found is jobs going to the competitor above you.</p>
-<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">One plan, one price: <strong>{PLAN_PRICE}</strong>. Your website designed and built — included free — then your Google Business Profile managed and ongoing work to get you named when someone asks Google or ChatGPT for a company like yours. Backed by the 90-Day Promise.</p>
+<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">One plan: the Lola Local Growth System, <strong>{PLAN_PRICE}</strong> plus a one-time setup from $497. A conversion-focused website built in, your Google Business Profile managed, and ongoing work to get you named when someone asks Google or ChatGPT for a company like yours. 90-day initial term, then month-to-month.</p>
 <p style="margin:0 0 14px;font-size:15px;line-height:1.65;">I take one client per trade, per city. If someone in your trade and town starts before you, that's the seat.</p>
 <p style="margin:0 0 22px;">{_btn(CHECKOUT_URL, f"Start my monthly — {PLAN_PRICE} →")} &nbsp; <a href="{pricing}" style="color:#B8860B;font-weight:700;">or see what's included</a></p>""",
     )
     text = (
-        f"Last note, {name}. One plan: {PLAN_PRICE}, website design included free, no setup fee, "
-        "cancel anytime after 3 months. Backed by the 90-Day Promise. One client per trade, per "
-        f"city. Start: {CHECKOUT_URL} · What's included: {pricing}"
+        f"Last note, {name}. One plan: the Lola Local Growth System, {PLAN_PRICE} plus a one-time "
+        "setup from $497, site built in. 90-day initial term, then month-to-month. One client per "
+        f"trade, per city. Start: {CHECKOUT_URL} · What's included: {pricing}"
     )
     return {"subject": subject, "html": html, "text": text, "sms": None}
 
@@ -239,7 +239,7 @@ def _build_content(step: int, row: dict) -> dict:
         html = _email_wrap(
             "You're in — one small thing left",
             f"""<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">Welcome aboard, {name}. Your payment's in and your seat is held — one client per trade, per city, and that's yours now.</p>
-<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">I need about two minutes from you before I can start: your trade, the towns you actually drive to, and your current site if you have one. That's what I use to pick your 5 money keywords in week 1 — the ones the 90-Day Promise is measured against.</p>
+<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">I need about two minutes from you before I can start: your trade, the towns you actually drive to, and your current site if you have one. That's what I use to pick your 5 money keywords in week 1 — the ones we build everything around.</p>
 <p style="margin:0 0 22px;">{_btn(INTAKE_URL, "Fill in my 2-minute intake →")}</p>""",
         )
         text = (
@@ -257,7 +257,7 @@ def _build_content(step: int, row: dict) -> dict:
         html = _email_wrap(
             "I don't want to burn your week 1",
             f"""<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">{name} — you're paid up and I still can't start. I've got a card and no business: I don't know your trade, your service area, or what your customers actually type into Google.</p>
-<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">The 90-day clock is real, and week 1 is when we pick the keywords it's measured against. Two minutes fixes it.</p>
+<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">Week 1 is when we pick the keywords we build everything around — and I can't start that until I know your trade and towns. Two minutes fixes it.</p>
 <p style="margin:0 0 22px;">{_btn(INTAKE_URL, "Send Ty my details →")}</p>""",
         )
         text = (

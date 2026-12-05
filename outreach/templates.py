@@ -27,7 +27,7 @@ VARIANTS: Dict[VariantKey, Variant] = {
         subject_tmpl="ChatGPT is recommending your competitor, not you",
         body_tmpl="""Hey {{first_name}},
 
-I ran a quick check. When ChatGPT looks up "{{city}} {{business_type}}," it's recommending other businesses — not {{business_name}}.
+I ran a quick check. When someone asks ChatGPT or Google for a contractor in {{city}}, it's pointing them to other businesses — not {{business_name}}.
 
 That's not a ranking problem. It's an AI visibility problem. Different signals, different fix.
 
@@ -37,8 +37,8 @@ I built a free 20-second Growth Score that shows exactly what AI agents see (and
 
 No signup. No pitch. Just clarity.
 
-— Ty
-Founder, Lola SEO · Tampa Bay, FL
+— Coach Ty
+Coach Ty Leads · Tampa Bay, FL
 
 {{unsub_link}}
 """,
@@ -58,8 +58,8 @@ Free Growth Score for {{business_name}} in 20 seconds:
 
 You get your Growth Score plus the 3 fixes that move it most.
 
-— Ty
-Founder, Lola SEO · Tampa Bay, FL
+— Coach Ty
+Coach Ty Leads · Tampa Bay, FL
 
 {{unsub_link}}
 """,
@@ -81,8 +81,8 @@ Yours for {{business_name}}:
 
 20 seconds. No signup.
 
-— Ty
-Founder, Lola SEO · Tampa Bay, FL
+— Coach Ty
+Coach Ty Leads · Tampa Bay, FL
 
 {{unsub_link}}
 """,
@@ -98,14 +98,14 @@ Quick honest question — are you paying one of the big agencies $2,500-$3,500/m
 
 If yes, a lot of that bill is overhead and account management, not execution.
 
-Lola does the work for you — $397/month, and your website design is included free. No setup fee, cancel anytime after the first 3 months. Backed by my 90-Day Promise: we pick your 5 money keywords together in week 1, and if I don't get you ranking on page one or in the map pack within 90 days, your next 2 months are free.
+I do it done-for-you — the Lola Local Growth System, $497/month plus a one-time setup from $497, with a conversion-focused website built in. 90-day initial term, then month-to-month. I don't promise a ranking or a lead count — I promise the agreed work gets done, or I keep working at no extra charge until it is.
 
 Free Growth Score for {{business_name}}:
 
 {{audit_link}}
 
-— Ty
-Founder, Lola SEO · Tampa Bay, FL
+— Coach Ty
+Coach Ty Leads · Tampa Bay, FL
 
 {{unsub_link}}
 """,
@@ -119,7 +119,7 @@ Founder, Lola SEO · Tampa Bay, FL
 
 If you're paying $99-$399/mo for an SEO tool (Semrush, Ahrefs, Search Atlas), you're also spending 10+ hours/week learning the platform and executing the fixes yourself.
 
-Lola does it FOR you — $397/month, website design included free. Same data, none of the manual work, cancel anytime after the first 3 months. Backed by my 90-Day Promise.
+I do it for you — the Lola Local Growth System, $497/month plus a one-time setup from $497, website built in. Same data, none of the manual work; month-to-month after the first 90 days.
 
 Free Growth Score for {{business_name}}:
 
@@ -127,8 +127,8 @@ Free Growth Score for {{business_name}}:
 
 20 seconds, no signup. If the Growth Score's useful, we can talk. If not, no follow-up.
 
-— Ty
-Founder, Lola SEO · Tampa Bay, FL
+— Coach Ty
+Coach Ty Leads · Tampa Bay, FL
 
 {{unsub_link}}
 """,

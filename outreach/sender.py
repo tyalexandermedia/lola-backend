@@ -35,9 +35,9 @@ from outreach.warmup import daily_cap_for_today
 RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip()
 OUTREACH_FROM_EMAIL = os.getenv(
     "OUTREACH_FROM_EMAIL",
-    os.getenv("AUDIT_FROM_EMAIL", "LOLA SEO <lola@tyalexandermedia.com>"),
+    os.getenv("AUDIT_FROM_EMAIL", "Coach Ty Leads <ty@tyalexandermedia.com>"),
 ).strip()
-PUBLIC_APP_URL = os.getenv("PUBLIC_APP_URL", "https://www.coachtyalexander.com").rstrip("/")
+PUBLIC_APP_URL = os.getenv("PUBLIC_APP_URL", "https://www.coachtyleads.com").rstrip("/")
 ADMIN_KEY = os.getenv("LOLA_SECRET_ADMIN_KEY", "").encode("utf-8")
 
 JITTER_MIN_SEC = int(os.getenv("OUTREACH_JITTER_MIN_SEC", "30"))
