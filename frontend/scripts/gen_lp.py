@@ -1145,6 +1145,9 @@ def render_vercel(slugs):
                      "destination": "https://lola-backend-production.up.railway.app/lead-gen/$1"})
     rewrites.append({"source": "/reporting/(.*)",
                      "destination": "https://lola-backend-production.up.railway.app/reporting/$1"})
+    # Per-prospect site concepts are server-rendered on Railway.
+    rewrites.append({"source": "/preview/(.*)",
+                     "destination": "https://lola-backend-production.up.railway.app/preview/$1"})
     # 4. Catch-all LAST.
     rewrites.append({"source": "/(.*)", "destination": "/index.html"})
 

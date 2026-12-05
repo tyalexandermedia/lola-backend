@@ -28,7 +28,7 @@ print(f"Loaded .env from {dotenv_path} (exists={dotenv_path.exists()})")
 
 import httpx
 from fastapi import FastAPI, HTTPException, Header, Request
-from fastapi.responses import RedirectResponse, Response, PlainTextResponse
+from fastapi.responses import RedirectResponse, Response, PlainTextResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -99,6 +99,7 @@ from db.prospects import (
     init_prospect_tables,
     upsert_prospect,
     list_prospects,
+    get_prospect,
     update_prospect_status,
     pipeline_stats,
     STATUSES as PROSPECT_STATUSES,
@@ -282,6 +283,7 @@ async def startup_event():
     await init_followups_table()
     await init_mctb_tables()
     await init_lola_items_table()
+    await init_preview_tables()
     await cache_purge_expired()
 
     # Growth Score follow-up sequencer. Dormant until an email/SMS provider is
@@ -292,6 +294,15 @@ async def startup_event():
 
 
 app.include_router(reviews_router)
+
+from db.previews import (
+    init_preview_tables,
+    create_preview,
+    get_preview,
+    list_previews,
+    bump_view,
+)
+from preview_site import render_preview_html
 
 from lead_gen import router as lead_gen_router  # noqa: E402
 
@@ -1934,6 +1945,100 @@ async def mctb_get_stats(slug: str, x_admin_key: str = Header(..., alias="X-Admi
     """Admin — texts-sent count + current config for a client."""
     _check_admin(x_admin_key)
     return await mctb_stats(slug)
+
+
+# ── Per-prospect site previews ("here's a concept of your new site") ───────
+# A shareable CONCEPT of a prospect's future website, built only from real
+# facts. Mint one after a prospect replies; the link routes them back to a
+# 15-min call. It never fabricates reviews, ratings, testimonials, stats or
+# credentials — honesty guard lives in preview_site.py.
+
+class PreviewCreate(BaseModel):
+    business_name: str = ""
+    city: str = ""
+    niche: str = ""
+    services: str = ""          # real services, comma/newline separated (optional)
+    website: str = ""           # their CURRENT site, for reference only
+    phone: str = ""             # real phone if known; blank → no fake number
+    rating: Optional[float] = None       # real Google rating only
+    review_count: Optional[int] = None   # real Google review count only
+    headline: str = ""
+    tagline: str = ""
+    accent: str = ""            # #hex brand accent (validated in renderer)
+    prospect_id: Optional[int] = None    # pull real facts from a graded prospect
+
+
+@app.post("/admin/preview")
+async def admin_create_preview(
+    body: PreviewCreate,
+    x_admin_key: str = Header(..., alias="X-Admin-Key"),
+):
+    """Mint a shareable site-concept link for a prospect. Admin-only.
+
+    Pass explicit fields, or a `prospect_id` to pull real data straight from a
+    graded prospect (prospect_leads). Explicit fields win over prospect data.
+    """
+    _check_admin(x_admin_key)
+
+    data = {
+        "business_name": body.business_name.strip(),
+        "city": body.city.strip(),
+        "niche": body.niche.strip(),
+        "services": body.services.strip(),
+        "website": body.website.strip(),
+        "phone": body.phone.strip(),
+        "rating": body.rating,
+        "review_count": body.review_count,
+        "headline": body.headline.strip(),
+        "tagline": body.tagline.strip(),
+        "accent": body.accent.strip(),
+        "source_prospect_id": body.prospect_id,
+    }
+
+    if body.prospect_id:
+        pr = await get_prospect(body.prospect_id)
+        if not pr:
+            raise HTTPException(status_code=404, detail="prospect not found")
+        data["business_name"] = data["business_name"] or (pr.get("business_name") or "")
+        data["city"] = data["city"] or (pr.get("city") or "")
+        data["niche"] = data["niche"] or (pr.get("niche") or "")
+        data["website"] = data["website"] or (pr.get("website") or "")
+
+    if not data["business_name"]:
+        raise HTTPException(
+            status_code=422, detail="business_name (or a prospect_id) is required"
+        )
+
+    token = await create_preview(**data)
+    return {"token": token, "url": f"{PUBLIC_APP_URL}/preview/{token}"}
+
+
+@app.get("/admin/previews")
+async def admin_list_previews(
+    x_admin_key: str = Header(..., alias="X-Admin-Key"),
+    limit: int = 100,
+):
+    _check_admin(x_admin_key)
+    rows = await list_previews(limit=limit)
+    for r in rows:
+        r["url"] = f"{PUBLIC_APP_URL}/preview/{r['token']}"
+    return {"previews": rows, "count": len(rows)}
+
+
+@app.get("/preview/{token}", response_class=HTMLResponse)
+async def view_preview(token: str):
+    """Public, shareable site concept. No auth — the token is unguessable."""
+    row = await get_preview(token)
+    if not row:
+        return HTMLResponse(
+            "<!doctype html><meta charset=utf-8><title>Not found</title>"
+            "<body style='font-family:sans-serif;text-align:center;padding:64px 20px;color:#333'>"
+            "<h1>This preview link has expired</h1>"
+            "<p>Ask Coach Ty for a fresh one, or reply to his email.</p></body>",
+            status_code=404,
+        )
+    await bump_view(token)
+    return HTMLResponse(render_preview_html(row, book_url=f"{PUBLIC_APP_URL}/book"))
 
 
 @app.get("/admin/hq")

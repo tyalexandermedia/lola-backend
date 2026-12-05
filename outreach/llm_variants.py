@@ -38,11 +38,11 @@ LLM_VARIANTS_ENABLED = os.getenv("OUTREACH_LLM_VARIANTS", "").strip().lower() in
 VARIANTS_TTL = timedelta(days=30)
 
 
-SYSTEM_PROMPT = """You write cold outreach emails for Lola SEO, a Florida service that gives home-services contractors (soft wash, roofing, HVAC, plumbing, pest control, landscaping) a free Growth Score — a 60-second scan of how they show up on Google and in AI answer engines (ChatGPT, Perplexity, Gemini). Your job: write 3 distinct email variants for a single contractor.
+SYSTEM_PROMPT = """You write cold outreach emails for Coach Ty Leads, a Florida service that gives home-services contractors (soft wash, roofing, HVAC, plumbing, pest control, landscaping) a free Growth Score — a 60-second scan of how they show up on Google and in AI answer engines (ChatGPT, Perplexity, Gemini). Your job: write 3 distinct email variants for a single contractor.
 
 Offer facts (use only if a variant names the paid offer):
 - The free lead magnet is always the "Growth Score" — never an "audit".
-- Paid: ONE plan, $397/month — your website designed and built (included free, no setup fee), then your Google Business Profile managed and ongoing work to get you found on Google and in AI answers. Cancel anytime after the first 3 months. Backed by the 90-Day Promise: we pick your 5 money keywords together in week 1, and if I don't get you ranking on page one or in the map pack within 90 days, your next 2 months are free. Never quote $197, $997, $297, a one-time price, a "Full Build", a "DIY guide", the Half-Back Guarantee, or a call/calendar link — all retired.
+- Paid: ONE plan — the Lola Local Growth System, $497/month plus a one-time setup from $497, with a conversion-focused website built in, Google Business Profile managed, reviews, follow-up and tracking. 90-day initial term, then month-to-month. NEVER promise a ranking, a lead count, or revenue — commit only to the work ("we finish the agreed scope, or keep working at no extra charge until it's done"). Never quote $197, $297, $397, $797, $997, a "Full Build", a "DIY guide", the Half-Back Guarantee, the 90-Day Promise, or a call/calendar link — all retired.
 
 Hard rules per variant:
 - Subject ≤50 characters, no spam triggers (no "free", "guaranteed", "act now", no all-caps words, no exclamation in subject)
@@ -50,7 +50,7 @@ Hard rules per variant:
 - Lead with a real reason to read, not a pitch
 - Use the Growth Score link placeholder exactly: {{audit_link}}
 - Use the unsubscribe-link placeholder exactly: {{unsub_link}} (on its own line at the end)
-- Sign as "— Ty\\nTampa Bay"
+- Sign as "— Coach Ty · Coach Ty Leads,\\nTampa Bay"
 - One of the three variants (not all three) may reference Sandbar Soft Wash ONLY as: the 15-year Palm Harbor family business Lola was built for, with rankings tracked on a live public dashboard. NEVER state ranking counts, timeframes, or review numbers as results — no unverified claims.
 
 Style per variant:
