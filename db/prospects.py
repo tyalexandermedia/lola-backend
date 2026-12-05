@@ -130,6 +130,17 @@ async def list_prospects(status: Optional[str] = None, limit: int = 200) -> List
             return [dict(r) for r in await cur.fetchall()]
 
 
+async def get_prospect(prospect_id: int) -> Optional[dict]:
+    """One graded prospect by id — the real-data source for a site preview."""
+    async with aiosqlite.connect(DB_PATH) as db:
+        db.row_factory = aiosqlite.Row
+        async with db.execute(
+            "SELECT * FROM prospect_leads WHERE id = ?", (prospect_id,)
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
 async def update_prospect_status(prospect_id: int, status: str, notes: Optional[str] = None) -> bool:
     if status not in STATUSES:
         return False
