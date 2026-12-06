@@ -33,7 +33,7 @@ export default function SandbarCaseStudy() {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: 'Sandbar Soft Wash — Local Visibility Case Study',
-        description: 'How Lola rebuilt local visibility for Sandbar Soft Wash in Holiday, FL — tracked in the open on a live public dashboard.',
+        description: 'How Lola rebuilt local visibility for Sandbar Soft Wash in Holiday, FL — 6 paid jobs, $5,062 in paid work from Sep 29 to Oct 27.',
         author: { '@type': 'Person', '@id': 'https://tyalexandermedia.com#person' },
         publisher: { '@id': `${SITE_ORIGIN}/#business` },
         about: 'Sandbar Soft Wash',
@@ -109,8 +109,8 @@ export default function SandbarCaseStudy() {
             doc has real day-0 → day-30 snapshots to cite (D-014). */}
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {[
-            { v: 'Live', l: 'public ranking dashboard' },
-            { v: 'Weekly', l: 'work-delivered feed' },
+            { v: '6', l: 'paid jobs, Sep 29 to Oct 27' },
+            { v: '$5,062', l: 'paid work, counted in their CRM' },
             { v: '20+', l: 'cities served' },
             { v: '15+', l: 'years in business' },
           ].map((s) => (
@@ -145,7 +145,7 @@ export default function SandbarCaseStudy() {
             </p>
             <ul className="mt-3 flex flex-col gap-2.5 text-[14px] leading-[1.55] text-ink-2 sm:text-[15px]">
               <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Family-owned soft wash + pressure washing operation in Holiday, FL</span></li>
-              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Master certified · eco-friendly chemicals · fully insured</span></li>
+              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Trident Master Certified for pavers · eco-friendly chemicals · fully insured</span></li>
               <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Coach Ty&apos;s father&apos;s real business — the reason Lola exists</span></li>
               <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Service area covers 20+ cities across Tampa Bay + Pinellas County</span></li>
             </ul>
@@ -200,7 +200,7 @@ export default function SandbarCaseStudy() {
             {
               w: 'Ongoing',
               h: 'Every week, more visible',
-              body: 'The same proven checklist runs every week, and you can watch exactly what got done on a live dashboard. We also track whether ChatGPT, Perplexity, and Gemini name Sandbar when people ask for a pressure washer — and who they name instead when they don’t.',
+              body: 'The same proven checklist runs every week, and you can see exactly what got done on your client dashboard. We also track whether ChatGPT, Perplexity, and Gemini name Sandbar when people ask for a pressure washer — and who they name instead when they don’t.',
               moves: ['Fresh Google posts weekly', 'Review request after every job', 'AI answers tracked weekly', 'Checked every month'],
             },
           ].map((p) => (
@@ -236,15 +236,15 @@ export default function SandbarCaseStudy() {
           className="mt-3 font-bold leading-[1.1] tracking-[-0.02em] text-white"
           style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.25rem)' }}
         >
-          Same playbook every Lola client gets — tracked in the open.
+          Same playbook every Lola client gets.
         </h2>
         <p className="mt-4 max-w-[720px] text-[15px] leading-[1.6] text-ink-2 sm:text-[16px]">
           What we promised at the start of the engagement: <span className="text-white font-semibold">visibility, clicks, calls,
           form fills.</span> What the first month built: a Google Business Profile that
           finally looks like a 15-year operation, a clean citation footprint, schema AI
-          agents can actually read, and a public ranking tracker logging every snapshot.
-          The results publish themselves on the live dashboard below — we don&apos;t quote
-          numbers here until the tracker has the receipts. Closing the leads is still on
+          agents can actually read, and an instant-price site that turns visits into booked
+          jobs. From Sep 29 to Oct 27 that came to 6 paid jobs worth $5,062, counted in
+          Sandbar&apos;s own CRM. Closing the leads is still on
           the crew — that&apos;s the craft, and they&apos;re great at it.
         </p>
       </section>
@@ -277,41 +277,6 @@ export default function SandbarCaseStudy() {
       )}
 
       {/* ── SEE IT LIVE ───────────────────────────────────── */}
-      {/* Turns the proof story into LIVE proof: the same dashboard every
-          client logs into, no login. The dashboard degrades gracefully
-          (shows "what we watch" + the work-delivered feed before the first
-          ranking snapshot), so this is honest whether sparse or full — and
-          it gets richer every weekly refresh. No fabricated numbers here. */}
-      <section className="mt-6 overflow-hidden rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/[0.06] via-transparent to-transparent p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/[0.08] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-300">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Live system
-          </span>
-          <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-ink-3">
-            Not a screenshot
-          </p>
-        </div>
-        <h2
-          className="mt-3 font-bold leading-[1.1] tracking-[-0.02em] text-white"
-          style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}
-        >
-          See Sandbar&apos;s live dashboard.
-        </h2>
-        <p className="mt-3 max-w-[700px] text-[15px] leading-[1.6] text-ink-2 sm:text-[16px]">
-          Sandbar runs on the exact dashboard every Lola client logs into — keyword
-          ranking history, AI Share-of-Voice, and the week-by-week work-delivered feed,
-          refreshed on a weekly cadence. No login, no sales screenshot. Open the real thing.
-        </p>
-        <a
-          href="/r/client/sandbar"
-          onClick={() => track('sandbar_dashboard_clicked', { from: 'case_study' })}
-          className="mt-5 inline-flex h-14 items-center justify-center gap-2 rounded-[12px] border border-emerald-500/40 bg-emerald-500/[0.06] px-6 text-[14px] font-semibold uppercase tracking-[0.05em] text-emerald-300 transition hover:border-emerald-400/60 hover:bg-emerald-500/[0.12] sm:text-[15px]"
-        >
-          Open the live Sandbar dashboard ↗
-        </a>
-      </section>
-
       {/* ── HONESTY NOTE ──────────────────────────────────── */}
       <section className="mt-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 sm:p-7">
         <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-ink-3">
@@ -320,10 +285,10 @@ export default function SandbarCaseStudy() {
         <p className="mt-3 text-[14px] leading-[1.6] text-ink-2 sm:text-[15px]">
           Sandbar is Coach Ty&apos;s family business and the reason Lola was built — we
           have a clear conflict of interest in writing about them, so we&apos;re flagging it
-          out loud. The only numbers on this page (20+ cities / 15+ years) are verifiable
-          facts about the business itself. Ranking and review results are deliberately
-          absent: they publish on the live dashboard linked above as the weekly snapshots
-          accumulate, and we&apos;ll quote them here only once that tracker shows them.
+          out loud. The numbers on this page are facts about the business itself (20+ cities,
+          15+ years) and the 6 paid jobs worth $5,062 counted in Sandbar&apos;s own CRM from
+          Sep 29 to Oct 27. Ranking and review results stay off this page until we have
+          before-and-after snapshots to show.
         </p>
       </section>
 

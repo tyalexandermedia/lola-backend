@@ -971,7 +971,7 @@ const GUIDE_URL =
 
 const CASE_STUDY_URL =
   (import.meta.env.VITE_CASE_STUDY_URL as string | undefined) ||
-  '/r/client/sandbar';
+  '/case-studies/sandbar';
 
 function withUtm(
   url: string,
@@ -1165,7 +1165,7 @@ function ResultsFooter({ audit, cta }: { audit: AuditResult; cta: ResultsCta }) 
             onClick={onCaseStudyClick}
             className="text-[14px] font-medium text-gold/75 transition hover:text-gold hover:underline"
           >
-            → See the playbook running on Sandbar Soft Wash — live dashboard
+            → See the playbook that booked Sandbar Soft Wash 6 paid jobs
           </a>
           {cta.href ? (
             <a

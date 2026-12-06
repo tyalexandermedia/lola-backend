@@ -301,8 +301,8 @@ function BuyScreen() {
         </p>
         <p className="text-[13px] text-ink-3">
           Real proof:{' '}
-          <a href="/r/client/sandbar" className="text-gold underline-offset-2 hover:underline">
-            see a live client dashboard — no login →
+          <a href="/case-studies/sandbar" className="text-gold underline-offset-2 hover:underline">
+            Sandbar Soft Wash: 6 paid jobs, $5,062, Sep 29 to Oct 27 →
           </a>
         </p>
       </section>

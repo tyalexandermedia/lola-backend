@@ -293,23 +293,23 @@ function SandbarProof() {
         <p className="mt-4 text-[15px] leading-[1.65] text-ink-2">
           Sandbar Soft Wash is Ty&rsquo;s father&rsquo;s business, and the original testing ground for
           the Lola Local Growth System. It&rsquo;s where the plan you&rsquo;re looking at was built and
-          run before it was offered to anyone else — which is why the progress is tracked in the
-          open, on a live public dashboard you can check yourself.
+          run before it was offered to anyone else. From Sep 29 to Oct 27, Sandbar booked 6 paid
+          jobs worth $5,062, counted in its own CRM.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
-            href="/r/client/sandbar"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/case-studies/sandbar"
             className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-gold/40 px-5 py-2.5 text-[14px] font-bold text-gold transition hover:border-gold/70 hover:bg-gold/[0.08]"
           >
-            See the live dashboard ↗
+            Read the case study
           </a>
           <a
-            href="/case-studies/sandbar"
+            href="https://www.sandbarsoftwash.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-[48px] items-center justify-center rounded-xl px-5 py-2.5 text-[14px] font-semibold text-ink underline decoration-gold/40 underline-offset-4 transition hover:decoration-gold"
           >
-            Read the case study
+            See the live site ↗
           </a>
         </div>
       </div>

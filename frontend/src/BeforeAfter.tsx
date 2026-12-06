@@ -109,12 +109,12 @@ export default function BeforeAfter() {
       <p className="mt-3 text-[13px] leading-[1.55] text-ink-3">
         Screenshots of the real site, before and after.{' '}
         <a
-          href="/r/client/sandbar"
+          href="/case-studies/sandbar"
           className="text-gold underline-offset-4 hover:underline"
         >
-          The numbers are on the live dashboard
-        </a>{' '}
-        — I&apos;m not going to type them at you here.
+          Read how it was built
+        </a>
+        .
       </p>
     </div>
   );

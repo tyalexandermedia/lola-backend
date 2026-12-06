@@ -40,11 +40,11 @@ export const PORTFOLIO: PortfolioSite[] = [
     name: 'Sandbar Soft Wash',
     url: 'https://www.sandbarsoftwash.com',
     vertical: 'Soft Wash / Pressure Washing',
-    location: 'Palm Harbor, FL',
+    location: 'Holiday, FL',
     // D-014: verifiable facts only (15+ years, 20+ cities, the public
     // dashboard). No ranking claim until the tracker has day-0 → day-30
     // receipts.
-    blurb: 'A 15+ year business serving 20+ Tampa Bay cities — the founding proof story, rebuilt in the open on a live public dashboard.',
+    blurb: 'A 15+ year business serving 20+ Tampa Bay cities — the founding proof story: 6 paid jobs, $5,062 in paid work from Sep 29 to Oct 27.',
   },
   // NOTE: the Dunedin exterior-cleaning build (formerly listed here as "Tampa
   // Bay Power Clean") is intentionally NOT a portfolio entry. It isn't a Lola

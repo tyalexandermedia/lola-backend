@@ -96,19 +96,19 @@ export default function CaseStudiesIndex() {
               className="group relative flex flex-col rounded-[14px] border border-gold/30 bg-gradient-to-br from-surface via-surface to-[#15110A] p-6 shadow-[0_0_28px_rgba(212,175,55,0.10)] transition-all hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_0_44px_rgba(212,175,55,0.22)] sm:p-7"
             >
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-                Pressure Washing · Palm Harbor, FL
+                Pressure Washing · Holiday, FL
               </p>
               <h2 className="mt-3 text-[24px] font-bold tracking-[-0.01em] text-white sm:text-[28px]">
                 Sandbar Soft Wash
               </h2>
               <p className="mt-3 flex-1 text-[14px] leading-[1.6] text-ink-2 sm:text-[15px]">
                 The original proof story — Coach Ty&apos;s father&apos;s 15+ year
-                master-certified family business, and the reason Lola exists. Every
-                move tracked in the open.
+                family business, and the reason Lola exists. 6 paid jobs, $5,062 in
+                paid work from Sep 29 to Oct 27.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-2">
                 <span className="rounded-full border border-gold/30 bg-gold/[0.08] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
-                  Live tracker
+                  6 paid jobs · $5,062
                 </span>
                 <span className="rounded-full border border-gold/30 bg-gold/[0.08] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
                   20+ cities
@@ -123,27 +123,6 @@ export default function CaseStudiesIndex() {
             </a>
           )}
 
-          {/* Live dashboard card — public proof you can hand a prospect. */}
-          <a
-            href="/r/client/sandbar"
-            onClick={() => track('case_studies_card_clicked', { slug: 'sandbar', kind: 'live' })}
-            className="group relative flex flex-col rounded-[14px] border border-emerald-500/30 bg-gradient-to-br from-surface via-surface to-[#0A1410] p-6 shadow-[0_0_28px_rgba(16,185,129,0.10)] transition-all hover:-translate-y-1 hover:border-emerald-500/60 sm:p-7"
-          >
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-300">
-              <span aria-hidden className="mr-1">●</span>Live dashboard · updated weekly
-            </p>
-            <h2 className="mt-3 text-[24px] font-bold tracking-[-0.01em] text-white sm:text-[28px]">
-              Sandbar Soft Wash — live data
-            </h2>
-            <p className="mt-3 flex-1 text-[14px] leading-[1.6] text-ink-2 sm:text-[15px]">
-              The real ranking history, AI Share of Voice, and calls/leads/clicks Lola is driving
-              right now. No login. PII stripped. The dashboard we&apos;d hand your business too.
-            </p>
-            <p className="mt-5 text-[13px] font-bold uppercase tracking-[0.06em] text-emerald-300 transition group-hover:translate-x-1">
-              Open the live dashboard →
-            </p>
-          </a>
-
           {/* Honest placeholder card — we're explicit it's coming, no
               fake business names or fabricated numbers. */}
           <div className="flex flex-col rounded-[14px] border border-dashed border-white/[0.10] bg-white/[0.01] p-6 sm:p-7">
@@ -155,7 +134,7 @@ export default function CaseStudiesIndex() {
             </h2>
             <p className="mt-3 flex-1 text-[14px] leading-[1.6] text-ink-3 sm:text-[15px]">
               When a roadmap client agrees to go public, this is where their story lands.
-              Real numbers from the live tracker, week-by-week playbook breakdown, AI
+              Real numbers, a week-by-week playbook breakdown, AI
               Share-of-Voice graphs. Want to be next?
             </p>
             <a

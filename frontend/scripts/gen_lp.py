@@ -233,7 +233,7 @@ SERVICES = {
             ("How fast will I see new bookings?",
              "First movement usually lands in 30–90 days. We agree the search terms we track in week 1 and back it with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Most washers see new GBP calls within 6-8 weeks."),
             ("Do you understand soft wash vs pressure wash?",
-             "Yes. Coach Ty's dad runs Sandbar Soft Wash in Palm Harbor — 15+ years, master certified. We know the difference and we optimize for both."),
+             "Yes. Coach Ty's dad runs Sandbar Soft Wash in Holiday, FL — 15+ years, fully insured, Trident Master Certified for pavers. We know the difference and we optimize for both."),
             ("Is there a contract?",
              "No long contract. The Local Growth System is $497/month plus a one-time setup from $497 — a conversion-focused website built in, plus Google visibility, reviews, tracking and follow-up — on a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
             ("Can you handle a seasonal schedule?",
@@ -848,7 +848,7 @@ def render_page(svc_slug, svc, city_slug, city):
 <div class="founding">
 <p class="eyebrow">&#128737;&#65039; Our launch commitment</p>
 <h3 style="margin-top:8px">We agree the scope and the search terms we track before work starts — then we finish the agreed foundation, in writing.</h3>
-<p>That's the deal on every plan: we agree the launch scope and the search terms we track up front, and if we don't finish the agreed foundation within the documented launch window for reasons on our side, we keep working at no extra management charge until it's done. Results still depend on competition, reviews and how fast you answer — we commit to the work, not to a specific ranking. Real proof you can verify: <strong><a href="https://www.sandbarsoftwash.com" target="_blank" rel="noopener">Sandbar Soft Wash</a></strong> — Coach Ty's father's Palm Harbor pressure-washing business, 15+ years, master certified, and the original testing ground for the Lola Local Growth System. We get you found when people ask ChatGPT, Perplexity, Gemini, or Google for a company like yours — that's where your next customer is already searching. Your {esc(cname)} {esc(svc["name"])} case study is being written right now. Want to be it?</p>
+<p>That's the deal on every plan: we agree the launch scope and the search terms we track up front, and if we don't finish the agreed foundation within the documented launch window for reasons on our side, we keep working at no extra management charge until it's done. Results still depend on competition, reviews and how fast you answer — we commit to the work, not to a specific ranking. Real proof you can verify: <strong><a href="https://www.sandbarsoftwash.com" target="_blank" rel="noopener">Sandbar Soft Wash</a></strong> — Coach Ty's father's Holiday, FL pressure-washing business, 15+ years, Trident Master Certified for pavers, and the original testing ground for the Lola Local Growth System. We get you found when people ask ChatGPT, Perplexity, Gemini, or Google for a company like yours — that's where your next customer is already searching. Your {esc(cname)} {esc(svc["name"])} case study is being written right now. Want to be it?</p>
 <span class="spots">One client per trade, per agreed territory · once yours is taken, it's taken</span>
 </div>
 
@@ -860,7 +860,7 @@ def render_page(svc_slug, svc, city_slug, city):
 <div class="divider"></div>
 
 <h2>Built by Coach Ty in Tampa Bay</h2>
-<p>I'm Coach Ty. I answer my own phone. &#128241; I built Lola because my dad's pressure-washing business (<a href="https://www.sandbarsoftwash.com" target="_blank" rel="noopener">Sandbar Soft Wash</a>, Palm Harbor) kept losing jobs to bigger competitors who weren't doing better work — just better Google. Lola fixes that for local service businesses across {esc(cname)} and {esc(city["nearby"])}. You answer the phone. I plus a team of AI agents handle the ranking — on Google and on AI search.</p>
+<p>I'm Coach Ty. I answer my own phone. &#128241; I built Lola because my dad's pressure-washing business (<a href="https://www.sandbarsoftwash.com" target="_blank" rel="noopener">Sandbar Soft Wash</a>, Holiday, FL) kept losing jobs to bigger competitors who weren't doing better work — just better Google. Lola fixes that for local service businesses across {esc(cname)} and {esc(city["nearby"])}. You answer the phone. I plus a team of AI agents handle the ranking — on Google and on AI search.</p>
 
 <h2>FAQ</h2>
 {faq_details}
@@ -1029,7 +1029,7 @@ h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,4vw,2.5rem);line-h
 
 <div class="coachty">
 <p class="eyebrow">Why Lola</p>
-<p>I'm Coach Ty. I answer my own phone. &#128241; I built Lola because my dad's pressure-washing business (<a href="https://www.sandbarsoftwash.com" target="_blank" rel="noopener">Sandbar Soft Wash</a>, Palm Harbor — 15+ years, master certified) kept losing jobs to bigger competitors with worse work but better Google. Lola fixes that for local service businesses. On every plan we agree the search terms we track in week 1 and back the work with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Built with faith, run with hustle, and yes — there's a dog named Lola. &#128062;</p>
+<p>I'm Coach Ty. I answer my own phone. &#128241; I built Lola because my dad's pressure-washing business (<a href="https://www.sandbarsoftwash.com" target="_blank" rel="noopener">Sandbar Soft Wash</a>, Holiday, FL — 15+ years, Trident Master Certified for pavers) kept losing jobs to bigger competitors with worse work but better Google. Lola fixes that for local service businesses. On every plan we agree the search terms we track in week 1 and back the work with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Built with faith, run with hustle, and yes — there's a dog named Lola. &#128062;</p>
 </div>
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;padding:24px 0;border-top:1px solid rgba(255,255,255,0.08)">
