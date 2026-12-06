@@ -17,11 +17,11 @@ import { useReveal } from './lib/useReveal';
 import { track } from './analytics';
 import { SITE_ORIGIN, usePageMeta } from './lib/seo';
 
-// D-014: the Sandbar case-study page is held until the ranking tracker has
-// verified day-0 → day-30 receipts. Flip VITE_SHOW_SANDBAR_CASE_STUDY=true
-// to republish the card + page together.
+// D-014 released 2026-08-20 (see App.tsx): the Sandbar case study is published,
+// so its card shows by default, matching the route. Set
+// VITE_SHOW_SANDBAR_CASE_STUDY=false to pull the card and page together.
 const SHOW_SANDBAR_CASE_STUDY =
-  (import.meta.env.VITE_SHOW_SANDBAR_CASE_STUDY as string | undefined) === 'true';
+  (import.meta.env.VITE_SHOW_SANDBAR_CASE_STUDY as string | undefined) !== 'false';
 
 export default function CaseStudiesIndex() {
   usePageMeta('/case-studies');
