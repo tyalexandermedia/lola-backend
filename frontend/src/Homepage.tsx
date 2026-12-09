@@ -27,7 +27,7 @@ import { FOUNDER } from './lib/lola';
 
 import AnswerBlock from './AnswerBlock';
 import { HOME_QA } from './lib/pageMeta';
-import { PLAN, GUARANTEE } from './lib/pricing';
+import { PLAN, PLAN_GROWTH, GUARANTEE } from './lib/pricing';
 import { startHref } from './lib/checkout';
 import { track } from './analytics';
 import Vsl from './Vsl';
@@ -46,9 +46,9 @@ const SANDBAR_RESULT = { jobs: 6, booked: '$5,062', window: 'Sep 29 to Oct 27', 
 /** One gold button for every primary ask on the page. */
 const GOLD_CTA =
   'group inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full ' +
-  'bg-gold px-7 text-[15px] font-semibold text-on-gold ' +
+  'bg-gradient-to-r from-[#D9B24C] to-[#F4D47C] px-7 text-[15px] font-semibold text-[#17130A] ' +
   'shadow-[0_8px_24px_-10px_rgba(212,175,55,0.6)] ' +
-  'transition-all duration-200 hover:bg-gold-bright hover:shadow-[0_12px_30px_-10px_rgba(212,175,55,0.75)] ' +
+  'transition-all duration-200 hover:brightness-105 hover:shadow-[0_12px_30px_-10px_rgba(212,175,55,0.75)] ' +
   'active:scale-[0.99]';
 
 function cta(location: string, name: string) {
@@ -70,7 +70,7 @@ export default function Homepage() {
       <HowItWorks />
       <MeetTy />
       <OfferSection />
-      <div className="mt-20 sm:mt-28">
+      <div className="mx-auto mt-20 w-full max-w-[1040px] sm:mt-28">
         <AnswerBlock items={HOME_QA} heading="Straight answers" kicker="Straight answers" collapsible />
       </div>
       <FinalCta />
@@ -281,7 +281,9 @@ function OfferSection() {
             {PLAN.price}
             <span className="ml-1.5 text-[17px] font-medium tracking-normal text-ink-3">{PLAN.period}</span>
           </p>
-          <p className="mt-4 text-[15px] leading-[1.55] text-ink-2">{PLAN.terms}</p>
+          <p className="mt-4 text-[15px] leading-[1.55] text-ink-2">
+            Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. 90 days, then month-to-month.
+          </p>
           <p className="mt-6 text-[15px] font-semibold leading-[1.55] text-ink">{GUARANTEE.short}</p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <a href="/growth-score" onClick={cta('offer', 'growth_score')} className={`${GOLD_CTA} w-full sm:w-auto`}>
