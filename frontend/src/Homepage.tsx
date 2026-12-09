@@ -77,7 +77,7 @@ export default function Homepage() {
       <OfferSection />
       <FromTy />
       <div className={`${COL} mt-24 sm:mt-32`}>
-        <AnswerBlock items={HOME_QA} heading="Straight answers" kicker="Straight answers" collapsible />
+        <AnswerBlock items={HOME_QA} heading="Straight answers" collapsible />
       </div>
       <FinalCta />
     </main>
@@ -220,8 +220,7 @@ function ProofSection() {
           </blockquote>
           <p className="mt-8 max-w-[520px] text-[17px] leading-[1.65] text-ink-2">
             Sandbar is my dad's soft-wash business in Holiday, FL. Customers price the job on the site,
-            pick a day and prepay. {SANDBAR_RESULT.jobs} paid jobs, {SANDBAR_RESULT.booked}, {SANDBAR_RESULT.window},
-            counted in Sandbar's own CRM.
+            pick a day and prepay. That's where the numbers above came from.
           </p>
           <a href="/case-studies/sandbar" onClick={cta('proof', 'case_study')} className={`${LINK} mt-6 inline-block text-[15px]`}>
             How Sandbar's site works
