@@ -99,9 +99,9 @@ export default function QuoteMachine() {
           <span className="w-[42px]" aria-hidden />
         </div>
 
-        <div className="p-5 sm:p-6 lg:min-h-[438px]">
+        <div className="p-5 sm:p-6 lg:flex lg:min-h-[438px] lg:flex-col">
           {phase === 'pick' && (
-            <div className="demo-in">
+            <div className="demo-in lg:flex lg:flex-1 lg:flex-col">
               <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#F4D47C]">1 · Your trade</p>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {TRADES.map((t) => (
@@ -141,6 +141,18 @@ export default function QuoteMachine() {
               <p className="mt-3 text-center text-[11.5px] text-[#8B93A3]">
                 Sample prices for a made-up company. Nothing is sent.
               </p>
+              {/* What happens after the price, so the reserved space under the
+                  button reads as the rest of the flow instead of an empty box. */}
+              <ol className="mt-6 grid grid-cols-3 gap-2 border-t border-[#232834] pt-5 lg:mt-auto">
+                {['Price in seconds', 'They accept it', 'Day booked'].map((label, i) => (
+                  <li key={label} className="text-center">
+                    <span className="mx-auto flex h-7 w-7 items-center justify-center rounded-full border border-[#F4D47C]/40 text-[12px] font-bold text-[#F4D47C]">
+                      {i + 1}
+                    </span>
+                    <span className="mt-2 block text-[11.5px] font-semibold leading-[1.3] text-[#AEB5C2]">{label}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
           )}
 

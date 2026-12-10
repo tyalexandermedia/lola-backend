@@ -73,7 +73,7 @@ export default function Homepage() {
       <OfferSection />
       <HowItWorks />
       <FromTy />
-      <div className={`${COL} mt-24 sm:mt-32`}>
+      <div className={`${COL} mt-20 sm:mt-28`}>
         <AnswerBlock items={HOME_QA} heading="Straight answers" collapsible />
       </div>
       <BookSection />
@@ -196,7 +196,7 @@ function Hero() {
    A customer's own words beside the real site that booked the jobs. */
 function ProofSection() {
   return (
-    <section id="sandbar-results" className="mx-auto mt-24 w-full max-w-[960px] scroll-mt-24 sm:mt-32">
+    <section id="sandbar-results" className="mx-auto mt-20 w-full max-w-[960px] scroll-mt-24 sm:mt-28">
       <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[1.25fr_0.75fr] md:gap-16">
         <div>
           <blockquote>
@@ -246,31 +246,48 @@ const BUILD: ReadonlyArray<string> = [
 
 function OfferSection() {
   return (
-    <section id="offer" className={`${COL} mt-24 scroll-mt-24 sm:mt-32`}>
+    <section id="offer" className={`${COL} mt-20 scroll-mt-24 sm:mt-28`}>
       <h2 className={H2}>One offer: the same system Sandbar runs.</h2>
       <p className="mt-4 text-[17px] leading-[1.65] text-ink-2">
         I build it for your business, then I run it every month. You get a direct line to me.
       </p>
-      <ul className="mt-8">
-        {BUILD.map((line) => (
-          <li key={line} className="border-t border-ink/12 py-4 text-[17px] leading-[1.6] text-ink">
-            {line}
-          </li>
-        ))}
-      </ul>
-      <div className="border-t border-ink/12 pt-8">
-        <p className="font-display text-[34px] font-bold leading-none tracking-[-0.02em] text-ink sm:text-[44px]">
-          {PLAN.price}
-          <span className="text-ink-3">{PLAN.period}</span>
-        </p>
-        <p className="mt-3 text-[16px] leading-[1.6] text-ink-2">
-          Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. 90 days, then month-to-month.
-        </p>
-        <p className="mt-3 text-[16px] leading-[1.6] text-ink">{GUARANTEE.short}</p>
-        <a href="#book" onClick={cta('offer', 'book')} className={`${GOLD_CTA} mt-8 w-full px-7 py-3 sm:w-auto`}>
-          Book my free 20-minute call
-          <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-        </a>
+      <div className="mt-8 overflow-hidden rounded-2xl border border-ink/10 bg-[#FFFFFF] shadow-lift">
+        <ul className="px-5 py-2 sm:px-8 sm:py-4">
+          {BUILD.map((line, i) => (
+            <li
+              key={line}
+              className={`flex gap-3.5 py-3.5 text-[16.5px] leading-[1.55] text-ink ${i ? 'border-t border-ink/8' : ''}`}
+            >
+              <span
+                aria-hidden
+                className="mt-[3px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-gold/15 text-[12px] font-bold text-gold"
+              >
+                ✓
+              </span>
+              {line}
+            </li>
+          ))}
+        </ul>
+        <div className="border-t border-ink/10 bg-ink/[0.025] px-5 py-7 sm:flex sm:items-end sm:justify-between sm:gap-8 sm:px-8">
+          <div>
+            <p className="font-display text-[38px] font-bold leading-none tracking-[-0.02em] text-ink sm:text-[46px]">
+              {PLAN.price}
+              <span className="text-[0.55em] font-semibold text-ink-3">{PLAN.period}</span>
+            </p>
+            <p className="mt-3 text-[15px] leading-[1.6] text-ink-2">
+              Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. 90 days, then month-to-month.
+            </p>
+            <p className="mt-2 text-[15px] leading-[1.6] text-ink-2">{GUARANTEE.short}</p>
+          </div>
+          <a
+            href="#book"
+            onClick={cta('offer', 'book')}
+            className={`${GOLD_CTA} mt-6 w-full shrink-0 whitespace-nowrap px-7 py-3 sm:mt-0 sm:w-auto`}
+          >
+            Book my free call
+            <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -285,12 +302,12 @@ const STEPS: ReadonlyArray<{ title: string; body: string }> = [
 
 function HowItWorks() {
   return (
-    <section className={`${COL} mt-24 sm:mt-32`}>
+    <section className={`${COL} mt-20 sm:mt-28`}>
       <h2 className={H2}>How it works</h2>
       <ol className="mt-8">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-5 border-t border-ink/12 py-6 sm:gap-8">
-            <span className="w-6 shrink-0 font-display text-[19px] font-bold text-gold">{i + 1}</span>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/40 font-display text-[15px] font-bold text-gold">{i + 1}</span>
             <p className="text-[17px] leading-[1.6] text-ink-2">
               <span className="font-semibold text-ink">{s.title}</span> {s.body}
             </p>
@@ -304,7 +321,7 @@ function HowItWorks() {
 /* ── FROM TY ── the bio, two sentences and a face. ────────────────────── */
 function FromTy() {
   return (
-    <section id="founder" className={`${COL} mt-20 scroll-mt-24 border-t border-ink/12 pt-10 sm:mt-28`}>
+    <section id="founder" className={`${COL} mt-16 scroll-mt-24 border-t border-ink/12 pt-10 sm:mt-20`}>
       <div className="flex items-start gap-5">
         <img
           src="/images/ty-coaching-gym.jpg"
@@ -330,9 +347,17 @@ function BookSection() {
   return (
     <section
       id="book"
-      className="relative left-1/2 right-1/2 mt-24 -mx-[50vw] w-screen scroll-mt-14 qm-night py-16 sm:mt-32 sm:py-24"
+      className="relative left-1/2 right-1/2 mt-20 -mx-[50vw] w-screen scroll-mt-14 qm-night py-16 sm:mt-28 sm:py-24"
     >
       <div className="mx-auto max-w-[760px] px-4 sm:px-6">
+        <img
+          src="/images/ty-coaching-gym.jpg"
+          alt="Coach Ty, who takes the call himself"
+          loading="lazy"
+          width={360}
+          height={450}
+          className="mx-auto mb-6 h-[72px] w-[72px] rounded-full object-cover object-top ring-2 ring-[#F4D47C]/60 ring-offset-4 ring-offset-[#0B0D12]"
+        />
         <h2 className="text-center font-display text-[32px] font-bold leading-[1.08] tracking-[-0.025em] text-[#FFFFFF] sm:text-[48px]">
           Book your free 20-minute call.
         </h2>
