@@ -1,24 +1,24 @@
 /**
  * Coach Ty Leads — marketing homepage at `/`.
  *
- * 2026-12-09, second pass on Ty's feedback: keep the cover (the dark hero,
- * the instant-quote demo and the Sandbar scoreboard) exactly as it was, and
- * make everything under it one quiet, smooth scroll. He sees a lot of sites
- * built the same way and wants to stay away from that look, so below the
- * hero there are no stacked cards, no icon grids, no checkmark lists, no
- * letterspaced eyebrow labels and no gradient panels: one column of type,
- * hairline rules, real photos and the one real result.
+ * 2026-12-10: one offer, one ask. Ty wants the site to feel as plainly
+ * trustworthy as Sandbar's and to sell one thing; packaging happens on the
+ * call. So every button on the page books the free 20-minute call, and the
+ * HighLevel calendar sits on the page itself (#book) — no second page, no
+ * Growth Score detour, no webhook between a booking and HighLevel.
  *
- *   cover → Jay Miller's words + Sandbar's real site → how it works →
- *   the price → a short line from Ty → FAQ → one closing ask.
+ *   cover (kept) → Jay Miller + Sandbar's real site → the one offer and its
+ *   price → how it works → a short line from Ty → FAQ → the calendar.
  *
- * Honesty rules still hold: the only result shown is Sandbar's, counted in
- * its own HighLevel account; the Jay Miller line is his public Google review,
- * quoted exactly, with no star rating or review count; the quote demo shows
- * SAMPLE prices for a made-up company and never Sandbar's.
+ * Patterns taken from the top-converting service pages studied that day:
+ * one primary action repeated, proof beside the ask, the founder's face,
+ * the price in public, a short form (the calendar's), and nothing else to
+ * click. Below the cover there are still no cards, icon grids or checkmarks.
  *
- * SSR-safe: static markup that renders with react-dom/server (prerender.mjs).
- * Pricing and links come from lib/pricing and lib/checkout, not this file.
+ * Honesty rules hold: the only result shown is Sandbar's, counted in its own
+ * HighLevel account; the Jay Miller line is his public Google review, quoted
+ * exactly, with no star rating or review count; the quote demo shows SAMPLE
+ * prices for a made-up company and never Sandbar's.
  */
 
 import { FOUNDER } from './lib/lola';
@@ -26,16 +26,13 @@ import { FOUNDER } from './lib/lola';
 import AnswerBlock from './AnswerBlock';
 import { HOME_QA } from './lib/pageMeta';
 import { PLAN, PLAN_GROWTH, GUARANTEE } from './lib/pricing';
-import { startHref } from './lib/checkout';
+import { BookingCalendar } from './Book';
 import { track } from './analytics';
 import Vsl from './Vsl';
 import QuoteMachine from './QuoteMachine';
 import StatCounter from './StatCounter';
 import { usePageMeta } from './lib/seo';
 import { useReveal } from './lib/useReveal';
-
-// Every "Start" on this page resolves through one rule (see lib/checkout).
-const START = startHref();
 
 /** Sandbar's real result, counted in its HighLevel account on 2026-11-18:
  *  6 won jobs tagged website-quote-form, created Sep 29 to Oct 27 2026,
@@ -73,18 +70,18 @@ export default function Homepage() {
       {/* Renders nothing until VITE_VSL_URL is set. */}
       <Vsl />
       <ProofSection />
-      <HowItWorks />
       <OfferSection />
+      <HowItWorks />
       <FromTy />
       <div className={`${COL} mt-24 sm:mt-32`}>
         <AnswerBlock items={HOME_QA} heading="Straight answers" collapsible />
       </div>
-      <FinalCta />
+      <BookSection />
     </main>
   );
 }
 
-/* ── COVER ── kept exactly as it is on the live site (Ty's call, Dec 9). ── */
+/* ── COVER ── the look Ty kept on Dec 9; on Dec 10 its two asks became one. */
 function Hero() {
   return (
     // Full-bleed dark band: the one place on the page that looks like a weapon,
@@ -133,33 +130,27 @@ function Hero() {
               <span className="font-semibold text-[#FFFFFF]">You show up and do the work.</span>
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <a
-                href="/growth-score"
-                onClick={() => { try { track('home_cta_click', { location: 'hero', cta: 'growth_score' }); } catch { /* noop */ } }}
-                className={`${GOLD_CTA} w-full px-6 py-3 sm:w-auto`}
+                href="#book"
+                onClick={cta('hero', 'book')}
+                className={`${GOLD_CTA} w-full px-7 py-3 sm:w-auto`}
               >
-                Run my free Growth Score
+                Book my free 20-minute call
                 <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
               </a>
               <a
-                href="/book"
-                onClick={() => { try { track('home_cta_click', { location: 'hero', cta: 'book' }); } catch { /* noop */ } }}
-                className="inline-flex min-h-[52px] items-center justify-center rounded-lg border border-[#F4D47C]/45 px-5 text-[14px] font-semibold text-[#F4D47C] transition-colors hover:bg-[#F4D47C]/10"
+                href={`sms:${FOUNDER.phone}?&body=${encodeURIComponent('Hi Ty, quick question about Coach Ty Leads.')}`}
+                onClick={cta('hero', 'text')}
+                className="text-center text-[14.5px] font-semibold text-[#F4D47C] underline decoration-[#F4D47C]/35 underline-offset-[6px] hover:decoration-[#F4D47C]"
               >
-                Book a free 20-minute call
+                or text me at {FOUNDER.phoneDisplay}
               </a>
             </div>
 
             <p className="mt-4 text-[14px] text-[#AEB5C2]">
-              <span className="font-semibold text-[#FFFFFF]">{PLAN.price}{PLAN.period}</span>
-              {' '}· setup from {PLAN_GROWTH.oneTime.amount} · 90 days, then month-to-month ·{' '}
-              <a
-                href={`sms:${FOUNDER.phone}?&body=${encodeURIComponent('Hi Ty — quick question about Coach Ty Leads.')}`}
-                className="underline decoration-[#AEB5C2]/40 underline-offset-4 hover:text-[#F4D47C]"
-              >
-                text Ty directly
-              </a>
+              One offer: <span className="font-semibold text-[#FFFFFF]">{PLAN.price}{PLAN.period}</span>
+              {' '}plus setup from {PLAN_GROWTH.oneTime.amount}. 90 days, then month-to-month.
             </p>
           </div>
 
@@ -202,8 +193,7 @@ function Hero() {
 }
 
 /* ── PROOF ────────────────────────────────────────────────────────────────
-   The cover already shows the numbers, so this is the human half: a
-   customer's own words beside the real site that booked the jobs. */
+   A customer's own words beside the real site that booked the jobs. */
 function ProofSection() {
   return (
     <section id="sandbar-results" className="mx-auto mt-24 w-full max-w-[960px] scroll-mt-24 sm:mt-32">
@@ -245,11 +235,52 @@ function ProofSection() {
   );
 }
 
-/* ── HOW IT WORKS ── three lines of type under one rule each. ─────────── */
+/* ── THE OFFER ── one offer, the same system Sandbar runs. ────────────── */
+const BUILD: ReadonlyArray<string> = [
+  'A website for your trade and your towns, with an instant price by address.',
+  'Customers accept the price and pick a day online.',
+  'Every new lead gets a text back in seconds, and missed calls get one too.',
+  'Review requests go out after every job.',
+  'Your Google profile and call tracking, handled every month.',
+];
+
+function OfferSection() {
+  return (
+    <section id="offer" className={`${COL} mt-24 scroll-mt-24 sm:mt-32`}>
+      <h2 className={H2}>One offer: the same system Sandbar runs.</h2>
+      <p className="mt-4 text-[17px] leading-[1.65] text-ink-2">
+        I build it for your business, then I run it every month. You get a direct line to me.
+      </p>
+      <ul className="mt-8">
+        {BUILD.map((line) => (
+          <li key={line} className="border-t border-ink/12 py-4 text-[17px] leading-[1.6] text-ink">
+            {line}
+          </li>
+        ))}
+      </ul>
+      <div className="border-t border-ink/12 pt-8">
+        <p className="font-display text-[34px] font-bold leading-none tracking-[-0.02em] text-ink sm:text-[44px]">
+          {PLAN.price}
+          <span className="text-ink-3">{PLAN.period}</span>
+        </p>
+        <p className="mt-3 text-[16px] leading-[1.6] text-ink-2">
+          Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. 90 days, then month-to-month.
+        </p>
+        <p className="mt-3 text-[16px] leading-[1.6] text-ink">{GUARANTEE.short}</p>
+        <a href="#book" onClick={cta('offer', 'book')} className={`${GOLD_CTA} mt-8 w-full px-7 py-3 sm:w-auto`}>
+          Book my free 20-minute call
+          <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+        </a>
+      </div>
+    </section>
+  );
+}
+
+/* ── HOW IT WORKS ── three lines, starting with the call. ─────────────── */
 const STEPS: ReadonlyArray<{ title: string; body: string }> = [
-  { title: 'Get your free Growth Score.', body: 'One minute. See where your site, Google profile and follow-up leak calls.' },
-  { title: 'Talk it through with me.', body: 'A free 20-minute call. We agree what gets built, in writing.' },
-  { title: 'I build it, then run it.', body: 'Your site, your instant quote and your follow-up, kept working every month.' },
+  { title: 'Book a 20-minute call.', body: 'We look at your site and your Google profile together.' },
+  { title: 'We agree what gets built.', body: 'In writing, before you pay for anything.' },
+  { title: 'I build it, then run it.', body: 'Your site, your instant price and your follow-up, kept working every month.' },
 ];
 
 function HowItWorks() {
@@ -270,34 +301,7 @@ function HowItWorks() {
   );
 }
 
-/* ── THE PRICE ── said once, in plain type. ───────────────────────────── */
-function OfferSection() {
-  return (
-    <section className={`${COL} mt-20 sm:mt-28`}>
-      <h2 className={H2}>
-        {PLAN.price}
-        <span className="text-ink-3">{PLAN.period}</span>
-      </h2>
-      <p className="mt-4 text-[17px] leading-[1.65] text-ink-2">
-        Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. 90 days, then month-to-month.
-        It covers your website, your Google profile every month, review requests, missed-call
-        text-back, lead follow-up by text and email, call tracking, and a direct line to me.
-      </p>
-      <p className="mt-4 text-[17px] leading-[1.65] text-ink">{GUARANTEE.short}</p>
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
-        <a href="/growth-score" onClick={cta('offer', 'growth_score')} className={`${GOLD_CTA} w-full px-7 py-3 sm:w-auto`}>
-          Start with the free score
-          <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-        </a>
-        <a href={START} onClick={cta('offer', 'pricing')} className={`${LINK} text-center text-[15px]`}>
-          See full pricing
-        </a>
-      </div>
-    </section>
-  );
-}
-
-/* ── FROM TY ── the bio, cut to two sentences and a face. ─────────────── */
+/* ── FROM TY ── the bio, two sentences and a face. ────────────────────── */
 function FromTy() {
   return (
     <section id="founder" className={`${COL} mt-20 scroll-mt-24 border-t border-ink/12 pt-10 sm:mt-28`}>
@@ -312,42 +316,42 @@ function FromTy() {
         />
         <p className="text-[17px] leading-[1.65] text-ink-2">
           I'm Ty. I built this for my dad's business first, and now I build it for contractors around
-          Tampa Bay. I answer my own phone and do the work myself.{' '}
-          <a
-            href={`sms:${FOUNDER.phone}?&body=${encodeURIComponent('Hi Ty, quick question about Coach Ty Leads.')}`}
-            className={LINK}
-          >
-            Text me at {FOUNDER.phoneDisplay}
-          </a>
+          Tampa Bay. I answer my own phone and do the work myself.
         </p>
       </div>
     </section>
   );
 }
 
-/* ── CLOSE ── the cover's dark band again, so the page ends where it began. */
-function FinalCta() {
+/* ── BOOK ── the one ask, answered on this page. The calendar is Ty's
+   HighLevel "20-Min Discovery Call", so a booking lands in HighLevel with
+   no webhook in between. */
+function BookSection() {
   return (
-    <section className="relative left-1/2 right-1/2 mt-24 -mx-[50vw] w-screen qm-night py-16 sm:mt-32 sm:py-24">
-      <div className="mx-auto max-w-[760px] px-5 text-center sm:px-6">
-        <h2 className="font-display text-[32px] font-bold leading-[1.08] tracking-[-0.025em] text-[#FFFFFF] sm:text-[48px]">
-          Your next customer is searching right now.
+    <section
+      id="book"
+      className="relative left-1/2 right-1/2 mt-24 -mx-[50vw] w-screen scroll-mt-14 qm-night py-16 sm:mt-32 sm:py-24"
+    >
+      <div className="mx-auto max-w-[760px] px-4 sm:px-6">
+        <h2 className="text-center font-display text-[32px] font-bold leading-[1.08] tracking-[-0.025em] text-[#FFFFFF] sm:text-[48px]">
+          Book your free 20-minute call.
         </h2>
-        <p className="mx-auto mt-5 max-w-[480px] text-[17px] leading-[1.6] text-[#C9CED8]">
-          See where you stand in about a minute. No card, no account.
+        <p className="mx-auto mt-5 max-w-[520px] text-center text-[17px] leading-[1.6] text-[#C9CED8]">
+          You talk to me, not a salesperson. You leave knowing the next two things to fix,
+          whether you hire me or not.
         </p>
-        <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">
-          <a href="/growth-score" onClick={cta('final', 'growth_score')} className={`${GOLD_CTA} px-8 py-3`}>
-            Get my free Growth Score <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-          </a>
-          <a
-            href="/book"
-            onClick={cta('final', 'book')}
-            className="text-[15px] font-semibold text-[#F4D47C] underline decoration-[#F4D47C]/35 underline-offset-[6px] hover:decoration-[#F4D47C]"
-          >
-            or book a free call
-          </a>
+        <div className="mt-10">
+          <BookingCalendar title="Book a free 20-minute call with Coach Ty" />
         </div>
+        <p className="mt-6 text-center text-[14px] text-[#AEB5C2]">
+          Rather text?{' '}
+          <a
+            href={`sms:${FOUNDER.phone}?&body=${encodeURIComponent("Hi Ty, I'd like to book a free call.")}`}
+            className="font-semibold text-[#F4D47C] underline decoration-[#F4D47C]/35 underline-offset-4 hover:decoration-[#F4D47C]"
+          >
+            {FOUNDER.phoneDisplay}
+          </a>
+        </p>
       </div>
     </section>
   );

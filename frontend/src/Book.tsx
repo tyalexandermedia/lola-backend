@@ -28,10 +28,9 @@ const DEFAULT_BOOKING_URL =
 const BOOKING_URL =
   (import.meta.env.VITE_GHL_BOOKING_URL as string | undefined)?.trim() || DEFAULT_BOOKING_URL;
 
-export default function Book() {
+/** Loads HighLevel's embed script once so the booking iframe sizes itself. */
+export function useBookingEmbed() {
   useEffect(() => {
-    const prev = document.title;
-    document.title = 'Book a free Growth Call — Coach Ty Leads';
     // GHL's embed script auto-resizes the booking iframe to its content height.
     // Best-effort: if it's blocked or fails, the iframe keeps its min-height and
     // still works. Appended once; guarded so React StrictMode double-mount or a
@@ -46,8 +45,36 @@ export default function Book() {
       added = true;
     }
     return () => {
-      document.title = prev;
       if (added) document.querySelector(`script[src="${SRC}"]`)?.remove();
+    };
+  }, []);
+}
+
+/** The HighLevel "20-Min Discovery Call" calendar, or a text-Ty card if unset. */
+export function BookingCalendar({ title = 'Book a free Growth Call with Coach Ty' }: { title?: string }) {
+  useBookingEmbed();
+  return BOOKING_URL ? (
+    <div className="mx-auto max-w-[760px] overflow-hidden rounded-2xl border border-ink/12 bg-[#FFFFFF] shadow-lift">
+      <iframe
+        src={BOOKING_URL}
+        title={title}
+        loading="lazy"
+        className="w-full"
+        style={{ minHeight: '760px', border: 'none', display: 'block', background: 'transparent' }}
+        scrolling="no"
+      />
+    </div>
+  ) : (
+    <BookingFallback />
+  );
+}
+
+export default function Book() {
+  useEffect(() => {
+    const prev = document.title;
+    document.title = 'Book a free Growth Call — Coach Ty Leads';
+    return () => {
+      document.title = prev;
     };
   }, []);
 
@@ -73,20 +100,7 @@ export default function Book() {
 
       {/* Calendar */}
       <section className="mt-10">
-        {BOOKING_URL ? (
-          <div className="mx-auto max-w-[760px] overflow-hidden rounded-2xl border border-ink/12 bg-surface shadow-lift">
-            <iframe
-              src={BOOKING_URL}
-              title="Book a free Growth Call with Coach Ty"
-              loading="lazy"
-              className="w-full"
-              style={{ minHeight: '760px', border: 'none', display: 'block', background: 'transparent' }}
-              scrolling="no"
-            />
-          </div>
-        ) : (
-          <BookingFallback />
-        )}
+        <BookingCalendar />
 
         {/* A path to a human always sits under the calendar. */}
         <p className="mx-auto mt-6 max-w-[560px] text-center text-[13.5px] leading-[1.6] text-ink-3">

@@ -158,14 +158,15 @@ const pick = (src: ReadonlyArray<{ q: string; a: string }>, qs: string[]) =>
     return hit;
   });
 
-/** Homepage: the demand questions first, then the ones about the business. */
+/** Homepage (one-offer funnel, Dec 10): only the four a buyer asks right
+ *  before booking. The price itself is on the page, so no cost question. */
 export const HOME_QA = [
-  ...pick(AI_QA, [
-    'How do I get my business found on Google and AI search?',
-    'How much does local SEO cost for a contractor?',
-    'How long does local SEO take to work?',
+  ...pick(AI_QA, ['How long does local SEO take to work?']),
+  ...pick(BRAND_QA, [
+    'What kinds of businesses does Coach Ty Leads work with?',
+    'Can you actually guarantee leads?',
+    'Why does it cost so much less than a $5,000/month agency?',
   ]),
-  ...BRAND_QA,
 ];
 
 /** The three a Growth Score visitor is actually asking. */
@@ -238,7 +239,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   '/': {
     title: 'Tampa Bay Contractor SEO + Lead Systems | Coach Ty Leads',
     description:
-      'Done-for-you local SEO for Tampa Bay home-service contractors — found on Google and in ChatGPT, Perplexity and Gemini. Start with a free Growth Score.',
+      'Done-for-you local SEO for Tampa Bay home-service contractors — found on Google and in ChatGPT, Perplexity and Gemini. Book a free 20-minute call with Ty.',
     path: '/',
     faq: HOME_QA,
   },

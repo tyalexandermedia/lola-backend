@@ -237,7 +237,7 @@ function App({ ssrPath }: { ssrPath?: string } = {}) {
        `hidden`) prevents a scroll container so the sticky header keeps
        working. Invisible on desktop — nothing overflows there. */
     <div className="min-h-screen scroll-smooth overflow-x-clip bg-ground text-ink">
-      <Header bare={route.name === 'start'} />
+      <Header bare={route.name === 'start'} funnel={route.name === 'home'} />
       {/* pb-0 on the homepage: its last section is a full-bleed band that
           runs straight into the footer (same surface), and the universal
           pb-20 put an 80px strip of paper between two grey blocks. Every
@@ -467,6 +467,9 @@ function MobileStickyCTA({ route }: { route: Route }) {
   // readers still in the pitch to /pricing and readers already on the offer to
   // the pre-filled text, so the button always advances the sale.
   const buyHref = startHref(route.name === 'pricing');
+  // The homepage sells one thing (Dec 10): its bar has one gold button that
+  // books the call on the page, plus the text-Ty square.
+  const funnel = route.name === 'home';
 
   return (
     // pb uses env(safe-area-inset-bottom): on an iPhone the home indicator sits
@@ -478,6 +481,15 @@ function MobileStickyCTA({ route }: { route: Route }) {
       style={{ paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom, 0px))' }}
     >
       <div className="mx-auto flex max-w-[640px] items-stretch gap-2">
+        {funnel ? (
+        <a
+          href="#book"
+          onClick={() => { try { track('sticky_cta_click', { cta: 'book' }); } catch { /* noop */ } }}
+          className="flex h-12 flex-1 items-center justify-center rounded-md bg-gradient-to-r from-gold via-gold-bright to-gold px-3 text-[12px] font-bold uppercase tracking-[0.06em] text-on-gold shadow-glow transition-transform duration-150 ease-press active:scale-[0.97]"
+        >
+          Book my free call →
+        </a>
+        ) : (<>
         <a
           href="/growth-score"
           onClick={() => { try { track('sticky_cta_click', { cta: 'free_score' }); } catch { /* noop */ } }}
@@ -495,6 +507,7 @@ function MobileStickyCTA({ route }: { route: Route }) {
               stays on one line beside the other two controls on the narrowest phone. */}
           Get Started →
         </a>
+        </>)}
         {/* Reaching a human is the offer ("you text Ty directly"), so it earns
             a permanent control rather than living only in the footer. Icon-only
             to protect the two selling buttons' width, but it is a full 48px
@@ -523,7 +536,7 @@ function MobileStickyCTA({ route }: { route: Route }) {
  * is the only thing telling a stranger whose site they are on, and removing it
  * costs more trust than the link leaks.
  */
-function Header({ bare = false }: { bare?: boolean } = {}) {
+function Header({ bare = false, funnel = false }: { bare?: boolean; funnel?: boolean } = {}) {
   return (
     <header className="no-print sticky top-0 z-40 border-b border-gold/20 bg-surface/85 backdrop-blur-[14px]">
       <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between px-5 sm:h-16 sm:px-6">
@@ -550,7 +563,17 @@ function Header({ bare = false }: { bare?: boolean } = {}) {
         {/* Plain sentence-case labels at a legible size — the previous nav was
             12px UPPERCASE with letter-spacing, which reads as a tech product and
             is harder to scan for the audience (busy owners on a phone). */}
-        {bare ? null : (
+        {/* Homepage is a one-ask funnel (Dec 10): the only header control
+            books the call, on the page itself. */}
+        {bare ? null : funnel ? (
+          <a
+            href="#book"
+            onClick={() => { try { track('header_cta_click', { cta: 'book' }); } catch { /* noop */ } }}
+            className="flex min-h-[44px] items-center rounded-lg border border-gold/40 bg-gold/[0.06] px-3.5 py-3 text-[14px] font-semibold text-gold transition hover:border-gold/70 hover:bg-gold/[0.12]"
+          >
+            Book a free call
+          </a>
+        ) : (
         <nav className="flex items-center gap-0.5 text-[14px] font-medium sm:gap-1.5">
           {/* Work — desktop only, so the mobile header stays uncluttered
               (mobile reaches /work via the footer + homepage section). */}
