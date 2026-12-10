@@ -514,7 +514,9 @@ function MobileStickyCTA({ route }: { route: Route }) {
             square — above the 44px minimum — and carries a real label for
             screen readers, since an emoji alone announces as "envelope". */}
         <a
-          href={startSmsHref()}
+          href={route.name === 'home'
+            ? startSmsHref(`Hi ${FOUNDER.knownAs}, I'd like to book a free call.`)
+            : startSmsHref()}
           aria-label={`Text ${FOUNDER.knownAs} directly at ${FOUNDER.phoneDisplay}`}
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-gold/40 bg-white/[0.02] text-gold transition-transform duration-150 ease-press active:scale-[0.97]"
         >

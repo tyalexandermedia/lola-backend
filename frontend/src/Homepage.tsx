@@ -134,7 +134,7 @@ function Hero() {
               <a
                 href="#book"
                 onClick={cta('hero', 'book')}
-                className={`${GOLD_CTA} w-full px-7 py-3 sm:w-auto`}
+                className={`${GOLD_CTA} w-full whitespace-nowrap px-7 py-3 sm:w-auto`}
               >
                 Book my free 20-minute call
                 <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
@@ -144,7 +144,7 @@ function Hero() {
                 onClick={cta('hero', 'text')}
                 className="text-center text-[14.5px] font-semibold text-[#F4D47C] underline decoration-[#F4D47C]/35 underline-offset-[6px] hover:decoration-[#F4D47C]"
               >
-                or text me at {FOUNDER.phoneDisplay}
+                or text me at <span className="whitespace-nowrap">{FOUNDER.phoneDisplay}</span>
               </a>
             </div>
 
