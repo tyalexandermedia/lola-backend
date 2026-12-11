@@ -20,7 +20,7 @@
 
 import { useState } from 'react';
 import { FOUNDER } from './lib/lola';
-import { quoteFor, usd, type ServicesTier, type TownsTier } from './lib/instantPrice';
+import { quoteFor, usd, TERM_LINE, WHAT_YOU_GET, type IncludedItem, type ServicesTier, type TownsTier } from './lib/instantPrice';
 import { BookingCalendar } from './Book';
 import { track } from './analytics';
 import { usePageMeta } from './lib/seo';
@@ -246,51 +246,21 @@ function Question({ title, hint, children }: { title: string; hint?: string; chi
   );
 }
 
-/** Everything in the system, and which way of working includes it.
- *  Built from what the first client's system actually runs. */
-type Row = { item: string; detail: string; own: boolean; dfy: boolean };
+type Row = IncludedItem;
 
+/** The shared what-you-get list, with this owner's answers filled in. */
 function includedRows(trade: string, towns: TownsTier, services: ServicesTier, website: Website): ReadonlyArray<{ group: string; rows: Row[] }> {
   const townPages = ['up to 5', '6 to 15', '16 or more'][towns];
   const servicePrices = ['up to 3', '4 to 6', '7 or more'][services];
-  return [
-    {
-      group: 'Your website',
-      rows: [
-        {
-          item: website.key === 'none' ? 'A new website for your business' : 'A new website to replace your current one',
-          detail: `Built for ${tradeWord(trade)}, fast on phones, with your logo, photos and reviews.`,
-          own: true, dfy: true,
-        },
-        { item: `A page for each service and town (${townPages} towns)`, detail: 'So people searching in your towns land on a page made for them.', own: true, dfy: true },
-      ],
+  const fill: Record<string, Partial<Row>> = {
+    'A new website for your business': {
+      item: website.key === 'none' ? 'A new website for your business' : 'A new website to replace your current one',
+      detail: `Built for ${tradeWord(trade)}, fast on phones, with your logo, photos and reviews.`,
     },
-    {
-      group: 'Instant price and booking',
-      rows: [
-        { item: `Instant price by address (${servicePrices} services)`, detail: 'Customers type their address and see your price, using your own price rules.', own: true, dfy: true },
-        { item: 'Accept the price and pick a day online', detail: 'With an optional prepay, so jobs come in booked, not just as questions.', own: true, dfy: true },
-      ],
-    },
-    {
-      group: 'Follow-up that runs itself',
-      rows: [
-        { item: 'Text back in seconds', detail: 'Every new lead gets a text right away, and so does every missed call.', own: true, dfy: true },
-        { item: 'Every lead in one place on your phone', detail: 'A simple pipeline app: new, quoted, booked, paid.', own: true, dfy: true },
-        { item: 'On-my-way and review texts', detail: 'Customers get a heads-up before you arrive and a review request after the job.', own: true, dfy: true },
-      ],
-    },
-    {
-      group: 'Run every month',
-      rows: [
-        { item: 'Your Google profile, kept active', detail: 'Posts, photos and updates so you keep showing up on the map.', own: false, dfy: true },
-        { item: 'New pages and fixes every month', detail: 'More towns and services over time, plus any changes you ask for.', own: false, dfy: true },
-        { item: 'Price changes when you ask', detail: 'Text me a new price and I update it.', own: false, dfy: true },
-        { item: 'A monthly report in plain English', detail: 'Leads, booked jobs and reviews, from your own pipeline.', own: false, dfy: true },
-        { item: 'A direct line to me', detail: 'You text Ty, not a support ticket.', own: false, dfy: true },
-      ],
-    },
-  ];
+    'A page for each service and town': { item: `A page for each service and town (${townPages} towns)` },
+    'Instant price by address': { item: `Instant price by address (${servicePrices} services)` },
+  };
+  return WHAT_YOU_GET.map((g) => ({ group: g.group, rows: g.rows.map((r) => ({ ...r, ...fill[r.item] })) }));
 }
 
 const NEXT_STEPS: ReadonlyArray<{ title: string; body: string }> = [
@@ -362,7 +332,7 @@ function Result(props: {
           tagline="I build it, then I run it every month."
           price={usd(q.doneForYou.monthly)}
           priceNote="/month"
-          then={`${q.doneForYou.setup ? `${usd(q.doneForYou.setup)} setup. ` : 'No setup fee: the build is included. '}${q.doneForYou.term}.`}
+          then={`${q.doneForYou.setup ? `${usd(q.doneForYou.setup)} setup. ` : 'No setup fee: the build is included. '}${TERM_LINE}`}
           lines={[
             `All ${buildCount} pieces of the system, built for ${who}`,
             `Plus ${runCount} things I handle every month, listed below`,

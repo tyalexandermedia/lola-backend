@@ -55,3 +55,51 @@ export function quoteFor(towns: TownsTier, services: ServicesTier): Quote {
 }
 
 export const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+/** The start terms, word for word, on every page and in the pre-call video. */
+export const TERM_LINE = `${PRICE_RULES.doneForYou.term[0].toUpperCase()}${PRICE_RULES.doneForYou.term.slice(1)}.`;
+
+/** The lowest done-for-you price, for "from $497/month" lines. */
+export const FROM_MONTHLY = usd(PRICE_RULES.doneForYou.monthlyBase);
+
+export type IncludedItem = { item: string; detail: string; own: boolean; dfy: boolean };
+
+/**
+ * Everything in the system, and which way of working includes it. Built from
+ * what the first client's system actually runs. One list, used on /price, on
+ * the homepage and in the pre-call video script, so all three say the same.
+ */
+export const WHAT_YOU_GET: ReadonlyArray<{ group: string; rows: ReadonlyArray<IncludedItem> }> = [
+  {
+    group: 'Your website',
+    rows: [
+      { item: 'A new website for your business', detail: 'Built for your trade, fast on phones, with your logo, photos and reviews.', own: true, dfy: true },
+      { item: 'A page for each service and town', detail: 'So people searching in your towns land on a page made for them.', own: true, dfy: true },
+    ],
+  },
+  {
+    group: 'Instant price and booking',
+    rows: [
+      { item: 'Instant price by address', detail: 'Customers type their address and see your price, using your own price rules.', own: true, dfy: true },
+      { item: 'Accept the price and pick a day online', detail: 'With an optional prepay, so jobs come in booked, not just as questions.', own: true, dfy: true },
+    ],
+  },
+  {
+    group: 'Follow-up that runs itself',
+    rows: [
+      { item: 'Text back in seconds', detail: 'Every new lead gets a text right away, and so does every missed call.', own: true, dfy: true },
+      { item: 'Every lead in one place on your phone', detail: 'A simple pipeline app: new, quoted, booked, paid.', own: true, dfy: true },
+      { item: 'On-my-way and review texts', detail: 'Customers get a heads-up before you arrive and a review request after the job.', own: true, dfy: true },
+    ],
+  },
+  {
+    group: 'Run every month',
+    rows: [
+      { item: 'Your Google profile, kept active', detail: 'Posts, photos and updates so you keep showing up on the map.', own: false, dfy: true },
+      { item: 'New pages and fixes every month', detail: 'More towns and services over time, plus any changes you ask for.', own: false, dfy: true },
+      { item: 'Price changes when you ask', detail: 'Text me a new price and I update it.', own: false, dfy: true },
+      { item: 'A monthly report in plain English', detail: 'Leads, booked jobs and reviews, from your own pipeline.', own: false, dfy: true },
+      { item: 'A direct line to me', detail: 'You text Ty, not a support ticket.', own: false, dfy: true },
+    ],
+  },
+];

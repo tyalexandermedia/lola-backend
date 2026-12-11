@@ -26,6 +26,7 @@ import { FOUNDER } from './lib/lola';
 import AnswerBlock from './AnswerBlock';
 import { HOME_QA } from './lib/pageMeta';
 import { PLAN, PLAN_GROWTH, GUARANTEE } from './lib/pricing';
+import { FROM_MONTHLY, TERM_LINE, WHAT_YOU_GET } from './lib/instantPrice';
 import { BookingCalendar } from './Book';
 import { track } from './analytics';
 import Vsl from './Vsl';
@@ -149,8 +150,8 @@ function Hero() {
             </div>
 
             <p className="mt-4 text-[14px] text-[#AEB5C2]">
-              One offer: <span className="font-semibold text-[#FFFFFF]">{PLAN.price}{PLAN.period}</span>
-              {' '}plus setup from {PLAN_GROWTH.oneTime.amount}. 90 days, then month-to-month.
+              <span className="font-semibold text-[#FFFFFF]">From {FROM_MONTHLY}{PLAN.period}</span>
+              {' '}plus setup from {PLAN_GROWTH.oneTime.amount}. {TERM_LINE}
             </p>
           </div>
 
@@ -236,13 +237,7 @@ function ProofSection() {
 }
 
 /* ── THE OFFER ── one offer, the same system Sandbar runs. ────────────── */
-const BUILD: ReadonlyArray<string> = [
-  'A website for your trade and your towns, with an instant price by address.',
-  'Customers accept the price and pick a day online.',
-  'Every new lead gets a text back in seconds, and missed calls get one too.',
-  'Review requests go out after every job.',
-  'Your Google profile and call tracking, handled every month.',
-];
+// The what-you-get list is shared with /price (lib/instantPrice WHAT_YOU_GET).
 
 function OfferSection() {
   return (
@@ -252,30 +247,38 @@ function OfferSection() {
         I build it for your business, then I run it every month. You get a direct line to me.
       </p>
       <div className="mt-8 overflow-hidden rounded-2xl border border-ink/10 bg-[#FFFFFF] shadow-lift">
-        <ul className="px-5 py-2 sm:px-8 sm:py-4">
-          {BUILD.map((line, i) => (
-            <li
-              key={line}
-              className={`flex gap-3.5 py-3.5 text-[16.5px] leading-[1.55] text-ink ${i ? 'border-t border-ink/8' : ''}`}
-            >
-              <span
-                aria-hidden
-                className="mt-[3px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-gold/15 text-[12px] font-bold text-gold"
-              >
-                ✓
-              </span>
-              {line}
-            </li>
+        <div className="px-5 py-2 sm:px-8 sm:py-4">
+          {WHAT_YOU_GET.map((g) => (
+            <div key={g.group} className="py-3">
+              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-ink-3">{g.group}</p>
+              <ul>
+                {g.rows.map((r) => (
+                  <li key={r.item} className="flex gap-3.5 border-t border-ink/8 py-3 first:border-t-0">
+                    <span
+                      aria-hidden
+                      className="mt-[3px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-gold/15 text-[12px] font-bold text-gold"
+                    >
+                      ✓
+                    </span>
+                    <span>
+                      <span className="block text-[16.5px] font-semibold leading-[1.45] text-ink">{r.item}</span>
+                      <span className="mt-0.5 block text-[15px] leading-[1.55] text-ink-2">{r.detail}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
         <div className="border-t border-ink/10 bg-ink/[0.025] px-5 py-7 sm:flex sm:items-end sm:justify-between sm:gap-8 sm:px-8">
           <div>
             <p className="font-display text-[38px] font-bold leading-none tracking-[-0.02em] text-ink sm:text-[46px]">
-              {PLAN.price}
+              <span className="text-[0.45em] font-semibold text-ink-3">from </span>
+              {FROM_MONTHLY}
               <span className="text-[0.55em] font-semibold text-ink-3">{PLAN.period}</span>
             </p>
             <p className="mt-3 text-[15px] leading-[1.6] text-ink-2">
-              Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. 90 days, then month-to-month.
+              Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. {TERM_LINE}
             </p>
             <p className="mt-2 text-[15px] leading-[1.6] text-ink-2">{GUARANTEE.short}</p>
           </div>
