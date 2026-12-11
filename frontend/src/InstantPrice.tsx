@@ -141,7 +141,7 @@ export default function InstantPrice() {
                   <input
                     value={biz}
                     onChange={(e) => setBiz(e.target.value.slice(0, 60))}
-                    placeholder="e.g. Gulf Coast Soft Wash"
+                    placeholder="Your business name"
                     className="mt-2 block w-full rounded-lg border border-ink/15 bg-[#FFFFFF] px-4 py-3 text-[16px] text-ink focus:border-gold focus:outline-none"
                   />
                 </label>
