@@ -35,6 +35,13 @@ const TRADES = [
   'Other home service',
 ] as const;
 
+function tradeWord(trade: string) {
+  if (trade === 'HVAC') return 'HVAC';
+  if (trade === 'Other home service') return 'your trade';
+  if (trade.startsWith('Soft wash')) return 'soft wash and pressure washing';
+  return trade.toLowerCase();
+}
+
 const HEADACHES = [
   {
     key: 'calls',
@@ -252,7 +259,7 @@ function includedRows(trade: string, towns: TownsTier, services: ServicesTier, w
       rows: [
         {
           item: website.key === 'none' ? 'A new website for your business' : 'A new website to replace your current one',
-          detail: `Built for ${trade.toLowerCase()}, fast on phones, with your logo, photos and reviews.`,
+          detail: `Built for ${tradeWord(trade)}, fast on phones, with your logo, photos and reviews.`,
           own: true, dfy: true,
         },
         { item: `A page for each service and town (${townPages} towns)`, detail: 'So people searching in your towns land on a page made for them.', own: true, dfy: true },
