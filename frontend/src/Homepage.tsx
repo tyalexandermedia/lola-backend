@@ -151,7 +151,7 @@ function Hero() {
 
             <p className="mt-4 text-[14px] text-[#AEB5C2]">
               <span className="font-semibold text-[#FFFFFF]">From {FROM_MONTHLY}{PLAN.period}</span>
-              {' '}No setup fee: the build is included. {TERM_LINE}
+              {' '}plus setup from {PLAN_GROWTH.oneTime.amount}. {TERM_LINE}
             </p>
           </div>
 
@@ -278,7 +278,7 @@ function OfferSection() {
               <span className="text-[0.55em] font-semibold text-ink-3">{PLAN.period}</span>
             </p>
             <p className="mt-3 text-[15px] leading-[1.6] text-ink-2">
-              No setup fee: the build is included. {TERM_LINE}
+              Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. {TERM_LINE}
             </p>
             <p className="mt-2 text-[15px] leading-[1.6] text-ink-2">{GUARANTEE.short}</p>
           </div>

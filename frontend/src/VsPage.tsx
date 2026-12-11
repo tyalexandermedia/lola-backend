@@ -509,7 +509,7 @@ const LSA: Competitor = {
     'Your website, reviews, and content are assets you own; ad placement is rented',
   ],
   table: [
-    { label: 'Cost model', lola: 'Flat monthly — from $497, no setup fee', them: 'Per lead, ongoing, forever', lolaWin: true },
+    { label: 'Cost model', lola: 'Flat monthly — from $497 + one-time setup', them: 'Per lead, ongoing, forever', lolaWin: true },
     { label: 'Speed to first lead', lola: 'Weeks — compounds', them: 'Days once approved', lolaWin: false },
     { label: 'Stops when you stop paying', lola: 'No — ranking persists', them: 'Yes, immediately', lolaWin: true },
     { label: 'Trust badge', lola: 'Reviews + real site', them: 'Google Guaranteed ✓', lolaWin: false },

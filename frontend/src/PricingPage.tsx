@@ -6,7 +6,7 @@
  * The model (2026-10-30): a FREE Growth Score diagnostic is the primary
  * conversion, then ONE flagship plan and a custom Expansion route:
  *   • Free Growth Score — $0 (diagnostic, primary CTA)
- *   • Local Growth System — from $497/mo, no setup fee (website built in; 2026-12-11)
+ *   • Local Growth System — $497/mo + a one-time setup from $497 (website built in)
  *   • Expansion — custom, from $1,497/mo (multi-location / multi-territory)
  *
  * This replaced the $397/$797 two-plan page (Local Visibility + Local Growth
@@ -167,8 +167,8 @@ function OneOffer() {
       <div className="text-center">
         <h2 className="font-display text-[28px] font-bold text-ink sm:text-[36px]">One plan. Everything built in.</h2>
         <p className="mx-auto mt-3 max-w-[560px] text-[15px] leading-[1.6] text-ink-3">
-          No tiers to decode. One done-for-you system — website included — with no setup fee.
-          90 days, then month to month. No long contract.
+          No tiers to decode. One done-for-you system — website included — plus a one-time
+          setup from $497. 90 days, then month to month. No long contract.
         </p>
       </div>
 
@@ -217,7 +217,7 @@ function PlanCard({ plan }: { plan: PlanTier }) {
         <span className="text-[16px] font-semibold text-on-navy-2">{plan.period}</span>
       </p>
       <p className="mt-2 text-[13px] font-semibold text-gold-bright">
-        No setup fee: the build is included.
+        + {plan.oneTimeFrom ? 'from ' : ''}{plan.oneTime.amount} one-time {plan.oneTime.label}
       </p>
       <p className="mt-1 text-[12.5px] text-on-navy-2">90 days, then month to month.</p>
 

@@ -85,8 +85,8 @@ export const PLAN_GROWTH: PlanTier = {
   period: '/month',
   oneTime: { label: 'setup', amount: '$497' },
   oneTimeFrom: true,
-  perDay: 'About $16/day.',
-  term: 'No setup fee: the build is included. 90 days, then month to month.',
+  perDay: 'About $16/day + a one-time setup from $497.',
+  term: '90-day initial term, then month-to-month.',
   recommended: false,
   idealFor:
     'A contractor who wants the complete system that turns local searches into booked jobs — a conversion-focused website, Google visibility, reviews, tracking and automated follow-up — built and run for them every month.',
@@ -307,7 +307,7 @@ export const PLAN: Plan = {
     'Call, form and UTM tracking on your Lola dashboard',
     'A direct line to Ty — 1-business-day replies and a monthly strategy call, not an account manager',
   ],
-  terms: 'From $497/month. No setup fee: the build is included. 90 days, then month to month.',
+  terms: '$497/month + a one-time setup from $497. 90-day initial term, then month-to-month.',
   cta: PLAN_GROWTH.cta,
 };
 

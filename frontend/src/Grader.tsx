@@ -453,7 +453,7 @@ export default function Grader() {
         </h2>
         <p className="mt-3 text-[15px] leading-[1.6] text-ink-2 sm:text-[16px]">
           One plan — <span className="font-semibold text-white">{PLAN.price}{PLAN.period}</span>. We design and
-          build the site (included free, no setup fee) and get you found on Google and in AI answers.
+          build the site and get you found on Google and in AI answers.
           {' '}{PLAN.terms} Backed by {GUARANTEE.title}: {GUARANTEE.short.toLowerCase()}
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">

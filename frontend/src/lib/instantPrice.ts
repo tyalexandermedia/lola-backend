@@ -5,8 +5,8 @@
  * customers get: an owner answers a few questions about the business and sees
  * their own price, as their choice, with no sales call in the way.
  *
- * 2026-12-11: Ty set $97/mo hosting and no setup fee for done-for-you
- * ("best ROI"). The scope adders below are still starting points; every figure is a starting point from Ty's Dec 10 call
+ * 2026-12-11: Ty set $97/mo hosting for own-it, and done-for-you keeps the
+ * one-time setup from $497 with no discount (his call, same day). The scope adders below are still starting points; every figure is a starting point from Ty's Dec 10 call
  * (about $1,000 build + $97/mo to own it, $497/mo done for you). The scope
  * adders are proposals. Nothing here is final until Ty says so — change the
  * numbers in this one object and the page follows.
@@ -28,7 +28,8 @@ export const PRICE_RULES = {
     monthlyBase: 497,
     /** Added per size step above the smallest two (towns tier + services tier). */
     perSizeStep: 100,
-    setup: 0,
+    /** One-time setup, shown as "from": complex sites are quoted separately. */
+    setup: 497,
     term: '90 days, then month to month',
   },
 } as const;

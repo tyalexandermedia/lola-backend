@@ -290,7 +290,7 @@ function Result(props: {
   const runCount = groups[3].rows.length;
 
   const ownText = `Own it: ${usd(q.ownIt.build)} one-time build, then ${usd(q.ownIt.monthly)}/month`;
-  const dfyText = `Done for you: ${usd(q.doneForYou.monthly)}/month, ${q.doneForYou.term}`;
+  const dfyText = `Done for you: ${usd(q.doneForYou.monthly)}/month plus setup from ${usd(q.doneForYou.setup)}, ${q.doneForYou.term}`;
   const plan = picked === 'own' ? ownText : picked === 'dfy' ? dfyText : '';
   const smsBody =
     `Hi Ty, I got my price on coachtyleads.com. ` +
@@ -332,7 +332,7 @@ function Result(props: {
           tagline="I build it, then I run it every month."
           price={usd(q.doneForYou.monthly)}
           priceNote="/month"
-          then={`${q.doneForYou.setup ? `${usd(q.doneForYou.setup)} setup. ` : 'No setup fee: the build is included. '}${TERM_LINE}`}
+          then={`Plus a one-time setup from ${usd(q.doneForYou.setup)}. ${TERM_LINE}`}
           lines={[
             `All ${buildCount} pieces of the system, built for ${who}`,
             `Plus ${runCount} things I handle every month, listed below`,
