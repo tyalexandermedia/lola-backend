@@ -395,7 +395,7 @@ function Result(props: {
           <div className="grid grid-cols-[1fr_64px_64px] gap-2 px-4 py-4 sm:grid-cols-[1fr_96px_96px] sm:px-6">
             <p className="text-[15.5px] font-semibold text-ink">Your price</p>
             <p className="text-center text-[13.5px] font-bold leading-[1.3] text-ink">{usd(q.ownIt.build)}<br /><span className="font-semibold text-ink-3">+{usd(q.ownIt.monthly)}/mo</span></p>
-            <p className="text-center text-[13.5px] font-bold leading-[1.3] text-gold">{usd(q.doneForYou.monthly)}<br /><span className="font-semibold text-ink-3">/month</span></p>
+            <p className="text-center text-[13.5px] font-bold leading-[1.3] text-gold">{usd(q.doneForYou.monthly)}<span className="font-semibold text-ink-3">/mo</span><br /><span className="font-semibold text-ink-3">+{usd(q.doneForYou.setup)} setup</span></p>
           </div>
         </div>
       </section>
