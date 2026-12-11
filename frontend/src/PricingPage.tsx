@@ -291,7 +291,7 @@ function SandbarProof() {
           Sandbar Soft Wash — the original testing ground
         </h2>
         <p className="mt-4 text-[15px] leading-[1.65] text-ink-2">
-          Sandbar Soft Wash is Ty&rsquo;s father&rsquo;s business, and the original testing ground for
+          Sandbar Soft Wash is the original testing ground for
           the Lola Local Growth System. It&rsquo;s where the plan you&rsquo;re looking at was built and
           run before it was offered to anyone else. From Sep 29 to Oct 27, Sandbar booked 6 paid
           jobs worth $5,062, counted in its own CRM.

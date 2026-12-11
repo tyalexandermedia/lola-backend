@@ -131,7 +131,7 @@ const REFERRER_TO_SERVICE: Array<[string, string]> = [
 ];
 
 // Spec — Phase B fallback: if no signal at all, default to soft wash
-// (Coach Ty's dad's trade, real case study, most common starting point).
+// (the real case study's trade, most common starting point).
 const DEFAULT_BUSINESS_TYPE = 'soft wash';
 
 export function formatNumber(value: number) {

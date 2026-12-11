@@ -143,7 +143,7 @@ export const BRAND_QA: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: 'Who is behind Coach Ty Leads?',
-    a: `${FOUNDER.fullName} — "${FOUNDER.knownAs}" — based in St. Petersburg and serving all of Tampa Bay. He's a group strength & conditioning coach and a full-time GM who trains for HYROX, and he built the Coach Ty Leads system to fix the local visibility of his father's real business, Sandbar Soft Wash. He now runs that same system for other local service businesses, does the work himself, and answers his own phone.`,
+    a: `${FOUNDER.fullName} — "${FOUNDER.knownAs}" — based in St. Petersburg and serving all of Tampa Bay. He's a group strength & conditioning coach and a full-time GM who trains for HYROX, and he built the Coach Ty Leads system to fix the local visibility of a real soft-wash business, Sandbar Soft Wash. He now runs that same system for other local service businesses, does the work himself, and answers his own phone.`,
   },
   {
     q: 'Why is the dashboard called Lola?',

@@ -209,7 +209,7 @@ function ProofSection() {
             </footer>
           </blockquote>
           <p className="mt-8 max-w-[520px] text-[17px] leading-[1.65] text-ink-2">
-            Sandbar is my dad's soft-wash business in Holiday, FL. Customers price the job on the site,
+            Sandbar is a soft-wash business in Holiday, FL, and the first one I built this for. Customers price the job on the site,
             pick a day and prepay. That's where the numbers above came from.
           </p>
           <a href="/case-studies/sandbar" onClick={cta('proof', 'case_study')} className={`${LINK} mt-6 inline-block text-[15px]`}>
@@ -332,7 +332,7 @@ function FromTy() {
           className="h-16 w-16 shrink-0 rounded-full object-cover object-top"
         />
         <p className="text-[17px] leading-[1.65] text-ink-2">
-          I'm Ty. I built this for my dad's business first, and now I build it for contractors around
+          I'm Ty. I built this for Sandbar first, and now I build it for contractors around
           Tampa Bay. I answer my own phone and do the work myself.
         </p>
       </div>

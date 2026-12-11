@@ -102,8 +102,8 @@ export default function CaseStudiesIndex() {
                 Sandbar Soft Wash
               </h2>
               <p className="mt-3 flex-1 text-[14px] leading-[1.6] text-ink-2 sm:text-[15px]">
-                The original proof story — Coach Ty&apos;s father&apos;s 15+ year
-                family business, and the reason Lola exists. 6 paid jobs, $5,062 in
+                The original proof story — a 15+ year soft-wash business in
+                Holiday, FL, and the reason Lola exists. 6 paid jobs, $5,062 in
                 paid work from Sep 29 to Oct 27.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -178,9 +178,9 @@ export default function CaseStudiesIndex() {
           <li className="flex items-start gap-3">
             <span aria-hidden className="mt-1 text-gold">→</span>
             <span>
-              <span className="font-semibold text-white">Conflict of interest disclosure.</span>{' '}
-              Sandbar is Coach Ty&apos;s father&apos;s business. That&apos;s flagged on the
-              case study itself, not hidden in a footnote.
+              <span className="font-semibold text-white">Where it started.</span>{' '}
+              Sandbar was the first business on this system, and the case study says so
+              up front.
             </span>
           </li>
           <li className="flex items-start gap-3">

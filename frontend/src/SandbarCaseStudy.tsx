@@ -97,7 +97,7 @@ export default function SandbarCaseStudy() {
           .
         </h1>
         <p className="mt-5 max-w-[720px] text-[16px] leading-[1.6] text-ink-2 sm:text-[18px]">
-          The original proof story. Lola was built to fix Sandbar — Coach Ty&apos;s father&apos;s
+          The original proof story. Lola was built to fix Sandbar — a
           15+ year pressure-washing business in Holiday, FL, Trident Master Certified for pavers. Great
           work, dialed crew, near-invisible on Google. Here&apos;s what the playbook actually
           did. See the live site at{' '}
@@ -146,7 +146,7 @@ export default function SandbarCaseStudy() {
             <ul className="mt-3 flex flex-col gap-2.5 text-[14px] leading-[1.55] text-ink-2 sm:text-[15px]">
               <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Family-owned soft wash + pressure washing operation in Holiday, FL</span></li>
               <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Trident Master Certified for pavers · eco-friendly chemicals · fully insured</span></li>
-              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Coach Ty&apos;s father&apos;s real business — the reason Lola exists</span></li>
+              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>The first business on this system — the reason Lola exists</span></li>
               <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Service area covers 20+ cities across Tampa Bay + Pinellas County</span></li>
             </ul>
           </div>
@@ -283,9 +283,8 @@ export default function SandbarCaseStudy() {
           Honest fine print
         </p>
         <p className="mt-3 text-[14px] leading-[1.6] text-ink-2 sm:text-[15px]">
-          Sandbar is Coach Ty&apos;s family business and the reason Lola was built — we
-          have a clear conflict of interest in writing about them, so we&apos;re flagging it
-          out loud. The numbers on this page are facts about the business itself (20+ cities,
+          Sandbar was the first business on this system and the reason Lola was built. We
+          built and tested everything there before offering it to anyone else. The numbers on this page are facts about the business itself (20+ cities,
           15+ years) and the 6 paid jobs worth $5,062 counted in Sandbar&apos;s own CRM from
           Sep 29 to Oct 27. Ranking and review results stay off this page until we have
           before-and-after snapshots to show.
