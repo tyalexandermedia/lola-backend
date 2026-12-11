@@ -318,10 +318,10 @@ function Result(props: {
           tagline="I build the whole system. You run it."
           price={usd(q.ownIt.build)}
           priceNote="one-time build"
-          then={`Then ${usd(q.ownIt.monthly)}/month keeps it all on: hosting, the instant price, the texts and your pipeline app.`}
+          then={`Then ${usd(q.ownIt.monthly)}/month for hosting, to keep your site and system online.`}
           lines={[
             `All ${buildCount} pieces of the system, built for ${who}`,
-            'A walkthrough so you can change prices and run it yourself',
+            'A walkthrough of how it all runs',
             'You keep the site',
           ]}
           active={picked === 'own'}
@@ -404,7 +404,7 @@ function Result(props: {
       <div className="mt-10 rounded-2xl border border-gold/25 bg-gold/[0.06] px-5 py-5 sm:px-7">
         <p className="text-[15.5px] leading-[1.6] text-ink-2">
           The first business I built this for booked{' '}
-          <span className="font-semibold text-ink">6 paid jobs worth $5,062 in its first 28 days</span>, about $844 a job,
+          <span className="font-semibold text-ink">20 paid jobs worth $15,109 since Sep 29</span>,
           counted in their own CRM.
         </p>
       </div>

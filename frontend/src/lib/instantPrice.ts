@@ -5,7 +5,8 @@
  * customers get: an owner answers a few questions about the business and sees
  * their own price, as their choice, with no sales call in the way.
  *
- * DRAFT NUMBERS. Every figure below is a starting point from Ty's Dec 10 call
+ * 2026-12-11: Ty set $97/mo hosting and no setup fee for done-for-you
+ * ("best ROI"). The scope adders below are still starting points; every figure is a starting point from Ty's Dec 10 call
  * (about $1,000 build + $97/mo to own it, $497/mo done for you). The scope
  * adders are proposals. Nothing here is final until Ty says so — change the
  * numbers in this one object and the page follows.
@@ -20,7 +21,7 @@ export const PRICE_RULES = {
     buildBase: 1000,
     townsAdd: [0, 250, 500] as const,
     servicesAdd: [0, 200, 400] as const,
-    /** Hosting, the instant price, text-back and the tools behind them. */
+    /** Hosting, to keep the site and system online. Ty's pick, 2026-12-11. */
     monthly: 97,
   },
   doneForYou: {
@@ -81,7 +82,7 @@ export const WHAT_YOU_GET: ReadonlyArray<{ group: string; rows: ReadonlyArray<In
     group: 'Instant price and booking',
     rows: [
       { item: 'Instant price by address', detail: 'Customers type their address and see your price, using your own price rules.', own: true, dfy: true },
-      { item: 'Accept the price and pick a day online', detail: 'With an optional prepay, so jobs come in booked, not just as questions.', own: true, dfy: true },
+      { item: 'Accept the price and pick a day online', detail: 'So jobs come in booked, not just as questions.', own: true, dfy: true },
     ],
   },
   {
@@ -89,7 +90,7 @@ export const WHAT_YOU_GET: ReadonlyArray<{ group: string; rows: ReadonlyArray<In
     rows: [
       { item: 'Text back in seconds', detail: 'Every new lead gets a text right away, and so does every missed call.', own: true, dfy: true },
       { item: 'Every lead in one place on your phone', detail: 'A simple pipeline app: new, quoted, booked, paid.', own: true, dfy: true },
-      { item: 'On-my-way and review texts', detail: 'Customers get a heads-up before you arrive and a review request after the job.', own: true, dfy: true },
+      { item: 'Review request texts', detail: 'After a job, customers get a text asking for a Google review.', own: true, dfy: true },
     ],
   },
   {

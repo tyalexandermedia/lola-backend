@@ -44,7 +44,7 @@ export const PORTFOLIO: PortfolioSite[] = [
     // D-014: verifiable facts only (15+ years, 20+ cities, the public
     // dashboard). No ranking claim until the tracker has day-0 → day-30
     // receipts.
-    blurb: 'A 15+ year business serving 20+ Tampa Bay cities — the founding proof story: 6 paid jobs, $5,062 in paid work from Sep 29 to Oct 27.',
+    blurb: 'A 15+ year business serving 20+ Tampa Bay cities — the founding proof story: 20 paid jobs, $15,109 in paid work since Sep 29.',
   },
   // NOTE: the Dunedin exterior-cleaning build (formerly listed here as "Tampa
   // Bay Power Clean") is intentionally NOT a portfolio entry. It isn't a Lola

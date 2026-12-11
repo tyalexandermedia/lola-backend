@@ -6,7 +6,7 @@
  * The model (2026-10-30): a FREE Growth Score diagnostic is the primary
  * conversion, then ONE flagship plan and a custom Expansion route:
  *   • Free Growth Score — $0 (diagnostic, primary CTA)
- *   • Local Growth System — $497/mo + a one-time setup from $497 (website built in)
+ *   • Local Growth System — from $497/mo, no setup fee (website built in; 2026-12-11)
  *   • Expansion — custom, from $1,497/mo (multi-location / multi-territory)
  *
  * This replaced the $397/$797 two-plan page (Local Visibility + Local Growth
@@ -167,8 +167,8 @@ function OneOffer() {
       <div className="text-center">
         <h2 className="font-display text-[28px] font-bold text-ink sm:text-[36px]">One plan. Everything built in.</h2>
         <p className="mx-auto mt-3 max-w-[560px] text-[15px] leading-[1.6] text-ink-3">
-          No tiers to decode. One done-for-you system — website included — on a 90-day
-          initial term, then month-to-month. No long contract.
+          No tiers to decode. One done-for-you system — website included — with no setup fee.
+          90 days, then month to month. No long contract.
         </p>
       </div>
 
@@ -217,9 +217,9 @@ function PlanCard({ plan }: { plan: PlanTier }) {
         <span className="text-[16px] font-semibold text-on-navy-2">{plan.period}</span>
       </p>
       <p className="mt-2 text-[13px] font-semibold text-gold-bright">
-        + {plan.oneTimeFrom ? 'from ' : ''}{plan.oneTime.amount} one-time {plan.oneTime.label}
+        No setup fee: the build is included.
       </p>
-      <p className="mt-1 text-[12.5px] text-on-navy-2">{plan.term}</p>
+      <p className="mt-1 text-[12.5px] text-on-navy-2">90 days, then month to month.</p>
 
       <p className="mt-4 text-[13.5px] leading-[1.55] text-on-navy">
         {plan.idealFor}
@@ -293,8 +293,8 @@ function SandbarProof() {
         <p className="mt-4 text-[15px] leading-[1.65] text-ink-2">
           Sandbar Soft Wash is the original testing ground for
           the Lola Local Growth System. It&rsquo;s where the plan you&rsquo;re looking at was built and
-          run before it was offered to anyone else. From Sep 29 to Oct 27, Sandbar booked 6 paid
-          jobs worth $5,062, counted in its own CRM.
+          run before it was offered to anyone else. Since Sep 29, Sandbar has booked 20 paid
+          jobs worth $15,109, counted in its own CRM.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a

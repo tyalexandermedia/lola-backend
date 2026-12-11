@@ -35,10 +35,10 @@ import StatCounter from './StatCounter';
 import { usePageMeta } from './lib/seo';
 import { useReveal } from './lib/useReveal';
 
-/** Sandbar's real result, counted in its HighLevel account on 2026-11-18:
- *  6 won jobs tagged website-quote-form, created Sep 29 to Oct 27 2026,
- *  totalling $5,062. Re-count before changing. */
-const SANDBAR_RESULT = { jobs: 6, booked: '$5,062', window: 'Sep 29 to Oct 27' };
+/** Sandbar's real result, re-counted 2026-12-11: 20 won jobs since Sep 29,
+ *  $15,109 in all ($8,602 paid in HighLevel + $6,507 Ty confirmed as paid
+ *  outside it, now marked won in its pipeline). Re-count before changing. */
+const SANDBAR_RESULT = { jobs: 20, booked: 15109, window: 'since Sep 29' };
 
 /** The cover's gold button, used for every primary ask on the page. */
 const GOLD_CTA =
@@ -151,7 +151,7 @@ function Hero() {
 
             <p className="mt-4 text-[14px] text-[#AEB5C2]">
               <span className="font-semibold text-[#FFFFFF]">From {FROM_MONTHLY}{PLAN.period}</span>
-              {' '}plus setup from {PLAN_GROWTH.oneTime.amount}. {TERM_LINE}
+              {' '}No setup fee: the build is included. {TERM_LINE}
             </p>
           </div>
 
@@ -167,7 +167,7 @@ function Hero() {
           className="mt-12 grid grid-cols-3 overflow-hidden rounded-2xl border border-[#2A2F3A] qm-panel text-center transition hover:border-[#F4D47C]/50"
         >
           <div className="col-span-3 border-b border-[#232834] px-4 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8B93A3] sm:text-[11px]">
-            Sandbar Soft Wash · counted in their CRM · Sep 29 to Oct 27
+            Sandbar Soft Wash · counted in their CRM · {SANDBAR_RESULT.window}
           </div>
           <div className="px-2 py-5 sm:py-7">
             <p className="font-display text-[34px] font-bold leading-none tracking-[-0.03em] text-[#FFFFFF] sm:text-[52px]">
@@ -177,15 +177,15 @@ function Hero() {
           </div>
           <div className="border-x border-[#232834] px-2 py-5 sm:py-7">
             <p className="font-display text-[34px] font-bold leading-none tracking-[-0.03em] text-[#F4D47C] sm:text-[52px]">
-              <StatCounter value={5062} prefix="$" />
+              <StatCounter value={SANDBAR_RESULT.booked} prefix="$" />
             </p>
             <p className="mt-2 text-[11px] uppercase tracking-[0.1em] text-[#AEB5C2] sm:text-[12px]">in paid work</p>
           </div>
           <div className="px-2 py-5 sm:py-7">
             <p className="font-display text-[34px] font-bold leading-none tracking-[-0.03em] text-[#FFFFFF] sm:text-[52px]">
-              <StatCounter value={28} />
+              <StatCounter value={10} />
             </p>
-            <p className="mt-2 text-[11px] uppercase tracking-[0.1em] text-[#AEB5C2] sm:text-[12px]">days</p>
+            <p className="mt-2 text-[11px] uppercase tracking-[0.1em] text-[#AEB5C2] sm:text-[12px]">weeks</p>
           </div>
         </a>
       </div>
@@ -211,7 +211,7 @@ function ProofSection() {
           </blockquote>
           <p className="mt-8 max-w-[520px] text-[17px] leading-[1.65] text-ink-2">
             Sandbar is a soft-wash business in Holiday, FL, and the first one I built this for. Customers price the job on the site,
-            pick a day and prepay. That's where the numbers above came from.
+            pick a day and prepay. That's the system behind the numbers above.
           </p>
           <a href="/case-studies/sandbar" onClick={cta('proof', 'case_study')} className={`${LINK} mt-6 inline-block text-[15px]`}>
             How Sandbar's site works
@@ -278,7 +278,7 @@ function OfferSection() {
               <span className="text-[0.55em] font-semibold text-ink-3">{PLAN.period}</span>
             </p>
             <p className="mt-3 text-[15px] leading-[1.6] text-ink-2">
-              Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. {TERM_LINE}
+              No setup fee: the build is included. {TERM_LINE}
             </p>
             <p className="mt-2 text-[15px] leading-[1.6] text-ink-2">{GUARANTEE.short}</p>
           </div>

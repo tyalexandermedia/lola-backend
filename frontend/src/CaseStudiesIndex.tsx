@@ -103,12 +103,12 @@ export default function CaseStudiesIndex() {
               </h2>
               <p className="mt-3 flex-1 text-[14px] leading-[1.6] text-ink-2 sm:text-[15px]">
                 The original proof story — a 15+ year soft-wash business in
-                Holiday, FL, and the reason Lola exists. 6 paid jobs, $5,062 in
-                paid work from Sep 29 to Oct 27.
+                Holiday, FL, and the reason Lola exists. 20 paid jobs, $15,109 in
+                paid work since Sep 29.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-2">
                 <span className="rounded-full border border-gold/30 bg-gold/[0.08] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
-                  6 paid jobs · $5,062
+                  20 paid jobs · $15,109
                 </span>
                 <span className="rounded-full border border-gold/30 bg-gold/[0.08] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
                   20+ cities

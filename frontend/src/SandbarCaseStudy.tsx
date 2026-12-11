@@ -33,7 +33,7 @@ export default function SandbarCaseStudy() {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: 'Sandbar Soft Wash — Local Visibility Case Study',
-        description: 'How Lola rebuilt local visibility for Sandbar Soft Wash in Holiday, FL — 6 paid jobs, $5,062 in paid work from Sep 29 to Oct 27.',
+        description: 'How Lola rebuilt local visibility for Sandbar Soft Wash in Holiday, FL — 20 paid jobs, $15,109 in paid work since Sep 29.',
         author: { '@type': 'Person', '@id': 'https://tyalexandermedia.com#person' },
         publisher: { '@id': `${SITE_ORIGIN}/#business` },
         about: 'Sandbar Soft Wash',
@@ -109,8 +109,8 @@ export default function SandbarCaseStudy() {
             doc has real day-0 → day-30 snapshots to cite (D-014). */}
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {[
-            { v: '6', l: 'paid jobs, Sep 29 to Oct 27' },
-            { v: '$5,062', l: 'paid work, counted in their CRM' },
+            { v: '20', l: 'paid jobs since Sep 29' },
+            { v: '$15,109', l: 'paid work, counted in their CRM' },
             { v: '20+', l: 'cities served' },
             { v: '15+', l: 'years in business' },
           ].map((s) => (
@@ -243,7 +243,7 @@ export default function SandbarCaseStudy() {
           form fills.</span> What the first month built: a Google Business Profile that
           finally looks like a 15-year operation, a clean citation footprint, schema AI
           agents can actually read, and an instant-price site that turns visits into booked
-          jobs. From Sep 29 to Oct 27 that came to 6 paid jobs worth $5,062, counted in
+          jobs. Since Sep 29 that has come to 20 paid jobs worth $15,109, counted in
           Sandbar&apos;s own CRM. Closing the leads is still on
           the crew — that&apos;s the craft, and they&apos;re great at it.
         </p>
@@ -285,8 +285,8 @@ export default function SandbarCaseStudy() {
         <p className="mt-3 text-[14px] leading-[1.6] text-ink-2 sm:text-[15px]">
           Sandbar was the first business on this system and the reason Lola was built. We
           built and tested everything there before offering it to anyone else. The numbers on this page are facts about the business itself (20+ cities,
-          15+ years) and the 6 paid jobs worth $5,062 counted in Sandbar&apos;s own CRM from
-          Sep 29 to Oct 27. Ranking and review results stay off this page until we have
+          15+ years) and the 20 paid jobs worth $15,109 counted in Sandbar&apos;s own CRM since
+          Sep 29. Ranking and review results stay off this page until we have
           before-and-after snapshots to show.
         </p>
       </section>

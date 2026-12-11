@@ -42,7 +42,7 @@ const REVENUE_BANDS: ReadonlyArray<{ value: RevenueBand; label: string }> = [
 // backend sends (main.py::TIER_LABELS) — keep these values in sync with that map.
 // A ?plan= hint from the pricing page pre-selects the matching option.
 const TIER_OPTIONS: ReadonlyArray<{ value: TierInterest; label: string }> = [
-  { value: 'growth', label: 'Local Growth System — $497/mo + setup from $497' },
+  { value: 'growth', label: 'Local Growth System — from $497/mo, no setup fee' },
   { value: 'expansion', label: 'Expansion — custom, from $1,497/mo' },
 ];
 

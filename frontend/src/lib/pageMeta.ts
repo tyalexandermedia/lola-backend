@@ -27,7 +27,7 @@
  * published price) or copy that appears on the page it describes.
  *
  * 2026-10-30: collapsed the $397/$797 two-plan model into one flagship — the
- * Local Growth System ($497/mo + a one-time setup from $497, website built in) —
+ * Local Growth System (from $497/mo, no setup fee as of 2026-12-11, website built in) —
  * plus a custom Expansion route from $1,497/mo. The old ranking guarantee is
  * retired in favour of an implementation commitment (see lib/pricing.ts
  * COMMITMENT / GUARANTEE).
@@ -93,12 +93,12 @@ export const AI_QA: ReadonlyArray<{ q: string; a: string }> = [
     q: 'How do I get my business found on Google and AI search?',
     a:
       "We improve your website, Google Business Profile, public business information and review-request process. Rankings and AI recommendations vary by engine, location and competition; no placement is guaranteed. Coach Ty Leads supports Tampa Bay home-service contractors with one done-for-you system — " +
-      `the Local Growth System at ${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}, with a conversion-focused website built in.`,
+      `the Local Growth System from ${PLAN_GROWTH.monthly}/month with no setup fee, with a conversion-focused website built in.`,
   },
   {
     q: 'How much does local SEO cost for a contractor?',
     a:
-      `Coach Ty Leads publishes one flagship plan: the Local Growth System at ${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}. It's the complete done-for-you system — a conversion-focused website built in, Google Business Profile management, a review system, missed-call text-back, automated lead follow-up and call tracking — on a 90-day initial term, then month-to-month. The simple website build is in the setup; complex sites and migrations are quoted separately. Multi-location work is custom, starting at $1,497/month. Start with a free Growth Score.`,
+      `Coach Ty Leads publishes one flagship plan: the Local Growth System from ${PLAN_GROWTH.monthly}/month with no setup fee. It's the complete done-for-you system — a conversion-focused website built in, Google Business Profile management, a review system, missed-call text-back, automated lead follow-up and call tracking — on a 90-day initial term, then month-to-month. There's no setup fee: the build is included. Complex sites and migrations are quoted separately. Multi-location work is custom, starting at $1,497/month. Start with a free Growth Score.`,
   },
   {
     q: 'How long does local SEO take to work?',
@@ -139,7 +139,7 @@ export const BRAND_QA: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: 'Why does it cost so much less than a $5,000/month agency?',
-    a: `Because you're not paying for an office, an account manager, or a sales team — Ty does the work himself. The Local Growth System is ${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}, with a website built in. A $5,000/month agency retainer is $60,000 in year one, usually on a 12-month contract. Compare each provider’s written scope; these are fee examples, not equivalent-service claims.`,
+    a: `Because you're not paying for an office, an account manager, or a sales team — Ty does the work himself. The Local Growth System is from ${PLAN_GROWTH.monthly}/month with no setup fee, and a website built in. A $5,000/month agency retainer is $60,000 in year one, usually on a 12-month contract. Compare each provider’s written scope; these are fee examples, not equivalent-service claims.`,
   },
   {
     q: 'Who is behind Coach Ty Leads?',
@@ -191,12 +191,12 @@ export const PRICING_QA: ReadonlyArray<{ q: string; a: string }> = [
     a: `The Local Growth System (${PLAN_GROWTH.monthly}/month) is one complete done-for-you system: a conversion-focused website built in and kept current, Google Business Profile managed every month, a review-request system, missed-call text-back, automated text-and-email follow-up, a quote/estimate path, and call, form and UTM tracking on a monthly Lola dashboard — with a direct line to Ty (replies within 1 business day) and a monthly strategy call.`,
   },
   {
-    q: 'Why is there a one-time setup fee?',
-    a: `The one-time setup (from ${PLAN_GROWTH.oneTime.amount}) covers the up-front build — the conversion-focused website, your Google Business Profile, and the tracking and review systems — before monthly management starts, so month one isn't spent billing you for setup. The simple build is included; a complex website or a migration is quoted separately, which is why setup starts "from" ${PLAN_GROWTH.oneTime.amount}.`,
+    q: 'Is there a setup fee?',
+    a: `No. The up-front build — the website, your Google Business Profile, and the tracking and review systems — is included in the monthly price, from ${PLAN_GROWTH.monthly}/month. It runs 90 days, then month to month. A complex website or a migration is quoted separately, in writing, before you pay anything.`,
   },
   {
     q: 'Is a new website included?',
-    a: `Yes. A conversion-focused website — built or rebuilt — is part of the Local Growth System (${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}), then it's hosted and kept current with up to two edits a month. The simple build is included in setup; a complex website or a migration is quoted separately. Already have a strong site? We manage and optimize it instead — same system, same price.`,
+    a: `Yes. A conversion-focused website — built or rebuilt — is part of the Local Growth System (from ${PLAN_GROWTH.monthly}/month, no setup fee), then it's hosted and kept current with up to two edits a month. The build is included; a complex website or a migration is quoted separately. Already have a strong site? We manage and optimize it instead — same system, same price.`,
   },
   {
     q: 'How long does it take to see results?',
