@@ -22,6 +22,8 @@ export const ROUTES = [
   // The booking page outreach emails and the Growth Score report link to.
   // Without a static copy, a shared /book link previews as the homepage.
   '/book',
+  // The instant price for Coach Ty Leads itself (Dec 11 2026).
+  '/price',
   // The buy screen the VSL points at, and the proof pages.
   //
   // /grader is deliberately ABSENT and /audit never was here: both now 301 to

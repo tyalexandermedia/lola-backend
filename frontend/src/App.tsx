@@ -43,12 +43,14 @@ const LolaOS = lazy(() => import('./LolaOS'));
 const DiyAccess = lazy(() => import('./DiyAccess'));
 const WorkPage = lazy(() => import('./WorkPage'));
 const Book = lazy(() => import('./Book'));
+const InstantPrice = lazy(() => import('./InstantPrice'));
 
 type Route =
   | { name: 'home' }
   | { name: 'growth-score' }
   | { name: 'start' }
   | { name: 'book' }
+  | { name: 'price' }
   | { name: 'methodology' }
   | { name: 'lola-os' }
   | { name: 'case-studies-index' }
@@ -85,6 +87,7 @@ function parseRoute(pathname: string): Route {
   if (pathname === '/growth-score' || pathname === '/growth-score/') return { name: 'growth-score' };
   if (pathname === '/start' || pathname === '/start/') return { name: 'start' };
   if (pathname === '/book' || pathname === '/book/') return { name: 'book' };
+  if (pathname === '/price' || pathname === '/price/' || pathname === '/instant-price' || pathname === '/instant-price/') return { name: 'price' };
   if (pathname === '/methodology' || pathname === '/methodology/') return { name: 'methodology' };
   if (pathname === '/os' || pathname === '/os/' || pathname === '/client-status' || pathname === '/client-status/') return { name: 'lola-os' };
   if (pathname === '/case-studies' || pathname === '/case-studies/') return { name: 'case-studies-index' };
@@ -148,6 +151,7 @@ function canonicalPathForRoute(route: Route): string | null {
     case 'apply': return '/apply';
     case 'growth-score': return '/growth-score';
     case 'start': return '/start';
+    case 'price': return '/price';
     case 'methodology': return '/methodology';
     // No canonical for /os: it is the client-facing status board, not a
     // marketing page, and it has no business ranking against /pricing.
@@ -207,7 +211,7 @@ function App({ ssrPath }: { ssrPath?: string } = {}) {
       ? 'max-w-[820px] pt-6 sm:pt-10'
       : route.name === 'start'
       ? 'max-w-[820px] pt-2 sm:pt-6'
-      : route.name === 'book'
+      : route.name === 'book' || route.name === 'price'
       ? 'max-w-[820px] pt-6 sm:pt-10'
       : route.name === 'methodology'
       ? 'max-w-[920px] pt-6 sm:pt-10'
@@ -248,6 +252,7 @@ function App({ ssrPath }: { ssrPath?: string } = {}) {
           {route.name === 'growth-score' && <GrowthScore />}
           {route.name === 'start' && <Start />}
           {route.name === 'book' && <Book />}
+          {route.name === 'price' && <InstantPrice />}
           {route.name === 'methodology' && <Methodology />}
           {route.name === 'lola-os' && <LolaOS />}
           {route.name === 'case-studies-index' && <CaseStudiesIndex />}

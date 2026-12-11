@@ -287,6 +287,13 @@ export const PAGE_META: Record<string, PageMeta> = {
     path: '/book',
     breadcrumb: [{ name: 'Book a call', path: '/book' }],
   },
+  '/price': {
+    title: 'Instant Price for Your Contractor Website | Coach Ty Leads',
+    description:
+      'Answer five quick questions and see your own price for an instant-quote website and lead follow-up. Own it or have Ty run it. No call needed.',
+    path: '/price',
+    breadcrumb: [{ name: 'Instant price', path: '/price' }],
+  },
   '/start': {
     title: 'Start Local SEO for Contractors — Tampa Bay',
     description:
