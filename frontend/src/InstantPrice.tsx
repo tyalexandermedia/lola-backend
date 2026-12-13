@@ -6,12 +6,18 @@
  * work together, with no call needed to see it.
  *
  *   trade (+ optional business name) → biggest headache → website today →
- *   towns → services priced → two prices side by side → text Ty or book a call.
+ *   towns → services priced → name, mobile, email → two prices side by side →
+ *   "Start with this plan" (no call), with a text to Ty or a call as extras.
+ *
+ * 2026-12-13: Ty asked for leads without calls. The contact step saves the
+ * owner, their answers and both prices into HighLevel through /api/price-lead
+ * (see frontend/api/price-lead.ts) and emails them a copy. If that save fails
+ * or isn't switched on yet, the price still shows and "Text Ty my price" stays
+ * as the way out, so nobody hits a dead end.
  *
  * Honesty rules:
- *   • Prices come only from lib/instantPrice.ts (DRAFT until Ty confirms).
- *   • Nothing is sent anywhere. Answers stay in the browser; the only way out is
- *     a text the owner sends themselves, or the HighLevel booking calendar.
+ *   • Prices come only from lib/instantPrice.ts.
+ *   • Only say "a copy is on its way" when the function says it emailed.
  *   • The one result shown is the first client's, counted in its own CRM.
  *     No guarantees of rankings or revenue.
  *
@@ -88,7 +94,56 @@ const CHOICE =
   'w-full rounded-xl border border-ink/12 bg-[#FFFFFF] px-5 py-4 text-left text-[16.5px] font-semibold ' +
   'text-ink shadow-sm transition hover:border-gold/60 hover:shadow-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-gold';
 
-const STEP_COUNT = 5;
+const STEP_COUNT = 6;
+
+type SaveState = 'idle' | 'saving' | 'saved' | 'failed';
+
+/** Posts to /api/price-lead. Never throws; a slow or failed save resolves. */
+async function postLead(payload: Record<string, unknown>): Promise<{ ok: boolean; emailed: boolean }> {
+  try {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const t = ctrl ? setTimeout(() => ctrl.abort(), 9000) : null;
+    const r = await fetch('/api/price-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl?.signal,
+    });
+    if (t) clearTimeout(t);
+    const j = await r.json().catch(() => null);
+    return { ok: Boolean(r.ok && j?.ok), emailed: Boolean(j?.emailed) };
+  } catch {
+    return { ok: false, emailed: false };
+  }
+}
+
+const INPUT =
+  'mt-2 block w-full rounded-lg border border-ink/15 bg-[#FFFFFF] px-4 py-3 text-[16px] text-ink focus:border-gold focus:outline-none';
+
+/** Everything the function needs, from the answers. */
+function leadPayload(a: {
+  kind: 'quote' | 'start'; plan?: 'own' | 'dfy'; firstName: string; biz: string; phone: string; email: string;
+  company: string; trade: string; headache: Headache; website: Website; towns: TownsTier; services: ServicesTier;
+}) {
+  const q = quoteFor(a.towns, a.services);
+  return {
+    kind: a.kind,
+    plan: a.plan,
+    firstName: a.firstName.trim(),
+    business: a.biz.trim(),
+    phone: a.phone.trim(),
+    email: a.email.trim(),
+    company: a.company,
+    trade: a.trade,
+    headache: a.headache.label,
+    website: a.website.label,
+    towns: TOWNS[a.towns],
+    services: SERVICES[a.services],
+    ownIt: `${usd(q.ownIt.build)} one-time build, then ${usd(q.ownIt.monthly)}/month`,
+    doneForYou: `${usd(q.doneForYou.monthly)}/month plus a one-time setup from ${usd(q.doneForYou.setup)}, ${q.doneForYou.term}`,
+    dfyMonthly: q.doneForYou.monthly,
+  };
+}
 
 function ev(name: string, props: Record<string, unknown> = {}) {
   try { track(name, props); } catch { /* noop */ }
@@ -105,6 +160,27 @@ export default function InstantPrice() {
   const [towns, setTowns] = useState<TownsTier | null>(null);
   const [services, setServices] = useState<ServicesTier | null>(null);
   const [picked, setPicked] = useState<'own' | 'dfy' | null>(null);
+  const [firstName, setFirstName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [company, setCompany] = useState(''); // honeypot
+  const [save, setSave] = useState<SaveState>('idle');
+  const [emailed, setEmailed] = useState(false);
+
+  const phoneOk = phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '').length === 10;
+  const emailOk = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email.trim());
+  const contactOk = firstName.trim().length > 0 && phoneOk && emailOk;
+
+  async function submitContact(e: React.FormEvent) {
+    e.preventDefault();
+    if (!contactOk || save === 'saving' || !headache || !website || towns === null || services === null) return;
+    setSave('saving');
+    const r = await postLead(leadPayload({ kind: 'quote', firstName, biz, phone, email, company, trade, headache, website, towns, services }));
+    setSave(r.ok ? 'saved' : 'failed');
+    setEmailed(r.emailed);
+    ev(r.ok ? 'price_lead_saved' : 'price_lead_failed', { emailed: r.emailed });
+    next(5, {});
+  }
 
   function next(n: number, props: Record<string, unknown>) {
     ev('price_step', { step: n, ...props });
@@ -199,6 +275,44 @@ export default function InstantPrice() {
                 ))}
               </Question>
             )}
+
+            {step === 5 && (
+              <form onSubmit={submitContact} noValidate>
+                <h2 className="font-display text-[24px] font-bold leading-[1.2] tracking-[-0.015em] text-ink sm:text-[28px]">
+                  Your price is ready. Where should I send a copy?
+                </h2>
+                <p className="mt-2 text-[15px] text-ink-3">It shows on the next screen, and I email you a copy to keep.</p>
+                <div className="mt-5 flex flex-col gap-4">
+                  <label className="block">
+                    <span className="text-[14px] font-semibold text-ink-2">First name</span>
+                    <input value={firstName} onChange={(e) => setFirstName(e.target.value.slice(0, 40))} autoComplete="given-name" className={INPUT} />
+                  </label>
+                  <label className="block">
+                    <span className="text-[14px] font-semibold text-ink-2">Business name</span>
+                    <input value={biz} onChange={(e) => setBiz(e.target.value.slice(0, 60))} autoComplete="organization" placeholder="Optional" className={INPUT} />
+                  </label>
+                  <label className="block">
+                    <span className="text-[14px] font-semibold text-ink-2">Mobile number</span>
+                    <input value={phone} onChange={(e) => setPhone(e.target.value.slice(0, 20))} type="tel" inputMode="tel" autoComplete="tel" className={INPUT} />
+                  </label>
+                  <label className="block">
+                    <span className="text-[14px] font-semibold text-ink-2">Email</span>
+                    <input value={email} onChange={(e) => setEmail(e.target.value.slice(0, 120))} type="email" inputMode="email" autoComplete="email" className={INPUT} />
+                  </label>
+                  {/* Honeypot: hidden from people, bots fill it. */}
+                  <label aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+                    Company
+                    <input tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+                  </label>
+                </div>
+                <button type="submit" disabled={!contactOk || save === 'saving'} className={`${GOLD} mt-6 disabled:cursor-not-allowed disabled:opacity-50`}>
+                  {save === 'saving' ? 'Getting your price…' : 'Show my price'}
+                </button>
+                <p className="mt-4 text-[13px] leading-[1.55] text-ink-3">
+                  By tapping Show my price, you agree Coach Ty Leads can text and email you about your price. Reply STOP to opt out. No spam, and no sales call unless you ask for one.
+                </p>
+              </form>
+            )}
           </div>
 
           {step > 0 && (
@@ -212,7 +326,7 @@ export default function InstantPrice() {
           )}
 
           <p className="mt-12 border-t border-ink/10 pt-6 text-[14px] leading-[1.6] text-ink-3">
-            Your answers stay on this page. Nothing is sent to me unless you choose to text me your price.
+            No call needed. Answer a few taps and see both prices, side by side.
           </p>
         </div>
       )}
@@ -226,6 +340,9 @@ export default function InstantPrice() {
           towns={towns}
           services={services}
           picked={picked}
+          contact={{ firstName, phone, email, company }}
+          saved={save === 'saved'}
+          emailed={emailed}
           onPick={(p) => { setPicked(p); ev('price_pick', { plan: p }); }}
           onRestart={() => { setStep(0); setPicked(null); ev('price_restart'); }}
         />
@@ -279,10 +396,27 @@ function Result(props: {
   towns: TownsTier;
   services: ServicesTier;
   picked: 'own' | 'dfy' | null;
+  contact: { firstName: string; phone: string; email: string; company: string };
+  saved: boolean;
+  emailed: boolean;
   onPick: (p: 'own' | 'dfy') => void;
   onRestart: () => void;
 }) {
-  const { biz, trade, headache, website, towns, services, picked, onPick, onRestart } = props;
+  const { biz, trade, headache, website, towns, services, picked, contact, saved, emailed, onPick, onRestart } = props;
+  const [start, setStart] = useState<SaveState>('idle');
+  const [startedPlan, setStartedPlan] = useState<'own' | 'dfy' | null>(null);
+
+  async function startNow() {
+    if (!picked || start === 'saving') return;
+    setStart('saving');
+    const r = await postLead(leadPayload({
+      kind: 'start', plan: picked, firstName: contact.firstName, biz, phone: contact.phone, email: contact.email,
+      company: contact.company, trade, headache, website, towns, services,
+    }));
+    setStart(r.ok ? 'saved' : 'failed');
+    setStartedPlan(picked);
+    ev(r.ok ? 'price_start_saved' : 'price_start_failed', { plan: picked });
+  }
   const q = quoteFor(towns, services);
   const who = biz || 'your business';
   const groups = includedRows(trade, towns, services, website);
@@ -304,6 +438,9 @@ function Result(props: {
       <h1 className="mt-3 text-balance font-display text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[44px]">
         Here's what it costs for {who}.
       </h1>
+      {emailed && (
+        <p className="mt-3 text-[14.5px] font-semibold text-ink-3">A copy is on its way to {contact.email}.</p>
+      )}
       <p className="mt-4 text-[17px] leading-[1.6] text-ink-2">
         You said <span className="font-semibold text-ink">{headache.label.toLowerCase()}</span>. {headache.answer}
       </p>
@@ -346,20 +483,47 @@ function Result(props: {
 
       {picked && (
         <div className="mt-6 rounded-2xl qm-night px-5 py-7 text-center sm:px-8">
-          <p className="font-display text-[22px] font-bold text-[#FFFFFF] sm:text-[26px]">Here's how to start.</p>
-          <p className="mx-auto mt-2 max-w-[460px] text-[15.5px] leading-[1.6] text-[#C9CED8]">{plan}.</p>
-          <div className="mx-auto mt-6 max-w-[420px]">
-            <a href={smsHref} onClick={() => ev('price_text_ty', { plan: picked })} className={GOLD}>
-              Text Ty my price
-            </a>
-            <a
-              href="#book"
-              onClick={() => ev('price_book_click', { plan: picked })}
-              className="mt-4 inline-block text-[14.5px] font-semibold text-[#F4D47C] underline decoration-[#F4D47C]/35 underline-offset-[6px] hover:decoration-[#F4D47C]"
-            >
-              Rather talk it through? Book a 20-minute call
-            </a>
-          </div>
+          {start === 'saved' && startedPlan === picked ? (
+            <>
+              <p className="font-display text-[22px] font-bold text-[#FFFFFF] sm:text-[26px]">You're in line, {contact.firstName}.</p>
+              <p className="mx-auto mt-2 max-w-[460px] text-[15.5px] leading-[1.6] text-[#C9CED8]">
+                I'll text you at {contact.phone} to confirm your plan in writing and send your start link. You don't pay anything until you've seen it in writing.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="font-display text-[22px] font-bold text-[#FFFFFF] sm:text-[26px]">Start without a call.</p>
+              <p className="mx-auto mt-2 max-w-[460px] text-[15.5px] leading-[1.6] text-[#C9CED8]">{plan}.</p>
+              <div className="mx-auto mt-6 max-w-[420px]">
+                {saved && start !== 'failed' ? (
+                  <button type="button" onClick={startNow} disabled={start === 'saving'} className={`${GOLD} disabled:opacity-60`}>
+                    {start === 'saving' ? 'Saving your spot…' : `Start with ${picked === 'own' ? 'own it' : 'done for you'}`}
+                  </button>
+                ) : (
+                  <a href={smsHref} onClick={() => ev('price_text_ty', { plan: picked })} className={GOLD}>
+                    Text Ty my price
+                  </a>
+                )}
+                {saved && start !== 'failed' && (
+                  <p className="mt-3 text-[13.5px] leading-[1.5] text-[#C9CED8]">No card needed today. I confirm your plan in writing first.</p>
+                )}
+                <div className="mt-4 flex flex-col items-center gap-2">
+                  {saved && start !== 'failed' && (
+                    <a href={smsHref} onClick={() => ev('price_text_ty', { plan: picked })} className="text-[14.5px] font-semibold text-[#F4D47C] underline decoration-[#F4D47C]/35 underline-offset-[6px] hover:decoration-[#F4D47C]">
+                      Have a question first? Text me
+                    </a>
+                  )}
+                  <a
+                    href="#book"
+                    onClick={() => ev('price_book_click', { plan: picked })}
+                    className="text-[14.5px] font-semibold text-[#F4D47C] underline decoration-[#F4D47C]/35 underline-offset-[6px] hover:decoration-[#F4D47C]"
+                  >
+                    Rather talk it through? Book a 20-minute call
+                  </a>
+                </div>
+              </div>
+            </>
+          )}
         </div>
       )}
 
