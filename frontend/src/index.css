@@ -283,8 +283,10 @@ textarea::placeholder {
    no-JS / reduced-motion users still see everything immediately. */
 .reveal {
   opacity: 0;
-  transform: translateY(26px) scale(0.985);
-  transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Dec 13: shorter and subtler. At 0.7s a fast thumb-scroller read
+     half-faded text; now each section is solid almost as it arrives. */
+  transform: translateY(14px);
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 .reveal.reveal-in {

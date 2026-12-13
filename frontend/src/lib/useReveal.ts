@@ -26,7 +26,8 @@ export function useReveal(): void {
           }
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
+      // Starts just before a section scrolls in, so it's settled when read.
+      { threshold: 0, rootMargin: '0px 0px 8% 0px' },
     );
 
     sections.forEach((s, i) => {

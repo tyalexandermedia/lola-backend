@@ -59,7 +59,9 @@ export const SITE_NAME = 'Coach Ty Leads';
 export const LEGAL_NAME = 'Ty Alexander Media LLC';
 
 /** Share image. 1200x630, shipped in public/. */
-export const OG_IMAGE = `${SITE_ORIGIN}/og.png`;
+// ?v=2 (Dec 13): the old card said $397 and a ranking guarantee; the version
+// tag makes Facebook, LinkedIn and iMessage fetch the new one.
+export const OG_IMAGE = `${SITE_ORIGIN}/og.png?v=2`;
 export const OG_IMAGE_ALT =
   'Coach Ty Leads — done-for-you local SEO and lead systems for Tampa Bay home-service contractors. Start with a free Growth Score.';
 
@@ -239,7 +241,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   '/': {
     title: 'Tampa Bay Contractor SEO + Lead Systems | Coach Ty Leads',
     description:
-      'Done-for-you local SEO for Tampa Bay home-service contractors — found on Google and in ChatGPT, Perplexity and Gemini. Book a free 20-minute call with Ty.',
+      'Instant-quote websites and local SEO for Tampa Bay contractors. Customers price the job online and every lead gets a text back. Book a free call with Ty.',
     path: '/',
     faq: HOME_QA,
   },
@@ -393,13 +395,12 @@ export function organizationSchema() {
     '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
     '@id': ORG_ID,
     name: SITE_NAME,
-    alternateName: ['The Lola Local Growth System', 'Lola'],
     legalName: LEGAL_NAME,
     url: `${SITE_ORIGIN}/`,
     logo: `${SITE_ORIGIN}/og.png`,
     image: `${SITE_ORIGIN}/og.png`,
     description:
-      'Done-for-you local SEO and AI search visibility for local service businesses in Tampa Bay, Florida.',
+      'Instant-quote websites, local SEO, Google Business Profile care and lead text-back for home-service contractors in Tampa Bay, Florida.',
     telephone: FOUNDER.phone,
     email: FOUNDER.email,
     priceRange: PRICE_RANGE,
@@ -408,12 +409,14 @@ export function organizationSchema() {
     founder: { '@id': PERSON_ID },
     knowsAbout: [
       'Local SEO',
+      'Contractor websites',
+      'Instant quote websites',
       'Google Business Profile optimization',
       'AI search visibility',
       'Answer engine optimization',
       'Local service business marketing',
     ],
-    sameAs: ['https://tyalexandermedia.com', 'https://www.instagram.com/tyalexandermedia'],
+    sameAs: ['https://www.instagram.com/tyalexandermedia'],
   };
 }
 
@@ -437,11 +440,8 @@ export function personSchema() {
 }
 
 /**
- * WebSite + SearchAction.
- *
- * The SearchAction is real: /growth-score?biz=<name> already prefills the
- * Growth Score form with that business (GrowthScore.tsx reads the `biz`
- * param), so the URL template describes something the site actually does.
+ * WebSite. (Dec 13: SearchAction dropped. Google retired the sitelinks
+ * search box, and it pointed at the Growth Score rather than the one ask.)
  */
 export function websiteSchema() {
   return {
@@ -452,14 +452,6 @@ export function websiteSchema() {
     name: SITE_NAME,
     publisher: { '@id': ORG_ID },
     inLanguage: 'en-US',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${SITE_ORIGIN}/growth-score?biz={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   };
 }
 
@@ -490,8 +482,8 @@ export function serviceSchema() {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${SITE_ORIGIN}/#service`,
-    name: 'Done-for-you local SEO and AI search visibility',
-    serviceType: 'Local SEO',
+    name: 'Instant-quote website, local SEO and lead follow-up for contractors',
+    serviceType: 'Local SEO and contractor websites',
     provider: { '@id': ORG_ID },
     areaServed: AREA_SERVED,
     audience: {

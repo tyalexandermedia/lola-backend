@@ -7,8 +7,8 @@
  * HighLevel calendar sits on the page itself (#book) — no second page, no
  * Growth Score detour, no webhook between a booking and HighLevel.
  *
- *   cover (kept) → Jay Miller + Sandbar's real site → the one offer and its
- *   price → how it works → a short line from Ty → FAQ → the calendar.
+ *   cover (kept) → Jay Miller + Sandbar's real site → how it works → the one
+ *   offer and its price → a short line from Ty → FAQ → the calendar.
  *
  * Patterns taken from the top-converting service pages studied that day:
  * one primary action repeated, proof beside the ask, the founder's face,
@@ -71,8 +71,10 @@ export default function Homepage() {
       {/* Renders nothing until VITE_VSL_URL is set. */}
       <Vsl />
       <ProofSection />
-      <OfferSection />
+      {/* Dec 13: how it works now comes before the long offer list, so a
+          phone reader knows what booking leads to before the price. */}
       <HowItWorks />
+      <OfferSection />
       <FromTy />
       <div className={`${COL} mt-20 sm:mt-28`}>
         <AnswerBlock items={HOME_QA} heading="Straight answers" collapsible />
@@ -133,6 +135,7 @@ function Hero() {
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <a
+                id="hero-cta"
                 href="#book"
                 onClick={cta('hero', 'book')}
                 className={`${GOLD_CTA} w-full whitespace-nowrap px-7 py-3 sm:w-auto`}
@@ -197,7 +200,7 @@ function Hero() {
    A customer's own words beside the real site that booked the jobs. */
 function ProofSection() {
   return (
-    <section id="sandbar-results" className="mx-auto mt-20 w-full max-w-[960px] scroll-mt-24 sm:mt-28">
+    <section id="sandbar-results" className="mx-auto mt-16 w-full max-w-[960px] scroll-mt-24 sm:mt-28">
       <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[1.25fr_0.75fr] md:gap-16">
         <div>
           <blockquote>
@@ -241,7 +244,7 @@ function ProofSection() {
 
 function OfferSection() {
   return (
-    <section id="offer" className={`${COL} mt-20 scroll-mt-24 sm:mt-28`}>
+    <section id="offer" className={`${COL} mt-16 scroll-mt-24 sm:mt-28`}>
       <h2 className={H2}>One offer: the same system Sandbar runs.</h2>
       <p className="mt-4 text-[17px] leading-[1.65] text-ink-2">
         I build it for your business, then I run it every month. You get a direct line to me.
@@ -249,11 +252,11 @@ function OfferSection() {
       <div className="mt-8 overflow-hidden rounded-2xl border border-ink/10 bg-[#FFFFFF] shadow-lift">
         <div className="px-5 py-2 sm:px-8 sm:py-4">
           {WHAT_YOU_GET.map((g) => (
-            <div key={g.group} className="py-3">
+            <div key={g.group} className="py-2.5 sm:py-3">
               <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-ink-3">{g.group}</p>
               <ul>
                 {g.rows.map((r) => (
-                  <li key={r.item} className="flex gap-3.5 border-t border-ink/8 py-3 first:border-t-0">
+                  <li key={r.item} className="flex items-start gap-3.5 border-t border-ink/8 py-2.5 first:border-t-0 sm:py-3">
                     <span
                       aria-hidden
                       className="mt-[3px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-gold/15 text-[12px] font-bold text-gold"
@@ -262,7 +265,9 @@ function OfferSection() {
                     </span>
                     <span>
                       <span className="block text-[16.5px] font-semibold leading-[1.45] text-ink">{r.item}</span>
-                      <span className="mt-0.5 block text-[15px] leading-[1.55] text-ink-2">{r.detail}</span>
+                      {/* Detail lines hide on phones to cut the scroll by about a
+                          third; the item names carry the offer on their own. */}
+                      <span className="mt-0.5 hidden text-[15px] leading-[1.55] text-ink-2 sm:block">{r.detail}</span>
                     </span>
                   </li>
                 ))}
@@ -305,7 +310,7 @@ const STEPS: ReadonlyArray<{ title: string; body: string }> = [
 
 function HowItWorks() {
   return (
-    <section className={`${COL} mt-20 sm:mt-28`}>
+    <section id="how-it-works" className={`${COL} mt-16 scroll-mt-24 sm:mt-28`}>
       <h2 className={H2}>How it works</h2>
       <ol className="mt-8">
         {STEPS.map((s, i) => (

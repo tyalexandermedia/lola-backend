@@ -305,7 +305,7 @@ function BackToTop({ route }: { route: Route }) {
       type="button"
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}
-      className="no-print fixed bottom-20 right-4 z-[55] flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-surface/90 text-gold shadow-lift backdrop-blur-[10px] transition hover:border-gold/70 hover:bg-gold/[0.12] sm:bottom-6"
+      className="no-print fixed bottom-20 right-4 z-[55] hidden h-11 w-11 sm:flex items-center justify-center rounded-full border border-gold/40 bg-surface/90 text-gold shadow-lift backdrop-blur-[10px] transition hover:border-gold/70 hover:bg-gold/[0.12] sm:bottom-6"
     >
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M12 19V5M5 12l7-7 7 7" />
@@ -401,12 +401,12 @@ function SiteFooter({ route }: { route: Route }) {
           {/* Moved here from the founder letter's sign-off. Honest by default:
               it claims a verified listing only when VITE_GBP_URL points at a
               real one; otherwise it is a Maps search, labelled as such. */}
-          <FooterLink
-            href={GBP_URL || 'https://www.google.com/maps/search/?api=1&query=Ty+Alexander+Media+Tampa+FL'}
-            external
-          >
-            {GBP_URL ? 'Verified Google Business ↗' : 'Find us on Google Maps ↗'}
-          </FooterLink>
+          {/* Dec 13: the Maps *search* for the old business name could show
+              competitors and breaks once the profile is renamed to Coach Ty
+              Leads. The link only shows once VITE_GBP_URL is the real profile. */}
+          {GBP_URL ? (
+            <FooterLink href={GBP_URL} external>Our Google profile ↗</FooterLink>
+          ) : null}
         </FooterCol>
       </div>
 
@@ -450,6 +450,32 @@ function FooterLink({ href, children, external }: { href: string; children: Reac
   );
 }
 
+/** True while any element with one of these ids is in the viewport. Starts
+ *  false (and stays false with no IntersectionObserver), so the bar shows. */
+function useOnScreen(ids: string[]): boolean {
+  const [visible, setVisible] = useState(false);
+  const key = ids.join(',');
+  useEffect(() => {
+    if (!key || typeof IntersectionObserver === 'undefined') { setVisible(false); return; }
+    const seen = new Map<Element, boolean>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) seen.set(e.target, e.isIntersecting);
+      setVisible(Array.from(seen.values()).some(Boolean));
+    });
+    let tries = 0;
+    let timer: number | undefined;
+    // The homepage is lazy-loaded, so its elements may not exist on first run.
+    const attach = () => {
+      const els = key.split(',').map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+      if (els.length) els.forEach((el) => io.observe(el));
+      else if (tries++ < 20) timer = window.setTimeout(attach, 150);
+    };
+    attach();
+    return () => { io.disconnect(); if (timer) window.clearTimeout(timer); };
+  }, [key]);
+  return visible;
+}
+
 /**
  * Mobile-only sticky bottom CTA — two-button strip pinned to the bottom
  * of the viewport on the routes where most cold traffic lands. Hidden on
@@ -461,6 +487,10 @@ function FooterLink({ href, children, external }: { href: string; children: Reac
  */
 function MobileStickyCTA({ route }: { route: Route }) {
   const STICKY_ROUTES = new Set(['home', 'pricing', 'vs', 'vs-hub', 'methodology', 'case-study', 'case-studies-index']);
+  // Dec 13: on the homepage the bar steps aside while the hero's own book
+  // button or the calendar itself is on screen, so a phone never shows two
+  // identical gold buttons at once or covers the calendar's last row.
+  const covered = useOnScreen(route.name === 'home' ? ['hero-cta', 'book'] : []);
   if (!STICKY_ROUTES.has(route.name)) return null;
 
   // Self-serve, not scheduled. The gold button used to open a calendar — the
@@ -482,7 +512,8 @@ function MobileStickyCTA({ route }: { route: Route }) {
     // most-tapped controls on the site underneath it. Falls back to the plain
     // padding everywhere the env() var resolves to 0.
     <div
-      className="no-print fixed inset-x-0 bottom-0 z-50 border-t border-gold/30 bg-surface/95 px-3 pt-2.5 backdrop-blur-[14px] sm:hidden"
+      aria-hidden={covered || undefined}
+      className={`no-print fixed inset-x-0 bottom-0 z-50 border-t border-gold/30 bg-surface/95 px-3 pt-2.5 backdrop-blur-[14px] transition-transform duration-300 ease-out sm:hidden ${covered ? 'pointer-events-none translate-y-full' : 'translate-y-0'}`}
       style={{ paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom, 0px))' }}
     >
       <div className="mx-auto flex max-w-[640px] items-stretch gap-2">

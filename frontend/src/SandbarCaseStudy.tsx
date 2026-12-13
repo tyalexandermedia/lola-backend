@@ -33,8 +33,8 @@ export default function SandbarCaseStudy() {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: 'Sandbar Soft Wash — Local Visibility Case Study',
-        description: 'How Lola rebuilt local visibility for Sandbar Soft Wash in Holiday, FL — 20 paid jobs, $15,109 in paid work since Sep 29.',
-        author: { '@type': 'Person', '@id': 'https://tyalexandermedia.com#person' },
+        description: 'How Coach Ty Leads rebuilt local visibility for Sandbar Soft Wash in Holiday, FL — 20 paid jobs, $15,109 in paid work since Sep 29.',
+        author: { '@type': 'Person', '@id': `${SITE_ORIGIN}/#coach-ty`, name: 'Ty Alexander Traufield' },
         publisher: { '@id': `${SITE_ORIGIN}/#business` },
         about: 'Sandbar Soft Wash',
         mentions: [
