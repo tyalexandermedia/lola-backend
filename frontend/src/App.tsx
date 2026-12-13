@@ -519,11 +519,11 @@ function MobileStickyCTA({ route }: { route: Route }) {
       <div className="mx-auto flex max-w-[640px] items-stretch gap-2">
         {funnel ? (
         <a
-          href="#book"
-          onClick={() => { try { track('sticky_cta_click', { cta: 'book' }); } catch { /* noop */ } }}
+          href="/price"
+          onClick={() => { try { track('sticky_cta_click', { cta: 'price' }); } catch { /* noop */ } }}
           className="flex h-12 flex-1 items-center justify-center rounded-md bg-gradient-to-r from-gold via-gold-bright to-gold px-3 text-[12px] font-bold uppercase tracking-[0.06em] text-on-gold shadow-glow transition-transform duration-150 ease-press active:scale-[0.97]"
         >
-          Book my free call →
+          Get my instant price →
         </a>
         ) : (<>
         <a
@@ -605,11 +605,11 @@ function Header({ bare = false, funnel = false }: { bare?: boolean; funnel?: boo
             books the call, on the page itself. */}
         {bare ? null : funnel ? (
           <a
-            href="#book"
-            onClick={() => { try { track('header_cta_click', { cta: 'book' }); } catch { /* noop */ } }}
+            href="/price"
+            onClick={() => { try { track('header_cta_click', { cta: 'price' }); } catch { /* noop */ } }}
             className="flex min-h-[44px] items-center rounded-lg border border-gold/40 bg-gold/[0.06] px-3.5 py-3 text-[14px] font-semibold text-gold transition hover:border-gold/70 hover:bg-gold/[0.12]"
           >
-            Book a free call
+            Get my price
           </a>
         ) : (
         <nav className="flex items-center gap-0.5 text-[14px] font-medium sm:gap-1.5">

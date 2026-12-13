@@ -213,8 +213,8 @@ export default function QuoteMachine() {
                     Try another trade
                   </button>
                   <a
-                    href={`/growth-score?trade=${encodeURIComponent(trade.key)}`}
-                    onClick={() => { try { track('home_cta_click', { location: 'quote_machine', cta: 'growth_score', trade: trade.key }); } catch { /* noop */ } }}
+                    href="/price"
+                    onClick={() => { try { track('home_cta_click', { location: 'quote_machine', cta: 'price', trade: trade.key }); } catch { /* noop */ } }}
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#F4D47C] px-4 text-[13px] font-bold uppercase tracking-[0.04em] text-[#1A1404]"
                   >
                     I want this <span aria-hidden>→</span>

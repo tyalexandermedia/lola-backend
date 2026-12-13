@@ -136,19 +136,19 @@ function Hero() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <a
                 id="hero-cta"
-                href="#book"
-                onClick={cta('hero', 'book')}
+                href="/price"
+                onClick={cta('hero', 'price')}
                 className={`${GOLD_CTA} w-full whitespace-nowrap px-7 py-3 sm:w-auto`}
               >
-                Book my free 20-minute call
+                Get my instant price
                 <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
               </a>
               <a
-                href={`sms:${FOUNDER.phone}?&body=${encodeURIComponent('Hi Ty, quick question about Coach Ty Leads.')}`}
-                onClick={cta('hero', 'text')}
+                href="#book"
+                onClick={cta('hero', 'book')}
                 className="text-center text-[14.5px] font-semibold text-[#F4D47C] underline decoration-[#F4D47C]/35 underline-offset-[6px] hover:decoration-[#F4D47C]"
               >
-                or text me at <span className="whitespace-nowrap">{FOUNDER.phoneDisplay}</span>
+                or book a free 20-minute call
               </a>
             </div>
 
@@ -242,32 +242,74 @@ function ProofSection() {
 /* ── THE OFFER ── one offer, the same system Sandbar runs. ────────────── */
 // The what-you-get list is shared with /price (lib/instantPrice WHAT_YOU_GET).
 
+/** Small line icons for the four offer groups, in the order of WHAT_YOU_GET. */
+const OFFER_ICONS: ReadonlyArray<JSX.Element> = [
+  // website
+  <svg key="w" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M3 9h18" /><path d="M7 6.5h.01M10 6.5h.01" /></svg>,
+  // instant price
+  <svg key="p" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></svg>,
+  // follow-up
+  <svg key="f" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z" /></svg>,
+  // run every month
+  <svg key="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="M20 12a8 8 0 1 1-2.3-5.7" /><path d="M20 4v4h-4" /></svg>,
+];
+
 function OfferSection() {
   return (
-    <section id="offer" className={`${COL} mt-16 scroll-mt-24 sm:mt-28`}>
-      <h2 className={H2}>One offer: the same system Sandbar runs.</h2>
-      <p className="mt-4 text-[17px] leading-[1.65] text-ink-2">
-        I build it for your business, then I run it every month. You get a direct line to me.
-      </p>
-      <div className="mt-8 overflow-hidden rounded-2xl border border-ink/10 bg-[#FFFFFF] shadow-lift">
-        <div className="px-5 py-2 sm:px-8 sm:py-4">
-          {WHAT_YOU_GET.map((g) => (
-            <div key={g.group} className="py-2.5 sm:py-3">
-              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-ink-3">{g.group}</p>
-              <ul>
+    // Full-bleed dark band, the hero's look returning for the one thing we sell.
+    <section
+      id="offer"
+      className="relative left-1/2 right-1/2 -mx-[50vw] mt-16 w-screen scroll-mt-16 overflow-hidden qm-night py-14 sm:mt-28 sm:py-20"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:44px_44px]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-40 top-1/3 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(244,212,124,0.16)_0%,transparent_65%)] blur-2xl"
+      />
+
+      <div className="relative mx-auto w-full max-w-[960px] px-4 sm:px-6">
+        <p className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#F4D47C]">What you get</p>
+        <h2 className="mt-3 text-balance font-display text-[32px] font-bold leading-[1.05] tracking-[-0.03em] text-[#FFFFFF] sm:text-[46px]">
+          One offer: <span className="text-[#F4D47C]">the same system Sandbar runs.</span>
+        </h2>
+        <p className="mt-4 max-w-[560px] text-[16.5px] leading-[1.6] text-[#C9CED8] sm:text-[18px]">
+          I build it for your business, then I run it every month. You get a direct line to me.
+        </p>
+
+        <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+          {WHAT_YOU_GET.map((g, i) => (
+            <div
+              key={g.group}
+              className="group/tile relative rounded-2xl border border-[#262B36] qm-panel p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[#F4D47C]/45 sm:p-6"
+            >
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F4D47C]/30 bg-[#F4D47C]/10 text-[#F4D47C]"
+                >
+                  {OFFER_ICONS[i]}
+                </span>
+                <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#F4D47C]">{g.group}</p>
+                <span aria-hidden className="ml-auto font-display text-[13px] font-bold text-[#3A4050]">
+                  0{i + 1}
+                </span>
+              </div>
+              <ul className="mt-4 space-y-2.5">
                 {g.rows.map((r) => (
-                  <li key={r.item} className="flex items-start gap-3.5 border-t border-ink/8 py-2.5 first:border-t-0 sm:py-3">
+                  <li key={r.item} className="flex items-start gap-3">
                     <span
                       aria-hidden
-                      className="mt-[3px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-gold/15 text-[12px] font-bold text-gold"
+                      className="mt-[3px] flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-bright to-gold text-[11px] font-bold text-on-gold"
                     >
                       ✓
                     </span>
                     <span>
-                      <span className="block text-[16.5px] font-semibold leading-[1.45] text-ink">{r.item}</span>
-                      {/* Detail lines hide on phones to cut the scroll by about a
-                          third; the item names carry the offer on their own. */}
-                      <span className="mt-0.5 hidden text-[15px] leading-[1.55] text-ink-2 sm:block">{r.detail}</span>
+                      <span className="block text-[16px] font-semibold leading-[1.4] text-[#FFFFFF]">{r.item}</span>
+                      {/* Detail lines show on laptops; phones get the item names only. */}
+                      <span className="mt-0.5 hidden text-[14.5px] leading-[1.5] text-[#9AA2B1] sm:block">{r.detail}</span>
                     </span>
                   </li>
                 ))}
@@ -275,26 +317,41 @@ function OfferSection() {
             </div>
           ))}
         </div>
-        <div className="border-t border-ink/10 bg-ink/[0.025] px-5 py-7 sm:flex sm:items-end sm:justify-between sm:gap-8 sm:px-8">
-          <div>
-            <p className="font-display text-[38px] font-bold leading-none tracking-[-0.02em] text-ink sm:text-[46px]">
-              <span className="text-[0.45em] font-semibold text-ink-3">from </span>
-              {FROM_MONTHLY}
-              <span className="text-[0.55em] font-semibold text-ink-3">{PLAN.period}</span>
-            </p>
-            <p className="mt-3 text-[15px] leading-[1.6] text-ink-2">
-              Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. {TERM_LINE}
-            </p>
-            <p className="mt-2 text-[15px] leading-[1.6] text-ink-2">{GUARANTEE.short}</p>
+
+        {/* Price card with a gold edge */}
+        <div className="mt-4 rounded-2xl bg-gradient-to-br from-[#F4D47C]/70 via-[#F4D47C]/15 to-[#F4D47C]/60 p-px">
+          <div className="rounded-[15px] bg-[#101319] px-5 py-7 sm:flex sm:items-center sm:justify-between sm:gap-10 sm:px-8 sm:py-8">
+            <div>
+              <p className="font-display text-[46px] font-bold leading-none tracking-[-0.035em] text-[#FFFFFF] sm:text-[56px]">
+                <span className="mr-1 text-[0.36em] font-semibold tracking-normal text-[#AEB5C2]">from</span>
+                <span className="bg-gradient-to-r from-[#F4D47C] via-[#FFF1C2] to-[#D4AF37] bg-clip-text text-transparent">
+                  {FROM_MONTHLY}
+                </span>
+                <span className="text-[0.4em] font-semibold tracking-normal text-[#AEB5C2]">{PLAN.period}</span>
+              </p>
+              <p className="mt-4 text-[15px] leading-[1.6] text-[#C9CED8]">
+                Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. {TERM_LINE}
+              </p>
+              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#9AA2B1]">{GUARANTEE.short}</p>
+            </div>
+            <div className="mt-7 flex shrink-0 flex-col items-stretch gap-3 sm:mt-0 sm:items-center">
+              <a
+                href="/price"
+                onClick={cta('offer', 'price')}
+                className={`${GOLD_CTA} w-full whitespace-nowrap px-8 py-3 sm:w-auto`}
+              >
+                Get my instant price
+                <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+              </a>
+              <a
+                href="#book"
+                onClick={cta('offer', 'book')}
+                className="text-center text-[14px] font-semibold text-[#F4D47C] underline decoration-[#F4D47C]/35 underline-offset-[6px] hover:decoration-[#F4D47C]"
+              >
+                or book a free call
+              </a>
+            </div>
           </div>
-          <a
-            href="#book"
-            onClick={cta('offer', 'book')}
-            className={`${GOLD_CTA} mt-6 w-full shrink-0 whitespace-nowrap px-7 py-3 sm:mt-0 sm:w-auto`}
-          >
-            Book my free call
-            <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-          </a>
         </div>
       </div>
     </section>
@@ -329,7 +386,7 @@ function HowItWorks() {
 /* ── FROM TY ── the bio, two sentences and a face. ────────────────────── */
 function FromTy() {
   return (
-    <section id="founder" className={`${COL} mt-16 scroll-mt-24 border-t border-ink/12 pt-10 sm:mt-20`}>
+    <section id="founder" className={`${COL} mt-14 scroll-mt-24 sm:mt-20`}>
       <div className="flex items-start gap-5">
         <img
           src="/images/ty-coaching-gym.jpg"
