@@ -320,7 +320,7 @@ function OfferSection() {
 
         {/* Price card with a gold edge */}
         <div className="mt-4 rounded-2xl bg-gradient-to-br from-[#F4D47C]/70 via-[#F4D47C]/15 to-[#F4D47C]/60 p-px">
-          <div className="rounded-[15px] bg-[#101319] px-5 py-7 sm:flex sm:items-center sm:justify-between sm:gap-10 sm:px-8 sm:py-8">
+          <div className="rounded-[15px] qm-night px-5 py-7 sm:flex sm:items-center sm:justify-between sm:gap-10 sm:px-8 sm:py-8">
             <div>
               <p className="font-display text-[46px] font-bold leading-none tracking-[-0.035em] text-[#FFFFFF] sm:text-[56px]">
                 <span className="mr-1 text-[0.36em] font-semibold tracking-normal text-[#AEB5C2]">from</span>
