@@ -332,6 +332,9 @@ function OfferSection() {
               <p className="mt-4 text-[15px] leading-[1.6] text-[#C9CED8]">
                 Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. {TERM_LINE}
               </p>
+              <p className="mt-3 text-[15px] font-semibold leading-[1.5] text-[#F4D47C]">
+                Sandbar&apos;s average paid job was ${Math.round(SANDBAR_RESULT.booked / SANDBAR_RESULT.jobs).toLocaleString('en-US')}. One extra job a month covers the plan.
+              </p>
               <p className="mt-2 text-[14.5px] leading-[1.6] text-[#9AA2B1]">{GUARANTEE.short}</p>
             </div>
             <div className="mt-7 flex shrink-0 flex-col items-stretch gap-3 sm:mt-0 sm:items-center">
@@ -360,7 +363,7 @@ function OfferSection() {
 
 /* ── HOW IT WORKS ── three lines, starting with the call. ─────────────── */
 const STEPS: ReadonlyArray<{ title: string; body: string }> = [
-  { title: 'Book a 20-minute call.', body: 'We look at your site and your Google profile together.' },
+  { title: 'See your price, then talk to me.', body: 'Get your instant price online, then a free 20-minute call where we look at your site and Google profile together.' },
   { title: 'We agree what gets built.', body: 'In writing, before you pay for anything.' },
   { title: 'I build it, then run it.', body: 'Your site, your instant price and your follow-up, kept working every month.' },
 ];
@@ -397,8 +400,9 @@ function FromTy() {
           className="h-16 w-16 shrink-0 rounded-full object-cover object-top"
         />
         <p className="text-[17px] leading-[1.65] text-ink-2">
-          I'm Ty. I built this for Sandbar first, and now I build it for contractors around
-          Tampa Bay. I answer my own phone and do the work myself.
+          I'm Ty. I've coached basketball since 2012, and I run your marketing the way I run a
+          team: a clear plan, every rep checked. I built this for Sandbar first, and now I build
+          it for contractors around Tampa Bay. I answer my own phone and do the work myself.
         </p>
       </div>
     </section>
