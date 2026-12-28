@@ -15,7 +15,7 @@
  * Critical: reuse the audit funnel logic verbatim — only the framing changes.
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useReveal } from './lib/useReveal';
 import type { BusinessAuditRequest, AuditResult } from './types';
 import { API_URL } from './api';
@@ -119,8 +119,10 @@ export default function GrowthScore() {
   const [apiError, setApiError] = useState<string | null>(null);
   const [scoringLine, setScoringLine] = useState(SCORING_LINES[0]);
   const [lookup, setLookup] = useState<LookupState>('idle');
-  /** Fields the Google lookup answered for them — safe to skip past. */
-  const [autofilled, setAutofilled] = useState<Set<string>>(new Set());
+  /** The listing the lookup found, so they can say whether it's them. */
+  const [found, setFound] = useState({ name: '', website: '' });
+  /** The name and city last looked up, so going Back only re-asks on a change. */
+  const lookedUp = useRef('');
 
   // Pre-fill from URL (?biz=, ?trade=) + localStorage, mirroring /grader so
   // deep-links from the homepage land mid-form with lower drop-off.
@@ -137,41 +139,36 @@ export default function GrowthScore() {
         business_name: biz?.trim() || p.business_name,
         business_type: t && TRADE_TO_SERVICE[t] ? TRADE_TO_SERVICE[t] : p.business_type,
       }));
-      if (biz && biz.trim().length >= 2) runLookup(biz.trim());
     } catch { /* ignore */ }
   }, []);
 
-  const runLookup = async (bizName: string): Promise<Set<string>> => {
-    if (lookup === 'searching') return new Set<string>();
+  /**
+   * Finds their Google listing by name AND city, then suggests its website.
+   * A name alone isn't enough: "Elite Pressure Washing" came back as a company
+   * in Sacramento, and two St. Pete companies differ by three letters.
+   */
+  const runLookup = async (name: string, city: string): Promise<void> => {
+    const key = `${name}|${city}`.toLowerCase();
+    if (lookedUp.current === key) return;
+    lookedUp.current = key;
+    const suggested = found.website;
     setLookup('searching');
+    let match = { name: '', website: '' };
     try {
-      const r = await fetch(`${API_URL}/grader/lookup?name=${encodeURIComponent(bizName)}`);
-      if (!r.ok) { setLookup('no_match'); return new Set<string>(); }
-      const data = await r.json();
+      const r = await fetch(`${API_URL}/grader/lookup?name=${encodeURIComponent(name)}&city=${encodeURIComponent(city)}`);
+      const data = r.ok ? await r.json() : null;
       if (data?.ok && data?.matched) {
-        // Compute synchronously from the CURRENT form and return the result.
-        // Building this inside a setForm updater looked equivalent but isn't:
-        // React runs the updater later, so the set was still empty by the time
-        // the caller read it — and the caller's `autofilled` closure would have
-        // been a render behind regardless. Returning the value sidesteps both.
-        const website = form.website.trim() ? form.website : (data.website || '').trim();
-        const city = form.city.trim() ? form.city : extractCity(data.address || '');
-        const filled = new Set<string>();
-        // Only claim a field is answered if the value would actually pass the
-        // same check the step applies — otherwise we'd skip past a bad value.
-        if (!form.city.trim() && city.trim().length >= 2) filled.add('city');
-        if (!form.website.trim() && website.length >= 4 && /\./.test(website)) filled.add('website');
-        setForm((p) => ({ ...p, website: website || p.website, city: city || p.city }));
-        setAutofilled(filled);
-        setLookup('found');
-        track('growth_score_autofill_hit', { filled: [...filled].join(',') });
-        return filled;
+        // Google links often carry tracking after the "?".
+        const website = String(data.website || '').trim().split(/[?#]/)[0];
+        match = { name: data.name || name, website: websiteError(website) ? '' : website };
       }
-      setLookup('no_match');
-    } catch {
-      setLookup('no_match');
-    }
-    return new Set<string>();
+    } catch { /* no match; they can type it */ }
+    if (lookedUp.current !== key) return;
+    setFound(match);
+    setLookup(match.name ? 'found' : 'no_match');
+    if (match.name) track('growth_score_autofill_hit', { filled: match.website ? 'website' : '' });
+    // Only ever replaces a blank or our own earlier suggestion.
+    setForm((p) => (!p.website.trim() || p.website === suggested ? { ...p, website: match.website } : p));
   };
 
   // SoftwareApplication + HowTo JSON-LD — free-tool rich result + AI-quotable
@@ -236,10 +233,8 @@ export default function GrowthScore() {
    * decision with a thumb-sized target, and the progress bar makes the end
    * visible from the first step.
    *
-   * The order is deliberate: business name first, because the Google lookup it
-   * triggers pre-fills city AND website — so two of the five steps usually
-   * arrive already answered, and the flow feels faster than the form it
-   * replaced rather than longer.
+   * Name and city come first because the Google lookup needs both. It suggests
+   * their website, and they always get to see it and change it.
    */
   const STEPS = ['business_name', 'city', 'business_type', 'website', 'phone'] as const;
   type StepKey = (typeof STEPS)[number];
@@ -262,20 +257,6 @@ export default function GrowthScore() {
     return undefined;
   };
 
-  /**
-   * Skip forward over anything the Google lookup already answered correctly.
-   * Re-asking a contractor to confirm a city Lola just found is a screen that
-   * costs completions and buys nothing — the summary on the final step still
-   * shows every value, and Back still reaches them, so nothing is hidden.
-   */
-  const nextStepIndex = (from: number, filled: Set<string>): number => {
-    let i = from + 1;
-    // Only ever skips fields the lookup itself answered, and the last step is
-    // never skippable — contact details are always asked for explicitly.
-    while (i < STEPS.length - 1 && filled.has(STEPS[i])) i += 1;
-    return Math.min(i, STEPS.length - 1);
-  };
-
   const goNext = async () => {
     const err = validateField(current);
     if (err) {
@@ -287,23 +268,19 @@ export default function GrowthScore() {
       return;
     }
 
-    // Fire the Google lookup when they finish the name. It previously ran ONLY
-    // for ?biz= deep links, so a visitor who typed their own name never got the
-    // autofill this page advertises. Awaiting it here is what lets the next two
-    // steps be skipped — capped so a slow API can't stall the flow.
-    let filled = autofilled;
-    if (current === 'business_name' && lookup === 'idle') {
-      const found = await Promise.race([
-        runLookup(form.business_name.trim()),
-        new Promise<Set<string>>((res) => setTimeout(() => res(new Set<string>()), 3500)),
+    // Capped so a slow API can't stall the form. A late answer still fills in
+    // a website they haven't typed yet.
+    if (current === 'city') {
+      await Promise.race([
+        runLookup(form.business_name.trim(), form.city.trim()),
+        new Promise<void>((res) => setTimeout(res, 3500)),
       ]);
-      filled = found;
     }
 
-    const target = nextStepIndex(step, filled);
+    const target = step + 1;
     // Step-level events are how "did this convert better" becomes answerable
     // instead of a hunch — each one fires with the furthest step reached.
-    track('growth_score_step', { step: target + 1, field: STEPS[target], skipped: target - step - 1 });
+    track('growth_score_step', { step: target + 1, field: STEPS[target] });
     setStep(target);
   };
 
@@ -479,7 +456,7 @@ export default function GrowthScore() {
           {lookup === 'found' && (
             <p className="mb-4 flex items-center gap-2 text-[12px] text-emerald-300">
               <span aria-hidden>✓</span>
-              Found you on Google — website + city pre-filled below.
+              Found on Google: {found.name}
             </p>
           )}
           {lookup === 'no_match' && (
@@ -505,7 +482,7 @@ export default function GrowthScore() {
           </div>
 
           {current === 'business_name' && (
-            <StepShell question="What's your business called?" hint="I'll look you up on Google and fill in what I can find.">
+            <StepShell question="What's your business called?" hint="I'll look you up on Google.">
               <input
                 autoFocus
                 type="text"
@@ -547,10 +524,7 @@ export default function GrowthScore() {
                       type="button"
                       onClick={() => {
                         update('business_type', t.value);
-                        // Route through the same skip-aware advance as the Next
-                        // button; a bare s+1 here landed people back on the
-                        // website step the lookup had already answered.
-                        setStep(nextStepIndex(step, autofilled));
+                        setStep(step + 1);
                       }}
                       className={`inline-flex min-h-[56px] items-center gap-3 rounded-[12px] border px-4 py-3 text-left text-[15px] font-medium transition ${
                         selected
@@ -567,7 +541,14 @@ export default function GrowthScore() {
           )}
 
           {current === 'website' && (
-            <StepShell question="What's your website?" hint="No site yet? Type “none” — that's part of the score.">
+            <StepShell
+              question={found.website ? 'Is this your website?' : "What's your website?"}
+              hint={
+                found.website
+                  ? `It's on the Google listing for ${found.name}. Not yours? Type the right one, or “none”.`
+                  : "No site yet? Type “none” — that's part of the score."
+              }
+            >
               <input
                 autoFocus
                 type="text"
@@ -830,18 +811,6 @@ function Field({
       {error && <p className="mt-1.5 text-[12px] text-[#E5A95B]">{error}</p>}
     </div>
   );
-}
-
-function extractCity(address: string): string {
-  if (!address) return '';
-  const parts = address.split(',').map((s) => s.trim()).filter(Boolean);
-  if (parts.length < 3) return '';
-  const countryDrop = /usa|united states/i.test(parts[parts.length - 1]) ? 1 : 0;
-  const stateZipPart = parts[parts.length - 1 - countryDrop] || '';
-  const cityPart = parts[parts.length - 2 - countryDrop] || '';
-  const stateMatch = stateZipPart.match(/^([A-Z]{2})\b/i);
-  if (cityPart && stateMatch) return `${cityPart}, ${stateMatch[1].toUpperCase()}`;
-  return cityPart || '';
 }
 
 function inputCls(hasError: boolean): string {

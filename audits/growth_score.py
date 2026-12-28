@@ -252,6 +252,25 @@ def listing_matches(
     return names_match(name, listing.get("name") or "", city)
 
 
+def best_listing(
+    listings: Iterable[dict], name: str, city: str = "", website: str = "", phone: str = ""
+) -> dict:
+    """
+    The listing that is this business, or {}. When several could be, the same
+    website or phone wins, then the exact name. St. Petersburg has both a
+    "St. Pete Pressure Washing" and a "St Pete Pressure Wash".
+    """
+    def rank(listing: dict) -> int:
+        if is_own_site(website) and _host(website) == _host(listing.get("website") or ""):
+            return 0
+        if _digits(phone) and _digits(phone) == _digits(listing.get("phone") or ""):
+            return 0
+        return 1 if _words(name) == _words(listing.get("name") or "") else 2
+
+    fits = [p for p in listings if listing_matches(p, name, city, website, phone)]
+    return min(fits, key=rank, default={})
+
+
 def listing_status(business_info: dict) -> str:
     """"matched", "not_found" (Google answered, not this business) or "unverified"."""
     if business_info.get("ok"):

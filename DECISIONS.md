@@ -242,3 +242,9 @@ the admin key is only ever what Ty types, and the server checks it.
 that hide their address unless asked for them, so the live score told Sandbar
 (5.0 stars, 70 reviews) it had no Google listing and gave it 44. The lookup now
 asks for them, and a hidden address costs no points.
+
+**Amended 2026-12-28 (near twins).** The form looked owners up by name alone,
+filled in the website it found and skipped that question, so "St. Pete Pressure
+Washing" was handed the website of "St Pete Pressure Wash". The form now looks
+up name and city, names the listing it found and always asks "Is this your
+website?". When several listings fit, the exact name wins.

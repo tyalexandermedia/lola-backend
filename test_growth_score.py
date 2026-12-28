@@ -9,6 +9,7 @@ Run:  python3 test_growth_score.py
 
 from audits.growth_score import (
     compute_home_services_score as score,
+    best_listing,
     listing_matches,
     names_match,
     website_status,
@@ -160,6 +161,24 @@ def test_service_area_only() -> None:
     assert total(SPEED_OK, blank, SAFE, "checked") < total(SPEED_OK, hidden, SAFE, "checked")
     # Same name, different website of its own: another company, address or not.
     assert not listing_matches(hidden, "Sandbar Soft Wash", "Mobile, AL", website="sandbarwashal.com")
+
+
+def test_best_listing_with_near_twins() -> None:
+    # Two real companies in the same city, both with the address hidden, in the
+    # order Google returned them on Dec 28 2026.
+    wash = {"name": "St Pete Pressure Wash", "address": "", "phone": "(727) 555-0101",
+            "website": "http://stpetewash.com/"}
+    washing = {"name": "St. Pete Pressure Washing", "address": "", "phone": "(727) 555-0102",
+               "website": "http://stpetepressurewashingfl.com/"}
+    found, city = [wash, washing], "St. Petersburg, FL"
+    assert best_listing(found, "St. Pete Pressure Washing", city) is washing
+    assert best_listing(found, "St. Pete Pressure Washing") is washing
+    assert best_listing(found, "St Pete Pressure Wash", city) is wash
+    # What they tell us about themselves beats the name.
+    assert best_listing(found, "St. Pete Pressure Washing", city, website="stpetewash.com") is wash
+    assert best_listing(found, "St Pete Pressure Wash", city, phone="727-555-0102") is washing
+    assert best_listing(found, "Sandbar Soft Wash", city) == {}
+    assert best_listing([], "Sandbar Soft Wash", city) == {}
 
 
 if __name__ == "__main__":

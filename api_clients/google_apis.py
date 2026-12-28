@@ -26,7 +26,7 @@ from typing import List, Optional
 
 import httpx
 
-from audits.growth_score import listing_matches
+from audits.growth_score import best_listing
 from db.api_cache import cache_get, cache_set
 
 # ── Keys ────────────────────────────────────────────────────
@@ -380,9 +380,9 @@ async def find_business_listing(
     always offers its closest guess, so the guess has to match before we use it.
     """
     places = await _search_places(client, business_name, city, budget)
-    for listing in places or []:
-        if listing_matches(listing, business_name, city, website, phone):
-            return dict(listing)
+    listing = best_listing(places or [], business_name, city, website, phone)
+    if listing:
+        return dict(listing)
     return _blank_business_info(business_name, searched=places is not None)
 
 
