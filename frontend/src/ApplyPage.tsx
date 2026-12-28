@@ -149,6 +149,8 @@ export default function ApplyPage() {
     }
     track('application_completed', { tier });
     setSubmitted(true);
+    // The form is taller than the thank-you, so a phone would be left at the footer.
+    window.scrollTo(0, 0);
   };
 
   if (submitted) {
