@@ -654,8 +654,8 @@ def generate_recommendations(
     # Safety first — a flagged site beats every other priority.
     if not safety.get("is_safe", True):
         recs.append({
-            "title": "Critical: site flagged by Safe Browsing",
-            "detail": "Google may show visitors a security warning. Resolve the flagged content before anything else.",
+            "title": "The security warning on your website",
+            "detail": "Google has flagged something on your site, so visitors may see a warning before they see you. I'd find what was flagged, clean it up and ask Google to check it again. This comes before anything else.",
             "impact": "critical",
             "effort": "high",
             "category": "safety",
@@ -663,24 +663,24 @@ def generate_recommendations(
 
     if listing == "not_found":
         recs.append({
-            "title": "We couldn't match your business to a Google listing",
-            "detail": "Search your exact business name on Google. If nothing comes up, set up a free Google Business Profile first: it's how most homeowners find a local company. If yours is there, check that its name, phone and website match what you typed here.",
+            "title": "Getting your business to show on Google",
+            "detail": "I couldn't match your business to a Google listing. If you don't have one, I'd set it up with you. If you do, I'd fix the name, phone and website so they match. Then I keep it active every month.",
             "impact": "critical",
             "effort": "low",
             "category": "gbp",
         })
     if site == "none":
         recs.append({
-            "title": "Get a website of your own",
-            "detail": "You told us there's no website yet, so the website part of your score is 0. A fast page with your services, your area and a tap-to-call number gives Google and homeowners somewhere to land.",
+            "title": "A website of your own",
+            "detail": "You don't have one yet, so that part of your score is 0. I'd build it for you, with your services, your towns, your prices and a tap-to-call button.",
             "impact": "critical",
             "effort": "medium",
             "category": "website",
         })
     elif site == "not_found":
         recs.append({
-            "title": "Your website address doesn't lead anywhere",
-            "detail": "Nothing exists at the address you gave us, so visitors can't reach you. Check the spelling first. If it's right, your domain or hosting may have lapsed.",
+            "title": "A website address that doesn't open",
+            "detail": "Nothing opened at the address you gave me. It could be a typo, or your domain or hosting may have lapsed. I'd find out which and get you back online.",
             "impact": "critical",
             "effort": "low",
             "category": "website",
@@ -693,16 +693,16 @@ def generate_recommendations(
 
     if bi_ok and review_count == 0:
         recs.append({
-            "title": "Get your first 10 Google reviews",
-            "detail": "Zero reviews kills click-through. Text the last 20 completed jobs a short ask + your GBP link. Aim for 10 in two weeks.",
+            "title": "Your first Google reviews",
+            "detail": "I didn't find any yet, and homeowners look for them before they call. I'd set up a text that asks your customers for one after each job, so you don't have to remember.",
             "impact": "critical",
             "effort": "low",
             "category": "reviews",
         })
     elif bi_ok and review_count < 20:
         recs.append({
-            "title": f"Push past 20 reviews (you have {review_count})",
-            "detail": "20+ is the credibility cliff most homeowners scan for. Ask after every paid job — text + email + a card with a QR.",
+            "title": f"More Google reviews (you have {review_count})",
+            "detail": "I'd set up a text that asks your customers for a review after each job, so the number keeps growing without you chasing it.",
             "impact": "high",
             "effort": "low",
             "category": "reviews",
@@ -710,8 +710,8 @@ def generate_recommendations(
 
     if rating > 0 and rating < 4.3:
         recs.append({
-            "title": f"Lift your average rating from {rating:.1f}★",
-            "detail": "Reply to every existing review (especially 1-3 stars — be calm and specific). Then ask happy customers directly. New 5s bury old 1s faster than you'd think.",
+            "title": f"Your {rating:.1f}★ average rating",
+            "detail": "I'd have every customer asked for a review after the job, so the rating reflects all your work and not only the bad days.",
             "impact": "high",
             "effort": "low",
             "category": "reviews",
@@ -726,12 +726,15 @@ def generate_recommendations(
         if not business_info.get("address"):
             missing.append("address")
         detail = (
-            "Add: " + ", ".join(missing) + "."
+            "I'd add your missing "
+            + (", ".join(missing[:-1]) + " and " if len(missing) > 1 else "")
+            + missing[-1]
+            + ", then keep the profile filled in and active every month."
             if missing
-            else "Fill every field — photos, hours, services list, description, and attributes. Incomplete profiles get outranked by complete ones in the same zip code."
+            else "I'd fill in what's thin: photos, hours, services and your description. Then I keep it active every month."
         )
         recs.append({
-            "title": "Complete your Google Business Profile",
+            "title": "A complete Google Business Profile",
             "detail": detail,
             "impact": "high",
             "effort": "low",
@@ -749,16 +752,16 @@ def generate_recommendations(
 
     if ps_ok and perf < 50:
         recs.append({
-            "title": f"Mobile speed is hurting you ({perf}/100)",
-            "detail": "Compress every hero image to WebP under 200KB. Lazy-load below the fold. Turn off any analytics/chat scripts that block first paint. This is the #1 lever for tap-to-call rates.",
+            "title": f"How slowly your site loads on a phone ({perf}/100)",
+            "detail": "People tap away from a slow page. I'd shrink the heavy images and remove what's holding it up. If I build your new site, this is taken care of.",
             "impact": "high",
             "effort": "medium",
             "category": "mobile_speed",
         })
     elif ps_ok and perf < 75:
         recs.append({
-            "title": f"Tune up mobile speed ({perf}/100 → aim for 80+)",
-            "detail": "Audit your largest two images and your slowest third-party script. Two changes usually move this 15+ points.",
+            "title": f"Your site's speed on a phone ({perf}/100)",
+            "detail": "It's OK, but it could be quicker. I'd find the heaviest parts of the page and trim them.",
             "impact": "medium",
             "effort": "low",
             "category": "mobile_speed",
@@ -766,8 +769,8 @@ def generate_recommendations(
 
     if ps_ok and seo < 80:
         recs.append({
-            "title": "Tighten on-page SEO basics",
-            "detail": "Unique title tag and meta description per service page. Put city + service in the H1. Fix any 4xx links you have.",
+            "title": "The basics Google reads on your site",
+            "detail": "I'd give each service page its own title and description, put your town and service in the headline, and fix any broken links.",
             "impact": "medium",
             "effort": "low",
             "category": "seo_basics",
@@ -775,8 +778,8 @@ def generate_recommendations(
 
     if ps_ok and a11y < 80:
         recs.append({
-            "title": "Fix accessibility hits",
-            "detail": "Add alt text to images, fix color contrast, label form inputs. Google quietly rewards accessible sites and the work doubles as conversion polish.",
+            "title": "Parts of your site that are hard to use",
+            "detail": "Some text or forms may be hard to read or fill in for some people. I'd fix the contrast, the labels and the image descriptions.",
             "impact": "low",
             "effort": "low",
             "category": "accessibility",
@@ -788,24 +791,24 @@ def generate_recommendations(
     headroom = max(0, 5 - len(recs))
     fallback_picks = [
         {
-            "title": "Post one photo to your GBP every week",
-            "detail": "Before/after, crew on site, equipment shots. Google ranks fresh profiles higher and photos lift click-through by ~30%.",
+            "title": "Fresh photos on your Google profile",
+            "detail": "Text me a job photo now and then. I'd post them for you every month, so people see your real work.",
             "impact": "medium",
             "effort": "low",
             "category": "general",
             "needs": "listing",
         },
         {
-            "title": "One service-area page per city you cover",
-            "detail": "Examples: /soft-wash-tampa, /soft-wash-clearwater. Each gets its own GBP-aligned title and 200-400 words specific to that area.",
+            "title": "A page for each town you serve",
+            "detail": "I'd write and build them, so someone searching in that town lands on a page made for them.",
             "impact": "medium",
             "effort": "medium",
             "category": "general",
             "needs": "website",
         },
         {
-            "title": "Click-to-call button above the fold on mobile",
-            "detail": "Big, gold, sticky. If a homeowner has to scroll to find your number, the lead is already cold.",
+            "title": "A call button people see right away",
+            "detail": "I'd put one at the top of your site on a phone, so nobody has to hunt for your number.",
             "impact": "medium",
             "effort": "low",
             "category": "general",

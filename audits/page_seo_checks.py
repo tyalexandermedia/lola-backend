@@ -532,24 +532,30 @@ def to_recommendations(result: dict) -> list[dict]:
         return []
     recs: list[dict] = []
 
-    checks: list[tuple[str, str, str, str]] = [
-        # (key, category, low-effort marker, friendly noun)
-        ("h1", "on_page", "low", "H1"),
-        ("title", "on_page", "low", "Title tag"),
-        ("meta_description", "on_page", "low", "Meta description"),
-        ("canonical", "on_page", "low", "Canonical tag"),
-        ("schema", "on_page", "medium", "JSON-LD structured data"),
+    # The owner reads these on the report, so they say what Ty would do. The
+    # technical finding stays in result[key]["detail"].
+    checks: list[tuple[str, str, str, str, str]] = [
+        # (key, category, low-effort marker, title, what Ty would do)
+        ("h1", "on_page", "low", "The main headline on your home page",
+         "It should say what you do and where. I'd rewrite it so Google and homeowners both get it right away."),
+        ("title", "on_page", "low", "The title Google shows for your site",
+         "It's the blue line people tap in search. I'd write one that fits, with your service and your town."),
+        ("meta_description", "on_page", "low", "The description under your name on Google",
+         "I'd write a short one that tells people what you do and why to call."),
+        ("canonical", "on_page", "low", "Which page Google treats as the main one",
+         "If your site opens at more than one address, Google can get mixed up. I'd check it and point it to one."),
+        ("schema", "on_page", "medium", "Business details Google can read",
+         "I'd add your name, area, hours and services behind the scenes, in the format Google looks for."),
     ]
 
-    for key, category, effort, noun in checks:
+    for key, category, effort, title, detail in checks:
         finding = result.get(key) or {}
         status = finding.get("status")
         if status not in ("fail", "warn"):
             continue
         impact = _IMPACT_BY_STATUS[status]
-        detail = finding.get("detail") or f"{noun} check {status}."
         recs.append({
-            "title": f"Fix: {noun}" if status == "fail" else f"Tighten: {noun}",
+            "title": title,
             "detail": detail,
             "impact": impact,
             "effort": effort,
