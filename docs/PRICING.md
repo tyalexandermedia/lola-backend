@@ -6,13 +6,13 @@
 > - `db/pricing.py` (backend constant — `/pricing` API + email reports)
 > - `frontend/scripts/gen_lp.py` (landing-page generator constants — regenerate after)
 >
-> Company (customer-facing brand): **Coach Ty Leads**. Product/system: **The Lola
-> Local Growth System** (and "Lola" the dog). Founder: **Ty Alexander** ("Coach Ty").
+> Company (customer-facing brand): **Coach Ty Leads**. What we sell: **the Done-For-You
+> Plan** (a service Ty does, never a tool the owner runs). Lola is the dog, not the product. Founder: **Ty Alexander** ("Coach Ty").
 > Legal entity **Ty Alexander Media LLC** only where legally appropriate (footer,
 > schema `legalName`). Tagline: **"Get found. Get called. Get booked."**
 >
 > Last updated: 2026-10-30 — **collapsed the two paid plans into a single flagship:
-> the Lola Local Growth System at `$497/month` + a one-time setup `from $497`, with a
+> the Done-For-You Plan at `$497/month` + a one-time setup `from $497`, with a
 > conversion-focused website built in on every engagement.** The retired $397 "Local
 > Visibility" (no website) and $797/$997 "Local Growth System" split the offer in two
 > and forced the buyer to self-diagnose "do I need a website?"; one plan at one price is
@@ -37,8 +37,8 @@ Core narrative:
 - Lead with **calls, not marketing clutter**. Do **not** lead with AI terminology.
   AI-search readability is a supporting capability, never the headline.
 - Confident, direct, no-BS authority voice. Zero jargon overload.
-- Personality line, used sparingly (at most once per surface): **"Lola watches.
-  Ty does the work."**
+- We sell the outcome and the work, never a tool: say what **Ty does**, what the owner
+  gets back, and the little they send. No "Lola watches", no dashboards to log in to.
 
 ### Voice rules (hard constraints)
 
@@ -77,7 +77,7 @@ Includes:
 - No pricing mentioned on the opt-in form.
 
 Funnel: **Free Growth Score → start the Growth System.** The score is the low-friction
-front door; the flagship Local Growth System is the honest destination.
+front door; the Done-For-You Plan is the honest destination.
 
 ---
 
@@ -104,7 +104,7 @@ run so more searches turn into calls, estimates and booked jobs.
 - Google Business Profile managed — up to four posts and one profile update a month
 - Review engine — happy customers asked for a Google review automatically
 - Missed-call text-back + automated text and email lead follow-up (consent-based)
-- Call, form and UTM tracking on your Lola dashboard
+- Calls and forms counted, with a monthly report in plain English
 - A monthly plain-language report + a live dashboard link
 - A direct line to Ty — replies within 1 business day, plus a monthly strategy call
 
@@ -160,13 +160,12 @@ commitment** so the client knows exactly what they get:
 - **Out-of-scope is quoted, never surprise-billed.** New pages beyond launch, redesigns,
   ad management, or extra locations are scoped and priced up front (Expansion or a named
   add-on).
-- **Automated reporting.** The Lola dashboard shows calls, forms, rankings and what shipped
+- **Automated reporting.** The monthly report shows calls, forms, rankings and what shipped
   this month — no waiting on a manual report.
 - **Clear escalation.** Urgent (site down, tracking broken) jumps the queue; routine
   requests ride the standard window.
 
 You reach **Ty — the person doing the work** — not an account manager or a support desk.
-*Lola watches. Ty does the work.*
 
 > These windows and limits are commitments to the client. Set them where Ty can honestly
 > hold them at 12+ active clients, and keep the copy identical everywhere (sync the mirrors:
@@ -241,7 +240,7 @@ Flag vertical- and case-study-specific mentions with `{{VERTICAL}}` and `{{CASE_
 so this becomes a reusable template for future verticals (plumbing, roofing, soft wash).
 Primary vertical today: **home-service contractors (Tampa Bay)**. Proof story:
 **Sandbar Soft Wash** — Ty's father's business and the original testing ground for the
-Lola Local Growth System (disclose that relationship wherever Sandbar is cited).
+Done-For-You Plan (disclose that relationship wherever Sandbar is cited).
 
 ---
 

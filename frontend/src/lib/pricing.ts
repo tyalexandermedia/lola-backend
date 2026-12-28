@@ -41,8 +41,8 @@ export const FREE_GROWTH_SCORE = {
     'Your single highest-priority fix',
   ],
   supporting: 'See where leads are leaking before you pay to fix anything.',
-  clarify: 'A one-minute form followed by an on-screen diagnostic when checks succeed. Missing signals are labeled; no ranking or revenue guarantee.',
-  cta: 'Run My Free Growth Score',
+  clarify: 'Five quick questions, then your results on screen. Anything that can’t be checked is labeled. No ranking or revenue guarantee.',
+  cta: 'Get My Free Growth Score',
   href: '/growth-score',
 } as const;
 
@@ -80,7 +80,7 @@ export interface PlanTier {
 
 export const PLAN_GROWTH: PlanTier = {
   id: 'growth',
-  name: 'Local Growth System',
+  name: 'Done-For-You Plan',
   monthly: '$497',
   period: '/month',
   oneTime: { label: 'setup', amount: '$497' },
@@ -89,15 +89,16 @@ export const PLAN_GROWTH: PlanTier = {
   term: '90-day initial term, then month-to-month.',
   recommended: false,
   idealFor:
-    'A contractor who wants the complete system that turns local searches into booked jobs — a conversion-focused website, Google visibility, reviews, tracking and automated follow-up — built and run for them every month.',
+    'For the contractor who wants more booked jobs without running the marketing. I build it, I run it every month, and you stay on the job.',
   includes: [
-    'A conversion-focused website — built in, hosted and kept current (up to two edits a month)',
-    'Google Business Profile managed every month — posts, services, photos and updates',
-    'A review engine — happy customers asked for a Google review automatically',
-    'Missed-call text-back + automated text and email lead follow-up',
-    'Call, form and UTM tracking on your Lola dashboard',
-    'A monthly plain-language report you can actually read',
-    'A direct line to Ty — replies within 1 business day, plus a monthly strategy call',
+    'Your website built for you, hosted and kept current (up to two edits a month)',
+    'Your prices online, so customers can see a price and pick a day',
+    'Your Google profile run for you every month: posts, services, photos and updates',
+    'Review requests sent to your customers for you',
+    'Missed calls texted back, and new leads followed up by text and email',
+    'Calls and forms counted, so you know where your jobs come from',
+    'A monthly report in plain English',
+    'A direct line to Ty: replies within 1 business day, plus a monthly strategy call',
   ],
   excludes: [
     'Paid advertising or ad spend',
@@ -108,7 +109,7 @@ export const PLAN_GROWTH: PlanTier = {
     'Photography, drone or 360° media',
     'Guaranteed leads, revenue or rankings',
   ],
-  cta: 'Build My Growth System',
+  cta: 'Get It Done for Me',
   ctaHref: '/apply?plan=growth',
 };
 
@@ -122,20 +123,20 @@ export const PLAN_TIERS: readonly PlanTier[] = [PLAN_GROWTH];
  * is included. (Was a two-plan comparison table before the 2026-10-30 reprice.)
  */
 export const DELIVERABLES: readonly string[] = [
-  'Conversion-focused website — built in, hosted and kept current',
+  'Your website built for you, hosted and kept current',
   'Up to two website edits a month',
-  'Google Business Profile optimization + monthly management',
-  'Service & category alignment',
-  'Review-request system',
-  'Missed-call text-back',
-  'Automated text + email lead follow-up',
-  'Your CRM pipeline + agreed automations, managed for you',
-  'Local citation / NAP review',
-  'Call, form & UTM tracking',
-  'Monthly Lola dashboard + plain-language report',
-  'Technical SEO foundation',
-  'LocalBusiness / service structured data (where accurate)',
-  'Quote / estimate conversion path',
+  'Your Google profile set up and run every month',
+  'Services and categories matched to the jobs you want',
+  'Review requests sent to your customers',
+  'Missed calls texted back',
+  'New leads followed up by text and email',
+  'Your leads and jobs kept organized for you',
+  'Your name, address and phone checked across the web',
+  'Calls and forms counted, by where they came from',
+  'A monthly report in plain English',
+  'The technical Google work, handled for you',
+  'Your business details set up so Google and AI can read them',
+  'Your prices online, or a quote request where a price won’t fit',
   'A direct line to Ty (replies within 1 business day)',
   'A monthly strategy call with Ty',
 ];
@@ -188,17 +189,17 @@ export interface ServicePoint {
 export const SERVICE_MODEL = {
   title: 'How support works',
   intro:
-    'A real line to Ty — structured so you always get an answer, not an open-ended promise that quietly scales into silence.',
+    'You ask, Ty does it. Here’s how that works, so you always know when to expect an answer.',
   points: [
-    { label: 'One channel', detail: 'Requests go through one tracked place — not scattered texts and calls.' },
+    { label: 'One channel', detail: 'Send every request to one place, so nothing gets lost.' },
     { label: 'Replies within 1 business day', detail: 'A clear, honest response window on every routine request.' },
     { label: 'A scheduled strategy touch', detail: 'A monthly strategy call — scheduled, so it actually happens, not an open-ended promise.' },
-    { label: 'Website updates, defined', detail: 'Update requests are bundled into a monthly release within a clearly defined reasonable scope.' },
+    { label: 'Website updates, defined', detail: 'Tell Ty what to change. It goes into that month’s update, within the scope we agreed.' },
     { label: 'Out-of-scope is quoted', detail: 'New pages beyond launch, redesigns, ad management or extra locations are scoped and priced up front — never surprise-billed.' },
-    { label: 'Automated monthly reporting', detail: 'Your Lola dashboard shows calls, forms, rankings and what shipped — you never wait on a report.' },
+    { label: 'A report every month', detail: 'Calls, forms and what got done, in plain English.' },
     { label: 'Clear escalation', detail: 'Urgent (site down, tracking broken) jumps the queue; routine requests ride the standard window.' },
   ] as ReadonlyArray<ServicePoint>,
-  footnote: 'You reach Ty — the person doing the work — not an account manager. Lola watches. Ty does the work.',
+  footnote: 'You reach Ty, the person doing the work, not an account manager.',
 } as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -232,9 +233,9 @@ export const BREAK_EVEN = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const AFTER_YOU_START: ReadonlyArray<{ step: string; detail: string }> = [
-  { step: 'Run your Growth Score', detail: 'Free one-minute form, then an on-screen report. No card or account required.' },
-  { step: 'Confirm scope + territory', detail: 'We agree the launch scope and tracked terms in writing before any charge.' },
-  { step: 'Build and go live', detail: 'Work starts. Progress shows on your Lola dashboard as it lands.' },
+  { step: 'Tell me about your business', detail: 'One short form: your trade, your towns and the jobs you want more of.' },
+  { step: 'We agree it in writing', detail: 'What gets built, your territory and the search terms we track, before any charge.' },
+  { step: 'I build it, then run it', detail: 'You look over a preview before it goes live. After that I run it every month.' },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -298,14 +299,14 @@ export const PLAN: Plan = {
   perDay: PLAN_GROWTH.perDay,
   tagline: 'Get found. Get called. Get booked.',
   positioning:
-    'The complete local growth system contractors own: a conversion-focused website, Google visibility, reviews, tracking and lead follow-up — built so more searches turn into calls, estimates and booked jobs.',
+    'Your website, Google profile, reviews and lead follow-up, built and run for you, so more searches turn into calls, estimates and booked jobs.',
   includes: [
-    'Conversion-focused website — designed, built and kept current',
-    'Google Business Profile managed every month',
-    'Review engine + missed-call text-back',
-    'Automated text + email lead follow-up',
-    'Call, form and UTM tracking on your Lola dashboard',
-    'A direct line to Ty — 1-business-day replies and a monthly strategy call, not an account manager',
+    'Your website built for you and kept current',
+    'Your Google profile run for you every month',
+    'Review requests sent and missed calls texted back',
+    'New leads followed up by text and email',
+    'Calls and forms counted, with a monthly report',
+    'A direct line to Ty: 1-business-day replies and a monthly strategy call, not an account manager',
   ],
   terms: '$497/month + a one-time setup from $497. 90-day initial term, then month-to-month.',
   cta: PLAN_GROWTH.cta,
@@ -372,12 +373,12 @@ export const PLAN_INCLUDED: ReadonlyArray<PackageDetail> = [
 ];
 
 export const MONTHLY_AT_A_GLANCE: ReadonlyArray<string> = [
-  'Website that converts',
-  'Google Business managed',
-  'Missed-call text-back',
-  'Review engine',
-  'Text + email follow-up',
-  'Your live dashboard',
+  'Website built and kept up',
+  'Google profile run for you',
+  'Missed calls texted back',
+  'Review requests sent',
+  'New leads followed up',
+  'A monthly report',
 ];
 
 /** GUARANTEE now carries the implementation commitment (see COMMITMENT). The old

@@ -49,7 +49,7 @@ PLAN_PRICE = os.getenv("FOLLOWUP_PLAN_PRICE", "$497/month")
 from api_clients.ghl import outbound_via_ghl
 
 RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip() or None
-FROM_EMAIL = os.getenv("AUDIT_FROM_EMAIL", "Coach Ty (Lola) <ty@tyalexandermedia.com>")
+FROM_EMAIL = os.getenv("AUDIT_FROM_EMAIL", "Coach Ty <ty@tyalexandermedia.com>")
 REPLY_TO = os.getenv("AUDIT_REPLY_TO_EMAIL", "ty@tyalexandermedia.com")
 
 
@@ -137,7 +137,7 @@ def _email_wrap(title: str, body_html: str) -> str:
     return f"""<!doctype html><html><body style="margin:0;background:#f5f5f4;padding:24px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1a1a1a;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e6e3da;">
-<tr><td style="background:#0A0A0B;padding:18px 28px;"><span style="color:#D4AF37;font-weight:800;letter-spacing:.14em;font-size:13px;">LOLA 🐾 — AI LEADS EXPERT</span></td></tr>
+<tr><td style="background:#0A0A0B;padding:18px 28px;"><span style="color:#D4AF37;font-weight:800;letter-spacing:.14em;font-size:13px;">COACH TY LEADS</span></td></tr>
 <tr><td style="padding:28px;">
 <h1 style="margin:0 0 14px;font-size:20px;line-height:1.3;color:#0A0A0B;">{title}</h1>
 {body_html}
@@ -166,22 +166,21 @@ def _content(step: int, row: dict) -> dict:
     pricing = f"{PUBLIC_APP_URL}/pricing"
 
     if step == 1:
-        subject = f"{name}: fix #1 is done — three left"
+        subject = f"{name}: your first fix is written"
         html = _email_wrap(
             "Did you catch your Growth Score?",
-            f"""<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">Hey {name}, it's Ty. Your Growth Score came with your first fix already written — the title tag for your page. Paste it in and it works; that one's yours free.</p>
-<p style="margin:0 0 18px;font-size:15px;line-height:1.65;">Three left: your Google Business Profile description, your first GBP post, and the schema that decides whether AI can read your business at all. <a href="{report}" style="color:#B8860B;">👉 Re-open your score</a> — or I do all of it done-for-you, with a new site built in, on the Lola Local Growth System ({PLAN_PRICE} + a one-time setup from $497).</p>
+            f"""<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">Hey {name}, it's Ty. Your Growth Score came with your first fix already written — the title tag for your page. That one's yours free, to use yourself or hand to whoever runs your site.</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.65;">There are three more in your score. <a href="{report}" style="color:#B8860B;">Open it again here</a>. Or don't touch any of it and have me do the work: your website, your Google profile, your review requests and your lead follow-up. That's the Done-For-You Plan, {PLAN_PRICE} plus a one-time setup from $497.</p>
 <p style="margin:0 0 22px;">{_btn(CHECKOUT_URL, f"Start my monthly — {PLAN_PRICE} →")} &nbsp; <a href="{pricing}" style="color:#B8860B;font-weight:700;">or see what's included</a></p>""",
         )
         text = (
-            f"Hey {name}, it's Ty. Your Growth Score came with your first fix written and ready "
-            f"to paste — that one's free. Three left: GBP description, first post, and your "
-            f"schema. Re-open it: {report} — or I do all of it done-for-you, site built in, on "
-            f"the Lola Local Growth System ({PLAN_PRICE} + setup from $497): {CHECKOUT_URL}"
+            f"Hey {name}, it's Ty. Your Growth Score came with your first fix already written. "
+            f"That one's free. Open it again: {report}. Or have me do all of the work, website "
+            f"included, on the Done-For-You Plan ({PLAN_PRICE} + setup from $497): {CHECKOUT_URL}"
         )
         sms = (
-            f"Hey {name}, it's Lola 🐾 Your first fix is written and waiting in your score: "
-            f"{report} — or Ty does all of it done-for-you, site built in: {PLAN_PRICE} + setup from $497, {pricing}"
+            f"Hey {name}, it's Ty with Coach Ty Leads. Your first fix is written and waiting in your score: "
+            f"{report}. Or I do all of it for you, website included: {PLAN_PRICE} + setup from $497, {pricing}"
         )
         return {"subject": subject, "html": html, "text": text, "sms": sms}
 
@@ -189,14 +188,14 @@ def _content(step: int, row: dict) -> dict:
         subject = "The honest version of what I charge"
         html = _email_wrap(
             "One price, one client per trade",
-            f"""<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">Most agencies want $2,000–$5,000/mo and a 6-month contract. Mine is the Lola Local Growth System — {PLAN_PRICE} plus a one-time setup from $497, with a conversion-focused website built in. 90-day initial term, then month-to-month.</p>
-<p style="margin:0 0 18px;font-size:15px;line-height:1.65;"><strong>Here's my commitment:</strong> we pick your 5 money keywords together in week 1, and I do the agreed work — site, Google Business Profile, posts, the schema AI reads. I won't promise you a ranking or a lead count; anyone who does is guessing. I promise the work gets done, and if it isn't, I keep working at no extra charge until it is.</p>
+            f"""<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">Most agencies want $2,000–$5,000/mo and a 6-month contract. Mine is one plan: {PLAN_PRICE} plus a one-time setup from $497. I build your website, run your Google profile, send your review requests and follow up your leads. You don't run anything. 90-day initial term, then month-to-month.</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.65;"><strong>Here's my commitment:</strong> we pick your 5 money keywords together in week 1, and I do the agreed work — your site, your Google Business Profile, your posts. I won't promise you a ranking or a lead count; anyone who does is guessing. I promise the work gets done, and if it isn't, I keep working at no extra charge until it is.</p>
 <p style="margin:0 0 18px;font-size:15px;line-height:1.65;">One more thing worth knowing: I take one client per trade, per city. I can't work for two soft-wash companies in the same town against each other — so I don't take the second one.</p>
 <p style="margin:0 0 22px;">{_btn(CHECKOUT_URL, f"Start my monthly — {PLAN_PRICE} →")}</p>""",
         )
         text = (
-            f"The Lola Local Growth System — {PLAN_PRICE} plus a one-time setup from $497, site "
-            "built in. 90-day initial term, then month-to-month. We pick your 5 money keywords in "
+            f"The Done-For-You Plan is {PLAN_PRICE} plus a one-time setup from $497, website "
+            "included. I do the work. 90-day initial term, then month-to-month. We pick your 5 money keywords in "
             "week 1 and I do the agreed work; I won't promise a ranking, but I keep working at no "
             f"extra charge until the work is done. One client per trade, per city. Start: {CHECKOUT_URL}"
         )
@@ -207,17 +206,17 @@ def _content(step: int, row: dict) -> dict:
         return {"subject": subject, "html": html, "text": text, "sms": sms}
 
     # step 3 — final, EMAIL ONLY
-    subject = "Last note from Lola 🐾"
+    subject = "Last note from Ty"
     html = _email_wrap(
         "One last thing",
         f"""<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">I won't keep bugging you, {name} — but you ran your Growth Score for a reason, and every week you're not found is jobs going to the competitor above you.</p>
-<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">One plan: the Lola Local Growth System, <strong>{PLAN_PRICE}</strong> plus a one-time setup from $497. A conversion-focused website built in, your Google Business Profile managed, and ongoing work to get you named when someone asks Google or ChatGPT for a company like yours. 90-day initial term, then month-to-month.</p>
+<p style="margin:0 0 14px;font-size:15px;line-height:1.65;">One plan: the Done-For-You Plan, <strong>{PLAN_PRICE}</strong> plus a one-time setup from $497. I build your website, run your Google Business Profile every month, get your customers asked for reviews and your leads followed up. You run the jobs. 90-day initial term, then month-to-month.</p>
 <p style="margin:0 0 14px;font-size:15px;line-height:1.65;">I take one client per trade, per city. If someone in your trade and town starts before you, that's the seat.</p>
 <p style="margin:0 0 22px;">{_btn(CHECKOUT_URL, f"Start my monthly — {PLAN_PRICE} →")} &nbsp; <a href="{pricing}" style="color:#B8860B;font-weight:700;">or see what's included</a></p>""",
     )
     text = (
-        f"Last note, {name}. One plan: the Lola Local Growth System, {PLAN_PRICE} plus a one-time "
-        "setup from $497, site built in. 90-day initial term, then month-to-month. One client per "
+        f"Last note, {name}. One plan: the Done-For-You Plan, {PLAN_PRICE} plus a one-time "
+        "setup from $497, website included. I do the work. 90-day initial term, then month-to-month. One client per "
         f"trade, per city. Start: {CHECKOUT_URL} · What's included: {pricing}"
     )
     return {"subject": subject, "html": html, "text": text, "sms": None}
@@ -245,7 +244,7 @@ def _build_content(step: int, row: dict) -> dict:
             f"start — trade, towns you serve, current site: {INTAKE_URL}"
         )
         sms = (
-            f"Hey {name}, it's Lola 🐾 You're in. Ty needs 2 min from you before he can start — "
+            f"Hey {name}, it's Ty. You're in. I need 2 min from you before I can start: "
             f"trade, towns, current site: {INTAKE_URL}"
         )
         return {"subject": subject, "html": html, "text": text, "sms": sms}
@@ -263,7 +262,7 @@ def _build_content(step: int, row: dict) -> dict:
             f"current site. {INTAKE_URL}"
         )
         sms = (
-            f"{name}, Ty still can't start — he needs your trade + service area. 2 min: {INTAKE_URL}"
+            f"{name}, it's Ty. I still can't start. I need your trade + service area. 2 min: {INTAKE_URL}"
         )
         return {"subject": subject, "html": html, "text": text, "sms": sms}
 

@@ -42,7 +42,7 @@ const REVENUE_BANDS: ReadonlyArray<{ value: RevenueBand; label: string }> = [
 // backend sends (main.py::TIER_LABELS) — keep these values in sync with that map.
 // A ?plan= hint from the pricing page pre-selects the matching option.
 const TIER_OPTIONS: ReadonlyArray<{ value: TierInterest; label: string }> = [
-  { value: 'growth', label: 'Local Growth System — $497/mo + setup from $497' },
+  { value: 'growth', label: 'Done-For-You Plan — $497/mo + setup from $497' },
   { value: 'expansion', label: 'Expansion — custom, from $1,497/mo' },
 ];
 
@@ -162,7 +162,7 @@ export default function ApplyPage() {
         </h1>
         <p className="mt-4 max-w-[520px] text-[15px] leading-[1.65] text-ink-2 sm:text-[16px]">
           {paid
-            ? "I start on your build today. You'll get your dashboard link as soon as the first work lands — no call needed, and you can text me any time."
+            ? "I start on your build today. I'll send you a preview to look over before anything goes live. No call needed, and you can text me any time."
             : "I read every one of these myself and will reply within 24 hours. If you'd rather not wait, text me directly and I'll get you started."}
         </p>
         <div className="mt-8 flex flex-col items-center gap-3">
@@ -214,7 +214,7 @@ export default function ApplyPage() {
         Tell me about your business.
       </h1>
       <p className="mt-5 max-w-[640px] text-[15px] leading-[1.55] text-ink-2 sm:text-[17px]">
-        Coach Ty reviews every application personally and reaches out within 24 hours.{' '}
+        Two minutes here, then I take it from there. I read every one myself and reach out within 24 hours.{' '}
         <span className="font-semibold text-white">No payment required to apply.</span>
       </p>
 
@@ -344,7 +344,7 @@ export default function ApplyPage() {
             htmlFor="apply-frustration"
             className="block text-[12px] font-bold uppercase tracking-[0.18em] text-gold/85"
           >
-            What's your biggest SEO frustration right now?{' '}
+            What's your biggest headache getting jobs right now?{' '}
             <span className="text-[10px] font-medium text-ink-4">(optional)</span>
           </label>
           <textarea
@@ -353,7 +353,7 @@ export default function ApplyPage() {
             onChange={(e) => setFrustration(e.target.value)}
             rows={4}
             maxLength={2000}
-            placeholder="e.g. We rank #3 for our main keyword but the top 2 are taking all the calls…"
+            placeholder="e.g. The phone's gone quiet, and I don't have time to chase every quote…"
             className="mt-3 block w-full resize-y rounded-[12px] border border-white/[0.10] bg-surface px-4 py-3 text-[14px] text-white outline-none transition placeholder:text-ink-4 focus:border-gold focus:shadow-[0_0_0_3px_rgba(212,175,55,0.18)]"
           />
         </div>
@@ -361,7 +361,7 @@ export default function ApplyPage() {
         {/* Tier */}
         <fieldset>
           <legend className="text-[12px] font-bold uppercase tracking-[0.18em] text-gold/85">
-            Where do you want to start?
+            What do you want done?
           </legend>
           <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:gap-3">
             {TIER_OPTIONS.map((t) => (

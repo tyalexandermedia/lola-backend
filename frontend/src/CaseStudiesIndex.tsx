@@ -32,7 +32,7 @@ export default function CaseStudiesIndex() {
     const block = {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Lola Local AI Visibility — Case Studies',
+      name: 'Coach Ty Leads — Case Studies',
       url: `${SITE_ORIGIN}/case-studies`,
       mainEntity: {
         '@type': 'ItemList',
@@ -78,8 +78,8 @@ export default function CaseStudiesIndex() {
         </h1>
         <p className="mt-5 max-w-[720px] text-[16px] leading-[1.6] text-ink-2 sm:text-[18px]">
           Each case study uses only claims we already publish elsewhere on the site —
-          no fabricated metrics. Live time-series graphs land on each page as the
-          tracker accumulates more history.
+          no fabricated metrics. Every result says when it was counted
+          and where the number came from.
         </p>
       </section>
 
@@ -103,7 +103,7 @@ export default function CaseStudiesIndex() {
               </h2>
               <p className="mt-3 flex-1 text-[14px] leading-[1.6] text-ink-2 sm:text-[15px]">
                 The original proof story — a 15+ year soft-wash business in
-                Holiday, FL, and the reason Lola exists. 20 paid jobs, $15,109 in
+                Holiday, FL, and the first one Ty did this for. 20 paid jobs, $15,109 in
                 paid work since Sep 29.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -133,15 +133,15 @@ export default function CaseStudiesIndex() {
               Your business?
             </h2>
             <p className="mt-3 flex-1 text-[14px] leading-[1.6] text-ink-3 sm:text-[15px]">
-              When a roadmap client agrees to go public, this is where their story lands.
-              Real numbers, a week-by-week playbook breakdown, AI
-              Share-of-Voice graphs. Want to be next?
+              When a client agrees to go public, this is where their story lands.
+              Real numbers and what got done,
+              week by week. Want to be next?
             </p>
             <a
               href="/growth-score"
               className="mt-5 inline-flex h-11 items-center justify-center gap-2 self-start rounded-[10px] border border-gold/40 bg-white/[0.02] px-5 text-[12px] font-bold uppercase tracking-[0.06em] text-gold transition hover:border-gold/70 hover:bg-gold/[0.08]"
             >
-              Run the free Growth Score →
+              Get my free Growth Score →
             </a>
           </div>
         </div>
@@ -163,8 +163,8 @@ export default function CaseStudiesIndex() {
             <span aria-hidden className="mt-1 text-gold">→</span>
             <span>
               <span className="font-semibold text-white">No fabricated metrics.</span>{' '}
-              Every number on a Lola case study comes from a public claim we already make
-              elsewhere on the site OR the live tracker.
+              Every number in a case study comes from a claim we already make
+              elsewhere on the site or the client&apos;s own records.
             </span>
           </li>
           <li className="flex items-start gap-3">
@@ -172,24 +172,22 @@ export default function CaseStudiesIndex() {
             <span>
               <span className="font-semibold text-white">Client written consent.</span>{' '}
               We don&apos;t name a client publicly until they&apos;ve agreed in writing.
-              Sandbar is family — that&apos;s a separate kind of consent.
             </span>
           </li>
           <li className="flex items-start gap-3">
             <span aria-hidden className="mt-1 text-gold">→</span>
             <span>
               <span className="font-semibold text-white">Where it started.</span>{' '}
-              Sandbar was the first business on this system, and the case study says so
+              Sandbar was the first business Ty did this for, and the case study says so
               up front.
             </span>
           </li>
           <li className="flex items-start gap-3">
             <span aria-hidden className="mt-1 text-gold">→</span>
             <span>
-              <span className="font-semibold text-white">Live time-series graphs.</span>{' '}
-              As each case study&apos;s tracker accumulates more history, we publish the
-              actual ranking + AI Share-of-Voice graphs from the dashboard. No static
-              "before/after" — the data lives.
+              <span className="font-semibold text-white">Dated results.</span>{' '}
+              Each result says when it was counted and whose records it came from. No
+              before-and-after we can&apos;t show.
             </span>
           </li>
         </ul>
@@ -197,7 +195,7 @@ export default function CaseStudiesIndex() {
 
       <div className="mt-12 pb-10 text-center text-[12px] leading-[1.6] text-ink-4 sm:mt-16">
         <p>Ty Alexander Media · Tampa Bay</p>
-        <p className="mt-1">© 2026 · Built with Lola 🐾</p>
+        <p className="mt-1">© 2026 · Coach Ty Leads · Tampa Bay</p>
       </div>
     </main>
   );

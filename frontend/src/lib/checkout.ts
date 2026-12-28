@@ -65,7 +65,7 @@ export function checkoutEnabled(): boolean {
 
 /** Pre-filled text to Ty — the buy path until the Payment Link exists. */
 export function startSmsHref(
-  message = "Hi Ty — I want to start the $497/month Growth System.",
+  message = "Hi Ty — I want to start the $497/month Done-For-You Plan.",
 ): string {
   return `sms:${FOUNDER.phone}?&body=${encodeURIComponent(message)}`;
 }

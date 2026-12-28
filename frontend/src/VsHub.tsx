@@ -56,16 +56,16 @@ export default function VsHub() {
     const block = {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Lola SEO Comparison Hub',
+      name: 'Coach Ty Leads Comparisons',
       url: `${SITE_ORIGIN}/vs`,
-      description: 'Lola vs the major local SEO + AI visibility alternatives.',
+      description: 'Coach Ty Leads vs the major local marketing agencies and software.',
       mainEntity: {
         '@type': 'ItemList',
         itemListElement: CARDS.map((c, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           url: `${SITE_ORIGIN}/vs/${c.slug}`,
-          name: `Lola vs ${c.name}`,
+          name: `Coach Ty Leads vs ${c.name}`,
         })),
       },
     };
@@ -99,7 +99,7 @@ export default function VsHub() {
           className="mt-4 font-bold leading-[1.05] tracking-[-0.02em] text-ink"
           style={{ fontSize: 'clamp(2.25rem, 5vw, 4rem)' }}
         >
-          Lola vs{' '}
+          Coach Ty Leads vs{' '}
           <span className="bg-gradient-to-br from-gold-hi via-gold-bright to-gold bg-clip-text text-transparent">
             everyone else
           </span>
@@ -107,8 +107,8 @@ export default function VsHub() {
         </h1>
 
         <p className="mt-5 max-w-[720px] text-[16px] leading-[1.6] text-ink-2 sm:text-[18px]">
-          Side-by-side breakdowns of how Lola compares to the major local SEO + AI visibility
-          alternatives. Real pricing, honest fit cases, credit where credit&apos;s due. We don&apos;t
+          Some of these are software you run yourself. Some are big agencies. Coach Ty Leads is
+          one person who does the work for you. Real pricing, honest fit cases, credit where credit&apos;s due. We don&apos;t
           take affiliate revenue from any of them.
         </p>
       </section>
@@ -133,7 +133,7 @@ export default function VsHub() {
               </div>
 
               <h2 className="mt-3 text-[22px] font-bold tracking-[-0.01em] text-ink sm:text-[26px]">
-                Lola vs <span className="text-gold">{c.name}</span>
+                Coach Ty Leads vs <span className="text-gold">{c.name}</span>
               </h2>
 
               <p className="mt-3 flex-1 text-[14px] leading-[1.55] text-ink-2 sm:text-[15px]">
@@ -162,7 +162,7 @@ export default function VsHub() {
         <p className="mt-4 text-[15px] leading-[1.6] text-ink-2 sm:text-[16px]">
           If LocalIQ, BrightLocal, Scorpion, Podium, Yext, or Hibu is the better fit for your
           business — we&apos;ll tell you. Each page calls out exactly when the competitor wins and
-          when Lola wins. No affiliate links, no shill, no fake screenshots. The honest play is
+          when we&apos;re the better fit. No affiliate links, no shill, no fake screenshots. The honest play is
           the durable one.
         </p>
       </section>
@@ -176,18 +176,18 @@ export default function VsHub() {
           className="mt-4 font-bold leading-[1.1] tracking-[-0.02em] text-ink"
           style={{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)' }}
         >
-          Get your AI Visibility Score in 60 seconds.
+          See what needs fixing first.
         </h2>
         <p className="mx-auto mt-4 max-w-[560px] text-[15px] leading-[1.55] text-ink-2 sm:text-[16px]">
-          See exactly where you stand on Google, ChatGPT, Perplexity, and Gemini —
-          then fix it. No call, no pitch deck, no quote request.
+          Your free Growth Score checks your website and Google listing in about a minute. If you
+          want it fixed, Ty does it for you. No call needed.
         </p>
         <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <a
             href="/growth-score"
             className="inline-flex h-14 items-center justify-center gap-2 rounded-[12px] bg-gradient-to-r from-gold via-gold-bright to-gold bg-[length:200%_100%] bg-left px-7 text-[14px] font-bold uppercase tracking-[0.05em] text-on-gold shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_20px_rgba(212,175,55,0.32)] transition-all hover:bg-right hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_32px_rgba(212,175,55,0.55)] sm:h-16 sm:text-[15px]"
           >
-            Run the free Growth Score →
+            Get my free Growth Score →
           </a>
           <a
             href={startHref()}

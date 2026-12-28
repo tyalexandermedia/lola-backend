@@ -94,7 +94,7 @@ function Card({ site, onOpen }: { site: PortfolioSite; onOpen: (s: PortfolioSite
         {shotOk && (
           <img
             src={shot}
-            alt={`Screenshot of the ${site.name} website built by Lola`}
+            alt={`Screenshot of the ${site.name} website built by Coach Ty`}
             loading="lazy"
             // Intrinsic size of the card's 16:10 screenshot slot. Without this
             // the browser reserves no space and the card jumps when the image
@@ -218,7 +218,7 @@ function PreviewModal({ site, onClose }: { site: PortfolioSite; onClose: () => v
 }
 
 export default function Portfolio({
-  title = 'Real sites. Real businesses. Built by Lola.',
+  title = 'Real sites. Real businesses. Built by Coach Ty.',
   eyebrow = 'The work',
   // D-014: no ranking claims without tracker receipts. "Live" is verifiable
   // by clicking the link; "ranking for the searches that bring real jobs" is

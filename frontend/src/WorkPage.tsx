@@ -42,7 +42,7 @@ export default function WorkPage() {
           </span>
         </h1>
         <p className="mt-5 max-w-[660px] text-[16px] leading-[1.55] text-ink-2 sm:text-[18px]">
-          Every one of these is a live site Lola built — and works to get found on Google and in
+          Built by Ty and still run by Ty. He keeps working to get it found on Google and in
           AI answers. Tap any card to scroll through the real thing.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-ink-3">
@@ -66,8 +66,8 @@ export default function WorkPage() {
           Want yours to be the next one?
         </h2>
         <p className="mx-auto mt-4 max-w-[540px] text-[15px] leading-[1.55] text-ink-2 sm:text-[16px]">
-          The Local Growth System is {PLAN.price}{PLAN.period} — we build your site and get you
-          found on Google and in AI answers, backed by our launch commitment.
+          The Done-For-You Plan is {PLAN.price}{PLAN.period}. Ty builds your site, runs your Google
+          profile and keeps it all going every month, backed by our launch commitment.
         </p>
         <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <a

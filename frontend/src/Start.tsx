@@ -195,7 +195,7 @@ function BuyScreen() {
           .
         </h1>
         <p className="mx-auto mt-5 max-w-[500px] text-[16px] leading-[1.55] text-ink-2 sm:text-[17px]">
-          You answer the phone. We handle everything that makes it ring — on
+          You do the jobs. We build and run the marketing that brings them in, on
           Google <span className="text-ink">and</span> in AI answers.
         </p>
 
@@ -246,14 +246,14 @@ function BuyScreen() {
       {/* WHAT YOU GET — four tiles, then the rest as plain labels. */}
       <section className="mx-auto mt-14 w-full max-w-[680px] sm:mt-20">
         <p className="text-center text-[11px] font-bold uppercase tracking-[0.22em] text-gold/85">
-          Everything&apos;s included
+          All of it, done for you
         </p>
         <div className="mx-auto mt-5 grid max-w-[640px] grid-cols-2 gap-3 sm:grid-cols-4">
           {[
             { e: '🌐', t: 'Your Website', s: 'Built + included' },
-            { e: '🔎', t: 'Get Ranked', s: 'Google + AI' },
-            { e: '📍', t: 'Google Business', s: 'Managed monthly' },
-            { e: '📊', t: 'Live Dashboard', s: 'See every call' },
+            { e: '🔎', t: 'Get Found', s: 'Google + AI' },
+            { e: '📍', t: 'Google Profile', s: 'Run for you' },
+            { e: '📊', t: 'Monthly Report', s: 'Plain English' },
           ].map((x) => (
             <div
               key={x.t}

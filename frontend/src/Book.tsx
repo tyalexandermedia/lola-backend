@@ -89,12 +89,12 @@ export default function Book() {
           className="mx-auto mt-4 max-w-[640px] text-balance font-display font-bold leading-[1.05] tracking-[-0.02em] text-ink"
           style={{ fontSize: 'clamp(1.9rem, 4.5vw, 3rem)' }}
         >
-          Book a free call. Leave with your next two moves.
+          Book a free call. I'll tell you what I'd do for you.
         </h1>
         <p className="mx-auto mt-5 max-w-[560px] text-[16px] leading-[1.6] text-ink-2">
           A quick, no-pitch call with Ty — we'll walk through what your Growth Score
-          means for your business and the two highest-priority things to fix. Come with
-          questions; leave with a plan, whether or not you ever hire me.
+          means for your business and the first two things I'd fix. Come with
+          questions. You'll know exactly what I'd take off your plate, whether or not you hire me.
         </p>
       </section>
 

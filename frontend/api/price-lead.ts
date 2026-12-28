@@ -123,7 +123,8 @@ export function quoteEmail(l: LeadInput): { subject: string; html: string } {
     html: [
       `<p>Hi ${esc(l.firstName)},</p>`,
       `<p>Here's the price you got on coachtyleads.com for ${esc(who)} (${esc(l.towns)}, ${esc(l.services)}):</p>`,
-      `<p><b>Own it:</b> ${esc(l.ownIt)}<br><b>Done for you:</b> ${esc(l.doneForYou)}</p>`,
+      `<p><b>Done for you:</b> ${esc(l.doneForYou)}<br>I build it, then I run your site, your Google profile and your follow-up every month. You do the jobs.</p>`,
+      `<p><b>Own it:</b> ${esc(l.ownIt)}<br>I build it and set it up, show you how it runs, and you take it from there.</p>`,
       `<p>When you're ready, open your price again at <a href="https://www.coachtyleads.com/price">coachtyleads.com/price</a> and tap Start, or just reply to this email with the plan you want. No call needed.</p>`,
       `<p>Ty<br>Coach Ty Leads</p>`,
     ].join('\n'),

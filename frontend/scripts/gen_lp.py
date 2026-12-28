@@ -21,7 +21,7 @@ Design notes
 * Copy is varied per SERVICE (H1, intent framing, "what we do" bullets, FAQ)
   and per CITY (neighborhoods, nearby cities) so pages are not thin duplicates.
 * Pricing mirrors docs/PRICING.md: a free Growth Score, then the one flagship —
-  the Local Growth System ($497/mo + a one-time setup from $497, website built
+  the Done-For-You Plan ($497/mo + a one-time setup from $497, website built
   in), backed by our launch commitment. Change it there first.
 * Primary CTAs point at /pricing (see the plans); a secondary CTA carries the
   free Growth Score with per-page UTM attribution.
@@ -48,16 +48,16 @@ CHECKOUT_URL = "https://buy.stripe.com/00w3cu8e6g3lcLTcTD3oA0c"
 PHONE = "+1-727-300-6573"
 EMAIL = "ty@tyalexandermedia.com"
 
-# One flagship plan (source of truth: docs/PRICING.md): the Local Growth System
+# One flagship plan (source of truth: docs/PRICING.md): the Done-For-You Plan
 # ($497/mo + a one-time setup from $497, with a conversion-focused website built
 # in), backed by our launch commitment. Plus a custom Expansion route from
 # $1,497/mo.
 TIERS = [
-    {"name": "Local Growth System", "price": "$497/month", "featured": True,
-     "blurb": "The complete done-for-you system: a conversion-focused website built in and kept current, Google Business Profile managed monthly, a review-request system, missed-call text-back, automated text and email follow-up, call/form/UTM tracking, a monthly Lola dashboard, and a direct line to Ty — replies within one business day. Plus a one-time setup from $497 (simple build included; complex sites quoted separately). Backed by our launch commitment."},
+    {"name": "Done-For-You Plan", "price": "$497/month", "featured": True,
+     "blurb": "Your website built and kept current, your Google Business Profile run every month, review requests sent, missed calls texted back, new leads followed up by text and email, calls and forms counted, a monthly report, and a direct line to Ty — replies within one business day. Plus a one-time setup from $497 (simple build included; complex sites quoted separately). Backed by our launch commitment."},
 ]
 PRICE_RANGE = "$497/month"
-# One published monthly price: the Local Growth System ($497). Rendered into
+# One published monthly price: the Done-For-You Plan ($497). Rendered into
 # per-page Offer structured data below.
 MONTHLY_PRICE = "497"
 
@@ -185,7 +185,7 @@ CITIES = {
 #   h1(city)      headline (function of city)
 #   sub(city)     sub-headline
 #   not_this      list of "don't do this" bullets
-#   this          list of "do this instead" bullets (Lola promise)
+#   this          list of "do this instead" bullets (what Ty does)
 #   do(city)      list of (label, detail) tuples — "what we do"
 #   faqs(city)    list of (question, answer) tuples used for BOTH the visible
 #                 <details> and the FAQPage JSON-LD (they MUST match)
@@ -204,8 +204,8 @@ SERVICES = {
     # ---------------------------------------------------------------- #
     "pressure-washing": _svc(
         "Pressure Washing", "pressure washing pros", "Pressure Washing", "Pressure Washing",
-        h1=lambda c: f'{c["name"]} pressure washing: own the "{c["name"].lower()} house washing near me" search.',
-        sub=lambda c: f'Homeowners in {c["name"]} search the second they see the green creeping up the driveway. Lola gets your soft-wash business ranking on Google + ChatGPT for those exact searches. Done for you — start with your free 60-second Growth Score.',
+        h1=lambda c: f'{c["name"]} pressure washing: you wash the houses. I run the marketing.',
+        sub=lambda c: f'Homeowners in {c["name"]} search the second they see the green creeping up the driveway. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
         not_this=[
             'Buying shared leads you split with 3 other washers',
             'Boosting Facebook posts that never reach buyers ready to book',
@@ -213,38 +213,38 @@ SERVICES = {
             'Pretty PDFs that never move your Map Pack ranking',
         ],
         this_=[
-            'Map Pack rankings you keep for good',
-            'The complete system — website built in, from $497/month',
-            'Soft-wash + house-wash keywords baked in',
-            'Launch commitment, in writing',
+            'A website, Google profile and reviews that stay yours',
+            'Your website built and run for you, from $497/month',
+            'Built around soft-wash and house-wash searches',
+            'You text me when something changes. I do it',
         ],
         do=lambda c: [
-            ("Service-keyword optimization", f'"soft wash {c["name"]}," "roof cleaning {c["name"]}," "driveway pressure washing near me"'),
-            ("Before/after photo strategy", "the single highest-converting GBP asset for washing — we build the cadence"),
-            ("Map Pack tuning", f'service-area targeting for {c["neighborhoods"]}'),
-            ("Citation cleanup", "fix NAP across Yelp, Angi, Nextdoor, BBB so Google trusts your listing"),
-            ("AI Search Visibility", "track when ChatGPT, Perplexity, and Google AI Overviews recommend you"),
-            ("Review velocity", "text-after-job review requests with branded responses"),
-            ("Buyer content", '"soft wash vs pressure wash," paver-sealing cost guides, HOA roof-stain pages'),
+            ("Your pages, written for how people search", f'"soft wash {c["name"]}," "roof cleaning {c["name"]}," "driveway pressure washing near me"'),
+            ("Your before-and-after photos put to work", "you send them, I get them on your site and Google profile"),
+            ("Your Google profile set to your service area", f'{c["neighborhoods"]}'),
+            ("Your listings cleaned up", "I get your name, address and phone matching across Yelp, Angi, Nextdoor, BBB"),
+            ("Your business set up for AI answers", "so ChatGPT and Google's AI can read what you do and where. Nobody can promise a mention"),
+            ("Your customers asked for reviews", "they get a request after the job, so you don't have to remember"),
+            ("Pages that answer buyers' questions", '"soft wash vs pressure wash," paver-sealing cost guides, HOA roof-stain pages'),
         ],
         faqs=lambda c: [
-            (f'Will this help me rank for "roof cleaning {c["name"]}"?',
-             "Yes — soft-wash and roof-cleaning keywords are exactly the high-intent local terms we target across Map Pack, organic, and AI search."),
+            (f'Will you work on getting me found for "roof cleaning {c["name"]}"?',
+             "Yes. Soft-wash and roof-cleaning searches are what I build your site and Google profile around. No one can guarantee you a spot on Google, but the work gets done."),
             ("How fast will I see new bookings?",
-             "First movement usually lands in 30–90 days. We agree the search terms we track in week 1 and back it with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Most washers see new GBP calls within 6-8 weeks."),
+             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Do you understand soft wash vs pressure wash?",
-             "Yes. Coach Ty's dad runs Sandbar Soft Wash in Holiday, FL — 15+ years, fully insured, Trident Master Certified for pavers. We know the difference and we optimize for both."),
+             "Yes. The first business I did this for is Sandbar Soft Wash, a soft-wash company in Holiday, FL with 15+ years in business, fully insured and Trident Master Certified for pavers. I know the difference, and your site will show it."),
             ("Is there a contract?",
-             "No long contract. The Local Growth System is $497/month plus a one-time setup from $497 — a conversion-focused website built in, plus Google visibility, reviews, tracking and follow-up — on a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
+             "No long contract. The Done-For-You Plan is $497/month plus a one-time setup from $497. I build your website, run your Google profile, send your review requests and get your leads followed up. It's a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
             ("Can you handle a seasonal schedule?",
-             f"Yes — we build GBP post cadence around {c['name']}'s busy washing season and keep ranking signals warm in the off months."),
+             f"Yes. I plan your Google posts around {c['name']}'s busy washing season and keep your profile active in the off months."),
         ],
     ),
     # ---------------------------------------------------------------- #
     "plumber": _svc(
         "Plumbing", "plumbers", "Plumber", "Plumbing",
-        h1=lambda c: f'{c["name"]} plumbers: be the first result when someone searches "plumber near me" at 11pm.',
-        sub=lambda c: f'Emergency plumbing searches in {c["name"]} happen on phones, mostly at night, mostly desperate. Lola gets your business ranking on Google + ChatGPT for those high-intent moments. Done for you — start with your free 60-second Growth Score.',
+        h1=lambda c: f'{c["name"]} plumbers: you fix the pipes. I run the marketing.',
+        sub=lambda c: f'Emergency plumbing searches in {c["name"]} happen on phones, mostly at night, mostly desperate. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
         not_this=[
             '"Pay $50/lead" services that share your leads with 3 competitors',
             '$2,500/mo plumbing agencies with 12-month contracts',
@@ -252,38 +252,38 @@ SERVICES = {
             '50-page reports that never move rankings',
         ],
         this_=[
-            'Organic Map Pack rankings you own forever',
-            'The complete system — website built in, from $497/month',
-            'Emergency-keyword targeting baked in',
-            'Launch commitment, in writing',
+            'A website, Google profile and reviews that stay yours',
+            'Your website built and run for you, from $497/month',
+            'Built around emergency searches',
+            'You text me when something changes. I do it',
         ],
         do=lambda c: [
-            ("Emergency-keyword optimization", f'"emergency plumber {c["name"]}," "water heater repair {c["name"]}," "drain cleaning near me"'),
-            ('"Open 24 hours" wired correctly', "so a 2am burst-pipe search shows you as Open Now before competitors"),
-            ("Map Pack tuning", f'service-area targeting for {c["neighborhoods"]}'),
-            ("Citation cleanup", "fix NAP inconsistencies across HomeAdvisor, Yelp, Angi, BBB"),
-            ("AI Search Visibility", "track when ChatGPT, Perplexity, and Gemini recommend you for plumbing queries"),
-            ("Review velocity", "text-after-service requests with branded responses"),
-            ("Buyer content", '"DIY vs call a pro," tankless vs traditional, repair cost guides'),
+            ("Your pages, written for emergency searches", f'"emergency plumber {c["name"]}," "water heater repair {c["name"]}," "drain cleaning near me"'),
+            ('Your hours set up right on Google', "so a 2am burst-pipe search shows you're open, if you are"),
+            ("Your Google profile set to your service area", f'{c["neighborhoods"]}'),
+            ("Your listings cleaned up", "I get your name, address and phone matching across HomeAdvisor, Yelp, Angi, BBB"),
+            ("Your business set up for AI answers", "so ChatGPT and Google's AI can read what you do and where. Nobody can promise a mention"),
+            ("Your customers asked for reviews", "they get a request after the job, so you don't have to remember"),
+            ("Pages that answer buyers' questions", '"DIY vs call a pro," tankless vs traditional, repair cost guides'),
         ],
         faqs=lambda c: [
-            (f'Will this help me rank for "emergency plumber {c["name"]}"?',
-             "Yes — that's exactly the kind of high-intent local keyword we target. Map Pack + organic + AI search visibility."),
+            (f'Will you work on getting me found for "emergency plumber {c["name"]}"?',
+             "Yes. That's exactly the kind of search I build your site and Google profile around. No one can guarantee you a spot on Google, but the work gets done."),
             ("How fast will I see new calls?",
-             "First movement usually lands in 30–90 days. We agree the search terms we track in week 1 and back it with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Most clients see new GMB call volume within 6-8 weeks."),
-            ("What if my GMB profile is a mess?",
-             "That's part of week 1. We clean it up, fix categories, add proper services, photo cadence, and post strategy — part of the Local Growth System, $497/month."),
+             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
+            ("What if my Google profile is a mess?",
+             "Then that's where I start. I clean it up, fix the categories, add your services and photos, and keep it posted to. It's part of the Done-For-You Plan, $497/month."),
             ("Do you do Google LSA (Local Service Ads)?",
-             "LSA is a separate paid channel. Lola handles organic + Map Pack. Many clients pause LSA after 60 days because organic catches up."),
-            ("We have 10 service vans — will the system scale?",
-             "Yes — the plan adds service-area pages so you show up across your whole coverage map. Same playbook whether you're 1 truck or 20."),
+             "LSA is a separate paid channel. The plan covers your website, Google profile, reviews and follow-up, not ads. If you already run LSA, keep it running while the rest gets built."),
+            ("We have 10 service vans. Can you handle that?",
+             "Yes. I build pages for the towns you cover and set your Google profile to match. More than one location is quoted separately."),
         ],
     ),
     # ---------------------------------------------------------------- #
     "hvac": _svc(
         "HVAC", "HVAC contractors", "HVAC", "HVAC",
-        h1=lambda c: f'{c["name"]} HVAC: be the "AC not cooling near me" call before your competitor is.',
-        sub=lambda c: f'When the AC dies in a {c["name"]} summer, people grab a phone and search — fast. Lola gets your HVAC business ranking on Google + ChatGPT for those emergency moments. Done for you — start with your free 60-second Growth Score.',
+        h1=lambda c: f'{c["name"]} HVAC: you keep the AC running. I run the marketing.',
+        sub=lambda c: f'When the AC dies in a {c["name"]} summer, people grab a phone and search — fast. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
         not_this=[
             'Lead resellers who sell the same homeowner to 4 HVAC shops',
             '$3,000/mo agencies locking you into a year',
@@ -291,38 +291,38 @@ SERVICES = {
             'Reports that look great and rank nothing',
         ],
         this_=[
-            'Map Pack rankings you own forever',
-            'The complete system — website built in, from $497/month',
-            'Emergency AC-repair keywords baked in',
-            'Launch commitment, in writing',
+            'A website, Google profile and reviews that stay yours',
+            'Your website built and run for you, from $497/month',
+            'Built around emergency AC-repair searches',
+            'You text me when something changes. I do it',
         ],
         do=lambda c: [
-            ("Emergency-keyword optimization", f'"AC repair {c["name"]}," "emergency HVAC {c["name"]}," "AC not cooling near me"'),
-            ("Seasonal GBP cadence", "summer = emergency repair posts; shoulder season = maintenance + replace-vs-repair"),
-            ("Map Pack tuning", f'service-area targeting for {c["neighborhoods"]}'),
-            ("Citation cleanup", "fix NAP across Angi, Yelp, BBB, and manufacturer locators"),
-            ("AI Search Visibility", "track when ChatGPT, Perplexity, and Google AI Overviews recommend you"),
-            ("Review velocity", "post-install and post-repair review requests with branded responses"),
-            ("Buyer content", '"repair vs replace," SEER guides, financing pages, indoor-air-quality content'),
+            ("Your pages, written for emergency searches", f'"AC repair {c["name"]}," "emergency HVAC {c["name"]}," "AC not cooling near me"'),
+            ("Your Google posts matched to the season", "emergency repair in summer, maintenance and replacement the rest of the year"),
+            ("Your Google profile set to your service area", f'{c["neighborhoods"]}'),
+            ("Your listings cleaned up", "I get your name, address and phone matching across Angi, Yelp, BBB, and manufacturer locators"),
+            ("Your business set up for AI answers", "so ChatGPT and Google's AI can read what you do and where. Nobody can promise a mention"),
+            ("Your customers asked for reviews", "they get a request after the job, so you don't have to remember"),
+            ("Pages that answer buyers' questions", '"repair vs replace," SEER guides, financing pages, indoor-air-quality content'),
         ],
         faqs=lambda c: [
-            (f'Will this help me rank for "AC repair {c["name"]}"?',
-             "Yes — emergency AC keywords are the core of what we target across Map Pack, organic, and AI search."),
+            (f'Will you work on getting me found for "AC repair {c["name"]}"?',
+             "Yes. Emergency AC searches are what I build your site and Google profile around. No one can guarantee you a spot on Google, but the work gets done."),
             ("How fast will I see new calls?",
-             "First movement usually lands in 30–90 days. We agree the search terms we track in week 1 and back it with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Most HVAC shops see new call volume within 6-8 weeks."),
+             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Can you handle our seasonal swings?",
-             f"Yes — we tune {c['name']} GBP cadence to the season so you're visible for emergency repair in peak summer and maintenance in the shoulder months."),
+             f"Yes. I match your Google posts to the {c['name']} season: emergency repair in peak summer, maintenance the rest of the year."),
             ("Do you optimize for replace-vs-repair searches?",
-             "Yes. Those buyers are high-ticket and high-intent. We build content and GBP services to capture them."),
+             "Yes. I build pages and Google services for exactly those jobs."),
             ("Is there a contract?",
-             "No long contract. The Local Growth System is $497/month plus a one-time setup from $497 — a conversion-focused website built in, plus Google visibility, reviews, tracking and follow-up — on a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
+             "No long contract. The Done-For-You Plan is $497/month plus a one-time setup from $497. I build your website, run your Google profile, send your review requests and get your leads followed up. It's a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
         ],
     ),
     # ---------------------------------------------------------------- #
     "roofing": _svc(
         "Roofing", "roofers", "Roofing", "Roofing",
-        h1=lambda c: f'{c["name"]} roofers: own the search the morning after the storm.',
-        sub=lambda c: f'After a {c["name"]} storm, homeowners search "roof repair near me" and call whoever shows up first on Google. Lola gets you ranking on Google + ChatGPT before the storm-chasers do. Done for you — start with your free 60-second Growth Score.',
+        h1=lambda c: f'{c["name"]} roofers: you put on the roofs. I run the marketing.',
+        sub=lambda c: f'After a {c["name"]} storm, homeowners search "roof repair near me" and call whoever shows up first on Google. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
         not_this=[
             'Out-of-state storm-chasers buying your local keywords',
             '$4,000/mo agencies on 12-month contracts',
@@ -330,38 +330,38 @@ SERVICES = {
             'Reports that never touch your Map Pack',
         ],
         this_=[
-            'Map Pack rankings you own forever',
-            'The complete system — website built in, from $497/month',
-            'Storm + insurance-claim keywords baked in',
-            'Launch commitment, in writing',
+            'A website, Google profile and reviews that stay yours',
+            'Your website built and run for you, from $497/month',
+            'Built around storm and insurance-claim searches',
+            'You text me when something changes. I do it',
         ],
         do=lambda c: [
-            ("Storm-intent optimization", f'"roof repair {c["name"]}," "storm damage roof {c["name"]}," "roof leak near me"'),
-            ("Hurricane-season GBP strategy", "pre-positioned posts so you're ranking the moment a storm hits, not days after"),
-            ("Map Pack tuning", f'service-area targeting for {c["neighborhoods"]}'),
-            ("Citation cleanup", "fix NAP across Angi, Yelp, BBB, and GAF/Owens Corning locators"),
-            ("AI Search Visibility", "track when ChatGPT, Perplexity, and Gemini recommend you"),
-            ("Review velocity", "post-job review requests with branded responses to out-rank storm-chasers"),
-            ("Buyer content", '"insurance claim roof," "metal vs shingle," storm-damage inspection pages'),
+            ("Your pages, written for storm searches", f'"roof repair {c["name"]}," "storm damage roof {c["name"]}," "roof leak near me"'),
+            ("Your Google profile ready before storm season", "posts and pages up ahead of time, not days after the storm"),
+            ("Your Google profile set to your service area", f'{c["neighborhoods"]}'),
+            ("Your listings cleaned up", "I get your name, address and phone matching across Angi, Yelp, BBB, and GAF/Owens Corning locators"),
+            ("Your business set up for AI answers", "so ChatGPT and Google's AI can read what you do and where. Nobody can promise a mention"),
+            ("Your customers asked for reviews", "they get a request after the job, so you don't have to remember"),
+            ("Pages that answer buyers' questions", '"insurance claim roof," "metal vs shingle," storm-damage inspection pages'),
         ],
         faqs=lambda c: [
-            (f'Will this help me rank for "roof repair {c["name"]}"?',
-             "Yes — storm and repair keywords are exactly what we target across Map Pack, organic, and AI search."),
+            (f'Will you work on getting me found for "roof repair {c["name"]}"?',
+             "Yes. Storm and repair searches are what I build your site and Google profile around. No one can guarantee you a spot on Google, but the work gets done."),
             ("How do you beat out-of-state storm-chasers?",
-             "Local trust signals: a clean GBP, real review velocity, and pre-positioned storm content so you rank before they roll into town."),
+             "Local trust signals: a complete Google profile, steady real reviews, and storm pages that are up before they roll into town."),
             ("How fast will I see new leads?",
-             "First movement usually lands in 30–90 days. We agree the search terms we track in week 1 and back it with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Most roofers see new call volume within 6-8 weeks."),
+             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Do you build insurance-claim content?",
-             "Yes — insurance-claim and storm-inspection pages are high-intent and we make them part of the playbook."),
+             "Yes — insurance-claim and storm-inspection pages are high-intent and I build them in."),
             ("Is there a contract?",
-             "No long contract. The Local Growth System is $497/month plus a one-time setup from $497 — a conversion-focused website built in, plus Google visibility, reviews, tracking and follow-up — on a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
+             "No long contract. The Done-For-You Plan is $497/month plus a one-time setup from $497. I build your website, run your Google profile, send your review requests and get your leads followed up. It's a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
         ],
     ),
     # ---------------------------------------------------------------- #
     "pool-service": _svc(
         "Pool Service", "pool service pros", "Pool Service", "Pool Service",
-        h1=lambda c: f'{c["name"]} pool service: lock in recurring weekly accounts from "pool cleaning near me."',
-        sub=lambda c: f'In {c["name"]}, a pool that turns green sends the owner straight to Google. Lola gets your pool business ranking on Google + ChatGPT so you win the recurring weekly contract, not just the one-off. Done for you — start with your free 60-second Growth Score.',
+        h1=lambda c: f'{c["name"]} pool service: you clean the pools. I run the marketing.',
+        sub=lambda c: f'In {c["name"]}, a pool that turns green sends the owner straight to Google. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
         not_this=[
             'Shared-lead apps that pit you against every other route',
             '$2,000/mo agencies that never sold a weekly service plan',
@@ -369,38 +369,38 @@ SERVICES = {
             'Reports that look nice and book nothing',
         ],
         this_=[
-            'Map Pack rankings you own forever',
-            'The complete system — website built in, from $497/month',
-            'Weekly-service + green-pool keywords baked in',
-            'Launch commitment, in writing',
+            'A website, Google profile and reviews that stay yours',
+            'Your website built and run for you, from $497/month',
+            'Built around weekly-service and green-pool searches',
+            'You text me when something changes. I do it',
         ],
         do=lambda c: [
-            ("Service-keyword optimization", f'"pool service {c["name"]}," "green pool cleanup {c["name"]}," "weekly pool cleaning near me"'),
-            ("Recurring-contract framing", "GBP services and content built to sell the weekly plan, not the one-time clean"),
-            ("Map Pack tuning", f'service-area targeting for {c["neighborhoods"]}'),
-            ("Citation cleanup", "fix NAP across Yelp, Angi, Nextdoor, BBB"),
-            ("AI Search Visibility", "track when ChatGPT, Perplexity, and Google AI Overviews recommend you"),
-            ("Review velocity", "review requests after the first clean to build trust fast"),
-            ("Buyer content", '"green pool recovery," equipment-repair guides, salt vs chlorine pages'),
+            ("Your pages, written for how people search", f'"pool service {c["name"]}," "green pool cleanup {c["name"]}," "weekly pool cleaning near me"'),
+            ("Your site built to sell the weekly plan", "not only the one-time clean"),
+            ("Your Google profile set to your service area", f'{c["neighborhoods"]}'),
+            ("Your listings cleaned up", "I get your name, address and phone matching across Yelp, Angi, Nextdoor, BBB"),
+            ("Your business set up for AI answers", "so ChatGPT and Google's AI can read what you do and where. Nobody can promise a mention"),
+            ("Your customers asked for reviews", "they get a request after the job, so you don't have to remember"),
+            ("Pages that answer buyers' questions", '"green pool recovery," equipment-repair guides, salt vs chlorine pages'),
         ],
         faqs=lambda c: [
-            (f'Will this help me rank for "pool service {c["name"]}"?',
-             "Yes — weekly-service and green-pool keywords are exactly what we target across Map Pack, organic, and AI search."),
+            (f'Will you work on getting me found for "pool service {c["name"]}"?',
+             "Yes. Weekly-service and green-pool searches are what I build your site and Google profile around. No one can guarantee you a spot on Google, but the work gets done."),
             ("Can you help me sell recurring contracts, not one-offs?",
-             "Yes — that's the whole point. We frame your GBP and content around the weekly plan so you win the lifetime value, not just the single job."),
+             "Yes, that's the whole point. I build your site and Google profile to sell the weekly plan first, not just the single job."),
             ("How fast will I see new accounts?",
-             "First movement usually lands in 30–90 days. We agree the search terms we track in week 1 and back it with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Most pool pros see new call volume within 6-8 weeks."),
+             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Do you handle seasonal demand?",
              f"Yes — we keep {c['name']} ranking signals warm year-round so you're first in line when pool season ramps."),
             ("Is there a contract?",
-             "No long contract. The Local Growth System is $497/month plus a one-time setup from $497 — a conversion-focused website built in, plus Google visibility, reviews, tracking and follow-up — on a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
+             "No long contract. The Done-For-You Plan is $497/month plus a one-time setup from $497. I build your website, run your Google profile, send your review requests and get your leads followed up. It's a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
         ],
     ),
     # ---------------------------------------------------------------- #
     "lawn-care": _svc(
         "Lawn Care", "lawn care pros", "Lawn Care", "Lawn Care",
-        h1=lambda c: f'{c["name"]} lawn care: win the route, not just the one-time mow.',
-        sub=lambda c: f'In {c["name"]}, "lawn care near me" searches turn into recurring weekly routes — if you show up first. Lola gets your lawn business ranking on Google + ChatGPT for that local demand. Done for you — start with your free 60-second Growth Score.',
+        h1=lambda c: f'{c["name"]} lawn care: you cut the grass. I run the marketing.',
+        sub=lambda c: f'In {c["name"]}, "lawn care near me" searches turn into recurring weekly routes — if you show up first. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
         not_this=[
             'Lead apps that auction you against every mower in town',
             '$1,500/mo agencies that never built a route business',
@@ -408,38 +408,38 @@ SERVICES = {
             'Pretty reports that grow nothing',
         ],
         this_=[
-            'Map Pack rankings you own forever',
-            'The complete system — website built in, from $497/month',
-            'Weekly-service + lawn-treatment keywords baked in',
-            'Launch commitment, in writing',
+            'A website, Google profile and reviews that stay yours',
+            'Your website built and run for you, from $497/month',
+            'Built around weekly-service and lawn-treatment searches',
+            'You text me when something changes. I do it',
         ],
         do=lambda c: [
-            ("Service-keyword optimization", f'"lawn care {c["name"]}," "lawn mowing service {c["name"]}," "lawn fertilization near me"'),
-            ("Route-building framing", "GBP services and content built to sell the weekly route, not the single cut"),
-            ("Map Pack tuning", f'service-area targeting for {c["neighborhoods"]}'),
-            ("Citation cleanup", "fix NAP across Yelp, Angi, Nextdoor, BBB"),
-            ("AI Search Visibility", "track when ChatGPT, Perplexity, and Gemini recommend you"),
-            ("Review velocity", "review requests after the first service with branded responses"),
-            ("Buyer content", '"lawn treatment schedule Florida," sod + weed-control guides, irrigation pages'),
+            ("Your pages, written for how people search", f'"lawn care {c["name"]}," "lawn mowing service {c["name"]}," "lawn fertilization near me"'),
+            ("Your site built to fill a weekly route", "not only the single cut"),
+            ("Your Google profile set to your service area", f'{c["neighborhoods"]}'),
+            ("Your listings cleaned up", "I get your name, address and phone matching across Yelp, Angi, Nextdoor, BBB"),
+            ("Your business set up for AI answers", "so ChatGPT and Google's AI can read what you do and where. Nobody can promise a mention"),
+            ("Your customers asked for reviews", "they get a request after the job, so you don't have to remember"),
+            ("Pages that answer buyers' questions", '"lawn treatment schedule Florida," sod + weed-control guides, irrigation pages'),
         ],
         faqs=lambda c: [
-            (f'Will this help me rank for "lawn care {c["name"]}"?',
-             "Yes — lawn-care and lawn-treatment keywords are exactly what we target across Map Pack, organic, and AI search."),
+            (f'Will you work on getting me found for "lawn care {c["name"]}"?',
+             "Yes. Lawn-care and lawn-treatment searches are what I build your site and Google profile around. No one can guarantee you a spot on Google, but the work gets done."),
             ("Can you help me build recurring routes?",
-             "Yes — we frame your GBP and content around the weekly route so you win lifetime value, not just one mow."),
+             "Yes. I build your site and Google profile to sell the weekly route first, not just one mow."),
             ("How fast will I see new accounts?",
-             "First movement usually lands in 30–90 days. We agree the search terms we track in week 1 and back it with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Most lawn pros see new call volume within 6-8 weeks."),
+             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Do you optimize for fertilization and treatment too?",
              "Yes — treatment and fertilization searches are higher-margin and high-intent. We target them alongside mowing."),
             ("Is there a contract?",
-             "No long contract. The Local Growth System is $497/month plus a one-time setup from $497 — a conversion-focused website built in, plus Google visibility, reviews, tracking and follow-up — on a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
+             "No long contract. The Done-For-You Plan is $497/month plus a one-time setup from $497. I build your website, run your Google profile, send your review requests and get your leads followed up. It's a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
         ],
     ),
     # ---------------------------------------------------------------- #
     "electrician": _svc(
         "Electrical", "electricians", "Electrician", "Electrical",
-        h1=lambda c: f'{c["name"]} electricians: be the "electrician near me" call when the power\'s out.',
-        sub=lambda c: f'When a panel trips or the power\'s out in {c["name"]}, people search and call the first trusted result. Lola gets your electrical business ranking on Google + ChatGPT for those urgent moments. Done for you — start with your free 60-second Growth Score.',
+        h1=lambda c: f'{c["name"]} electricians: you do the wiring. I run the marketing.',
+        sub=lambda c: f'When a panel trips or the power\'s out in {c["name"]}, people search and call the first trusted result. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
         not_this=[
             'Lead resellers selling the same homeowner to 4 shops',
             '$2,500/mo agencies on 12-month contracts',
@@ -447,38 +447,38 @@ SERVICES = {
             'Reports that never move your Map Pack',
         ],
         this_=[
-            'Map Pack rankings you own forever',
-            'The complete system — website built in, from $497/month',
-            'Emergency + panel-upgrade keywords baked in',
-            'Launch commitment, in writing',
+            'A website, Google profile and reviews that stay yours',
+            'Your website built and run for you, from $497/month',
+            'Built around emergency and panel-upgrade searches',
+            'You text me when something changes. I do it',
         ],
         do=lambda c: [
-            ("Emergency-keyword optimization", f'"emergency electrician {c["name"]}," "panel upgrade {c["name"]}," "electrician near me"'),
-            ('"Open 24 hours" wired correctly', "so an after-hours power-outage search shows you as Open Now first"),
-            ("Map Pack tuning", f'service-area targeting for {c["neighborhoods"]}'),
-            ("Citation cleanup", "fix NAP across Angi, Yelp, BBB, and licensing directories"),
-            ("AI Search Visibility", "track when ChatGPT, Perplexity, and Google AI Overviews recommend you"),
-            ("Review velocity", "post-job review requests with branded responses"),
-            ("Buyer content", '"panel upgrade cost," EV-charger install, generator + whole-home surge pages'),
+            ("Your pages, written for emergency searches", f'"emergency electrician {c["name"]}," "panel upgrade {c["name"]}," "electrician near me"'),
+            ('Your hours set up right on Google', "so an after-hours power-outage search shows you're open, if you are"),
+            ("Your Google profile set to your service area", f'{c["neighborhoods"]}'),
+            ("Your listings cleaned up", "I get your name, address and phone matching across Angi, Yelp, BBB, and licensing directories"),
+            ("Your business set up for AI answers", "so ChatGPT and Google's AI can read what you do and where. Nobody can promise a mention"),
+            ("Your customers asked for reviews", "they get a request after the job, so you don't have to remember"),
+            ("Pages that answer buyers' questions", '"panel upgrade cost," EV-charger install, generator + whole-home surge pages'),
         ],
         faqs=lambda c: [
-            (f'Will this help me rank for "electrician {c["name"]}"?',
-             "Yes — emergency and panel-upgrade keywords are exactly what we target across Map Pack, organic, and AI search."),
+            (f'Will you work on getting me found for "electrician {c["name"]}"?',
+             "Yes. Emergency and panel-upgrade searches are what I build your site and Google profile around. No one can guarantee you a spot on Google, but the work gets done."),
             ("How fast will I see new calls?",
-             "First movement usually lands in 30–90 days. We agree the search terms we track in week 1 and back it with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Most electricians see new call volume within 6-8 weeks."),
+             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Do you optimize for high-ticket jobs like panel upgrades and EV chargers?",
-             "Yes — those buyers are high-intent and we build content and GBP services to capture them."),
+             "Yes. I build pages and Google services for exactly those jobs."),
             ("What if my licensing info is inconsistent online?",
-             "That's part of week 1. We fix NAP and licensing citations so Google trusts your listing."),
+             "Then I fix that first. I get your name, address, phone and license details matching everywhere they're listed."),
             ("Is there a contract?",
-             "No long contract. The Local Growth System is $497/month plus a one-time setup from $497 — a conversion-focused website built in, plus Google visibility, reviews, tracking and follow-up — on a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
+             "No long contract. The Done-For-You Plan is $497/month plus a one-time setup from $497. I build your website, run your Google profile, send your review requests and get your leads followed up. It's a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
         ],
     ),
     # ---------------------------------------------------------------- #
     "cleaning": _svc(
         "Cleaning Services", "cleaning companies", "Cleaning", "Cleaning",
-        h1=lambda c: f'{c["name"]} cleaning services: win recurring clients from "house cleaning near me."',
-        sub=lambda c: f'In {c["name"]}, "house cleaning near me" and "move-out cleaning" searches turn into recurring clients — if you rank. Lola gets your cleaning business ranking on Google + ChatGPT for that local demand. Done for you — start with your free 60-second Growth Score.',
+        h1=lambda c: f'{c["name"]} cleaning services: you clean the homes. I run the marketing.',
+        sub=lambda c: f'In {c["name"]}, "house cleaning near me" and "move-out cleaning" searches turn into recurring clients — if you rank. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
         not_this=[
             'Lead apps that auction you against every cleaner in town',
             '$1,800/mo agencies that never sold a recurring plan',
@@ -486,31 +486,31 @@ SERVICES = {
             'Reports that look clean and book nothing',
         ],
         this_=[
-            'Map Pack rankings you own forever',
-            'The complete system — website built in, from $497/month',
-            'Recurring + deep-clean keywords baked in',
-            'Launch commitment, in writing',
+            'A website, Google profile and reviews that stay yours',
+            'Your website built and run for you, from $497/month',
+            'Built around recurring and deep-clean searches',
+            'You text me when something changes. I do it',
         ],
         do=lambda c: [
-            ("Service-keyword optimization", f'"house cleaning {c["name"]}," "move-out cleaning {c["name"]}," "maid service near me"'),
-            ("Recurring-client framing", "GBP services and content built to sell weekly/biweekly plans, not one-offs"),
-            ("Map Pack tuning", f'service-area targeting for {c["neighborhoods"]}'),
-            ("Citation cleanup", "fix NAP across Yelp, Angi, Nextdoor, Thumbtack, BBB"),
-            ("AI Search Visibility", "track when ChatGPT, Perplexity, and Gemini recommend you"),
-            ("Review velocity", "post-clean review requests with branded responses"),
-            ("Buyer content", '"deep clean vs standard clean," move-out checklists, recurring-plan pages'),
+            ("Your pages, written for how people search", f'"house cleaning {c["name"]}," "move-out cleaning {c["name"]}," "maid service near me"'),
+            ("Your site built to sell repeat cleans", "weekly and biweekly, not only one-offs"),
+            ("Your Google profile set to your service area", f'{c["neighborhoods"]}'),
+            ("Your listings cleaned up", "I get your name, address and phone matching across Yelp, Angi, Nextdoor, Thumbtack, BBB"),
+            ("Your business set up for AI answers", "so ChatGPT and Google's AI can read what you do and where. Nobody can promise a mention"),
+            ("Your customers asked for reviews", "they get a request after the job, so you don't have to remember"),
+            ("Pages that answer buyers' questions", '"deep clean vs standard clean," move-out checklists, recurring-plan pages'),
         ],
         faqs=lambda c: [
-            (f'Will this help me rank for "house cleaning {c["name"]}"?',
-             "Yes — recurring and deep-clean keywords are exactly what we target across Map Pack, organic, and AI search."),
+            (f'Will you work on getting me found for "house cleaning {c["name"]}"?',
+             "Yes. Recurring and deep-clean searches are what I build your site and Google profile around. No one can guarantee you a spot on Google, but the work gets done."),
             ("Can you help me sell recurring plans, not one-time cleans?",
-             "Yes — we frame your GBP and content around weekly/biweekly plans so you win lifetime value."),
+             "Yes. I build your site and Google profile to sell weekly and biweekly plans first."),
             ("How fast will I see new clients?",
-             "First movement usually lands in 30–90 days. We agree the search terms we track in week 1 and back it with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Most cleaning companies see new call volume within 6-8 weeks."),
+             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Do you target commercial cleaning too?",
              "Yes — the plan can add commercial and office-cleaning keywords and service-area pages so you show up for those searches too."),
             ("Is there a contract?",
-             "No long contract. The Local Growth System is $497/month plus a one-time setup from $497 — a conversion-focused website built in, plus Google visibility, reviews, tracking and follow-up — on a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
+             "No long contract. The Done-For-You Plan is $497/month plus a one-time setup from $497. I build your website, run your Google profile, send your review requests and get your leads followed up. It's a 90-day initial term, then month-to-month. Backed by our launch commitment: we agree the launch scope and the search terms we track in week 1, and if we don't finish the agreed foundation within the launch window for reasons on our side, we keep working at no extra management charge until it's done."),
         ],
     ),
 }
@@ -650,11 +650,11 @@ def render_page(svc_slug, svc, city_slug, city):
     url = f"{BASE_URL}/lp/{slug}"
     canonical = f"{BASE_URL}/lp/{svc_slug}-seo-{CANONICAL_CITY}"
     cname = city["name"]
-    title = f'{svc["name"]} SEO {cname} | Rank on Google + AI | Coach Ty Leads'
-    desc = (f'Done-for-you local SEO for {cname} {svc["noun"]}. Rank on Google + '
-            f'ChatGPT for high-intent searches. The Local Growth System — $497/month '
-            f'plus a one-time setup from $497, with a website built in. Backed by our '
-            f'launch commitment. Built by Coach Ty.')
+    title = f'{svc["name"]} SEO {cname}, Done for You | Coach Ty Leads'
+    if len(title) > 60:
+        title = f'{svc["name"]} SEO {cname} | Coach Ty Leads'
+    desc = (f'Ty builds your website, runs your Google profile and follows up your leads. '
+            f'Done for you, for {cname} {svc["noun"]}.')
 
     faqs = svc["faqs"](city)
     do_items = svc["do"](city)
@@ -685,7 +685,7 @@ def render_page(svc_slug, svc, city_slug, city):
         "offers": [
             {
                 "@type": "Offer",
-                "name": "Local Growth System",
+                "name": "Done-For-You Plan",
                 "priceCurrency": "USD",
                 "price": MONTHLY_PRICE,
                 "priceSpecification": {
@@ -786,7 +786,7 @@ def render_page(svc_slug, svc, city_slug, city):
         f'<p class="footer-links-h">Start here</p>'
         f'<div class="footer-links">'
         f'<a href="{BASE_URL}/growth-score">&#128202; Free Growth Score</a>'
-        f'<a href="{BASE_URL}/roadmap">See the roadmap</a>'
+        f'<a href="{BASE_URL}/roadmap">What the first 90 days look like</a>'
         f'<a href="/lp/industries">All industries &amp; cities</a>'
         f'</div>'
         '</div>'
@@ -821,11 +821,11 @@ def render_page(svc_slug, svc, city_slug, city):
 
     body = f"""<body>
 <main class="wrap">
-<p class="eyebrow">Local SEO · {esc(svc["eyebrow_word"])} · {esc(cname)}, FL</p>
+<p class="eyebrow">Done for you · {esc(svc["eyebrow_word"])} · {esc(cname)}, FL</p>
 <h1>{esc(svc["h1"](city))}</h1>
 <p class="sub">{esc(svc["sub"](city))}</p>
 <p class="sub" style="font-size:15px;opacity:.78">Serving {METRO_CITIES} &mdash; and the service areas around them.</p>
-<a class="cta" href="{esc(primary_cta)}">See plans &mdash; $497/mo &rarr;</a>
+<a class="cta" href="{esc(primary_cta)}">See what I do for $497/mo &rarr;</a>
 <a class="cta-secondary" href="{BASE_URL}/growth-score?utm_source=lp&utm_medium=cta&utm_campaign={slug}&trade={esc(svc['trade_param'])}">Or get your free Growth Score first &rarr;</a>
 
 <h2>Not this. This.</h2>
@@ -840,7 +840,7 @@ def render_page(svc_slug, svc, city_slug, city):
 </div>
 </div>
 
-<h2>What we do for {esc(cname)} {esc(svc["noun"])}</h2>
+<h2>What I do for {esc(cname)} {esc(svc["noun"])}</h2>
 <ul>
 {do_li}
 </ul>
@@ -848,31 +848,31 @@ def render_page(svc_slug, svc, city_slug, city):
 <div class="founding">
 <p class="eyebrow">&#128737;&#65039; Our launch commitment</p>
 <h3 style="margin-top:8px">We agree the scope and the search terms we track before work starts — then we finish the agreed foundation, in writing.</h3>
-<p>That's the deal on every plan: we agree the launch scope and the search terms we track up front, and if we don't finish the agreed foundation within the documented launch window for reasons on our side, we keep working at no extra management charge until it's done. Results still depend on competition, reviews and how fast you answer — we commit to the work, not to a specific ranking. Real proof you can verify: <strong><a href="https://www.sandbarsoftwash.com" target="_blank" rel="noopener">Sandbar Soft Wash</a></strong> — Coach Ty's father's Holiday, FL pressure-washing business, 15+ years, Trident Master Certified for pavers, and the original testing ground for the Lola Local Growth System. We get you found when people ask ChatGPT, Perplexity, Gemini, or Google for a company like yours — that's where your next customer is already searching. Your {esc(cname)} {esc(svc["name"])} case study is being written right now. Want to be it?</p>
+<p>That's the deal on every plan: we agree the launch scope and the search terms we track up front, and if we don't finish the agreed foundation within the documented launch window for reasons on our side, we keep working at no extra management charge until it's done. Results still depend on competition, reviews and how fast you answer — we commit to the work, not to a specific ranking. Real proof you can verify: <strong><a href="https://www.sandbarsoftwash.com" target="_blank" rel="noopener">Sandbar Soft Wash</a></strong> — a Holiday, FL pressure-washing business, 15+ years, Trident Master Certified for pavers, and the first business I did this for. Want to be the first {esc(cname)} {esc(svc["name"])} case study?</p>
 <span class="spots">One client per trade, per agreed territory · once yours is taken, it's taken</span>
 </div>
 
-<h2>One plan. Everything built in.</h2>
-<p>Start free: your <strong>60-second Growth Score</strong> shows exactly where you stand. When you're ready, start the <strong>Local Growth System at $497/month</strong> (+ a one-time setup from $497) — the complete done-for-you system with a conversion-focused website built in, Google visibility, reviews, tracking and automated follow-up. A 90-day initial term, then month-to-month. Backed by our launch commitment.</p>
-<a class="cta" href="{esc(primary_cta)}">See plans &mdash; $497/mo &rarr;</a>
+<h2>One plan. All of it done for you.</h2>
+<p>The <strong>Done-For-You Plan is $497/month</strong> plus a one-time setup from $497. I build your website, run your Google profile, send your review requests, get missed calls texted back and send you a monthly report. You send me your prices, your towns and a few job photos. That's your part. It's a 90-day initial term, then month-to-month, backed by our launch commitment. Not ready? Your <strong>free Growth Score</strong> shows what needs fixing first.</p>
+<a class="cta" href="{esc(primary_cta)}">See what I do for $497/mo &rarr;</a>
 <a class="cta-secondary" href="{BASE_URL}/growth-score?utm_source=lp&utm_medium=cta&utm_campaign={slug}&trade={esc(svc['trade_param'])}">Or get your free Growth Score first &rarr;</a>
 
 <div class="divider"></div>
 
-<h2>Built by Coach Ty in Tampa Bay</h2>
-<p>I'm Coach Ty. I answer my own phone. &#128241; I built Lola because my dad's pressure-washing business (<a href="https://www.sandbarsoftwash.com" target="_blank" rel="noopener">Sandbar Soft Wash</a>, Holiday, FL) kept losing jobs to bigger competitors who weren't doing better work — just better Google. Lola fixes that for local service businesses across {esc(cname)} and {esc(city["nearby"])}. You answer the phone. I plus a team of AI agents handle the ranking — on Google and on AI search.</p>
+<h2>Who does the work</h2>
+<p>I'm Coach Ty. I answer my own phone. &#128241; The first business I did this for, <a href="https://www.sandbarsoftwash.com" target="_blank" rel="noopener">Sandbar Soft Wash</a> in Holiday, FL, kept losing jobs to bigger competitors who weren't doing better work, just better Google. Now I do it for local service businesses across {esc(cname)} and {esc(city["nearby"])}. I use software and AI behind the scenes to get it done. You never have to log in to it, learn it or run it.</p>
 
 <h2>FAQ</h2>
 {faq_details}
 
-<a class="cta" href="{esc(primary_cta)}" style="margin-top:40px">See plans &mdash; $497/mo &rarr;</a>
+<a class="cta" href="{esc(primary_cta)}" style="margin-top:40px">See what I do for $497/mo &rarr;</a>
 <a class="cta-secondary" href="{BASE_URL}/growth-score?utm_source=lp&utm_medium=cta&utm_campaign={slug}&trade={esc(svc['trade_param'])}">Or get your free Growth Score first &rarr;</a>
 
 {footer_links}
 
 <div class="footer">
 <p>Coach Ty Leads · Tampa Bay</p>
-<p>&copy; 2026 · Built with Lola &#128062;</p>
+<p>&copy; 2026 Coach Ty Leads</p>
 </div>
 </main>
 </body>
@@ -887,11 +887,9 @@ def render_page(svc_slug, svc, city_slug, city):
 
 def render_hub():
     url = f"{BASE_URL}/lp/industries"
-    title = "Local SEO by Industry & City — Tampa Bay & Florida | Coach Ty Leads"
-    desc = ("Done-for-you local SEO for service businesses across Tampa Bay & "
-            "Florida. Pick your trade and city. Rank on Google + ChatGPT. "
-            "The Local Growth System — $497/month plus setup from $497. Backed by "
-            "our launch commitment. Built by Coach Ty.")
+    title = "Done-for-You Local SEO by Trade and City | Coach Ty Leads"
+    desc = ("Pick your trade and city to see what Ty does for you: website, "
+            "Google profile, reviews and lead follow-up, built and run every month.")
 
     # ItemList of every generated page for the CollectionPage schema.
     item_list = []
@@ -929,7 +927,7 @@ def render_hub():
         "areaServed": [{"@type": "State", "name": "Florida"}]
         + [{"@type": "City", "name": c["name"]} for c in CITIES.values()],
         "offers": [
-            {"@type": "Offer", "name": "Local Growth System", "price": MONTHLY_PRICE,
+            {"@type": "Offer", "name": "Done-For-You Plan", "price": MONTHLY_PRICE,
              "priceCurrency": "USD", "availability": "https://schema.org/InStock",
              "url": f"{BASE_URL}/pricing"},
         ],
@@ -952,9 +950,9 @@ def render_hub():
             slug = f"{svc_slug}-seo-{city_slug}"
             tiles += (f'<a class="tile" href="/lp/{slug}">'
                       f'<h3>{esc(svc["name"])} — {esc(city["name"])}</h3>'
-                      f'<p>Rank for high-intent "{esc(svc["noun"])} near me" searches '
-                      f'in {esc(city["name"])} on Google + AI search.</p>'
-                      f'<span class="arrow">See the playbook &rarr;</span></a>')
+                      f'<p>Your website, Google profile and follow-up, run for you '
+                      f'in {esc(city["name"])}.</p>'
+                      f'<span class="arrow">See what I do &rarr;</span></a>')
         sections += (f'<h2>{esc(svc["name"])}</h2>'
                      f'<div class="grid">{tiles}</div>')
 
@@ -1017,19 +1015,19 @@ h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,4vw,2.5rem);line-h
 <body>
 <main class="wrap">
 <p class="eyebrow">Industries &amp; Cities · Coach Ty Leads</p>
-<h1>Local SEO by industry &amp; city. Tampa Bay &amp; Florida.</h1>
-<p class="sub">Done-for-you local SEO for service businesses across Tampa Bay and Florida. Pick your trade and your city. Each page shows exactly what Lola does to get you ranking on Google <em>and</em> AI search (ChatGPT, Perplexity, Gemini, Google AI Overviews). One plan — the Local Growth System at $497/month, with a website built in.</p>
-<a class="cta" href="{esc(cta)}">See plans &mdash; $497/mo &rarr;</a>
+<h1>Done-for-you local SEO, by trade and city.</h1>
+<p class="sub">Pick your trade and your city. Each page shows what I do for a business like yours: build the website, run the Google profile, get the reviews asked for and the missed calls texted back. One plan, $497/month plus a one-time setup from $497, website included.</p>
+<a class="cta" href="{esc(cta)}">See what I do for $497/mo &rarr;</a>
 
 {sections}
 
 <h2>Two ways in</h2>
-<p>Start free with your <strong>60-second Growth Score</strong>. When you're ready, start the <strong>Local Growth System at $497/month</strong> (+ a one-time setup from $497) — the complete build with a website built in, plus visibility, reviews, tracking and follow-up. A 90-day initial term, then month-to-month. Backed by our launch commitment.</p>
-<a class="cta" href="{esc(cta)}">See plans &mdash; $497/mo &rarr;</a>
+<p>Start free with your <strong>Growth Score</strong> and see what needs fixing. Or have me start on the work: the <strong>Done-For-You Plan is $497/month</strong> plus a one-time setup from $497, website included. A 90-day initial term, then month-to-month. Backed by our launch commitment.</p>
+<a class="cta" href="{esc(cta)}">See what I do for $497/mo &rarr;</a>
 
 <div class="coachty">
-<p class="eyebrow">Why Lola</p>
-<p>I'm Coach Ty. I answer my own phone. &#128241; I built Lola because my dad's pressure-washing business (<a href="https://www.sandbarsoftwash.com" target="_blank" rel="noopener">Sandbar Soft Wash</a>, Holiday, FL — 15+ years, Trident Master Certified for pavers) kept losing jobs to bigger competitors with worse work but better Google. Lola fixes that for local service businesses. On every plan we agree the search terms we track in week 1 and back the work with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Built with faith, run with hustle, and yes — there's a dog named Lola. &#128062;</p>
+<p class="eyebrow">Who does the work</p>
+<p>I'm Coach Ty. I answer my own phone. &#128241; The first business I did this for, <a href="https://www.sandbarsoftwash.com" target="_blank" rel="noopener">Sandbar Soft Wash</a> (Holiday, FL, 15+ years, Trident Master Certified for pavers), kept losing jobs to bigger competitors with worse work but better Google. Now I do it for other local service businesses. On every plan we agree the search terms we track in week 1 and back the work with our launch commitment — we finish the agreed foundation or keep working at no extra management charge until it's done. Built with faith, run with hustle, and yes — there's a dog named Lola. &#128062;</p>
 </div>
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;padding:24px 0;border-top:1px solid rgba(255,255,255,0.08)">
@@ -1040,7 +1038,7 @@ h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,4vw,2.5rem);line-h
 
 <div class="foot">
 <p>Coach Ty Leads · Tampa Bay</p>
-<p>&copy; 2026 · Built with Lola &#128062;</p>
+<p>&copy; 2026 Coach Ty Leads</p>
 </div>
 </main>
 </body>

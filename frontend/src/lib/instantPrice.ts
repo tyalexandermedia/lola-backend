@@ -73,34 +73,34 @@ export type IncludedItem = { item: string; detail: string; own: boolean; dfy: bo
  */
 export const WHAT_YOU_GET: ReadonlyArray<{ group: string; rows: ReadonlyArray<IncludedItem> }> = [
   {
-    group: 'Your website',
+    group: 'Your website, built for you',
     rows: [
-      { item: 'A new website for your business', detail: 'Built for your trade, fast on phones, with your logo, photos and reviews.', own: true, dfy: true },
+      { item: 'A new website for your business', detail: 'I build it for your trade, fast on phones, with your logo, photos and reviews.', own: true, dfy: true },
       { item: 'A page for each service and town', detail: 'So people searching in your towns land on a page made for them.', own: true, dfy: true },
     ],
   },
   {
-    group: 'Instant price and booking',
+    group: 'Your prices online',
     rows: [
-      { item: 'Instant price by address', detail: 'Customers type their address and see your price, using your own price rules.', own: true, dfy: true },
-      { item: 'Accept the price and pick a day online', detail: 'So jobs come in booked, not just as questions.', own: true, dfy: true },
+      { item: 'Customers see your price by address', detail: 'They type their address and get a price. I set it up from your own price rules.', own: true, dfy: true },
+      { item: 'They accept it and pick a day', detail: 'So jobs come in booked, not just as questions.', own: true, dfy: true },
     ],
   },
   {
-    group: 'Follow-up that runs itself',
+    group: 'Your leads, followed up',
     rows: [
-      { item: 'Text back in seconds', detail: 'Every new lead gets a text right away, and so does every missed call.', own: true, dfy: true },
-      { item: 'Every lead in one place on your phone', detail: 'A simple pipeline app: new, quoted, booked, paid.', own: true, dfy: true },
-      { item: 'Review request texts', detail: 'After a job, customers get a text asking for a Google review.', own: true, dfy: true },
+      { item: 'Missed calls and new leads answered', detail: 'Missed calls get a text back. New leads get a follow-up by text or email.', own: true, dfy: true },
+      { item: 'Every lead sent to your phone', detail: 'Who they are, where the job is and what they want, so you know who to call.', own: true, dfy: true },
+      { item: 'Your customers asked for reviews', detail: 'After a job, they get a text asking for a Google review.', own: true, dfy: true },
     ],
   },
   {
-    group: 'Run every month',
+    group: 'Run for you every month',
     rows: [
-      { item: 'Your Google profile, kept active', detail: 'Posts, photos and updates so you keep showing up on the map.', own: false, dfy: true },
-      { item: 'New pages and fixes every month', detail: 'More towns and services over time, plus any changes you ask for.', own: false, dfy: true },
+      { item: 'Your Google profile, kept active', detail: 'I handle the posts, photos and updates that help you show up on the map.', own: false, dfy: true },
+      { item: 'Your website, kept current', detail: 'Up to two changes a month. Text me what you need and I do it.', own: false, dfy: true },
       { item: 'Price changes when you ask', detail: 'Text me a new price and I update it.', own: false, dfy: true },
-      { item: 'A monthly report in plain English', detail: 'Leads, booked jobs and reviews, from your own pipeline.', own: false, dfy: true },
+      { item: 'A monthly report in plain English', detail: 'Leads, booked jobs and reviews, so you can check my work.', own: false, dfy: true },
       { item: 'A direct line to me', detail: 'You text Ty, not a support ticket.', own: false, dfy: true },
     ],
   },

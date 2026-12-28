@@ -61,9 +61,9 @@ export const LEGAL_NAME = 'Ty Alexander Media LLC';
 /** Share image. 1200x630, shipped in public/. */
 // ?v=2 (Dec 13): the old card said $397 and a ranking guarantee; the version
 // tag makes Facebook, LinkedIn and iMessage fetch the new one.
-export const OG_IMAGE = `${SITE_ORIGIN}/og.png?v=2`;
+export const OG_IMAGE = `${SITE_ORIGIN}/og.png?v=3`;
 export const OG_IMAGE_ALT =
-  'Coach Ty Leads — done-for-you local SEO and lead systems for Tampa Bay home-service contractors. Start with a free Growth Score.';
+  'Coach Ty Leads: done-for-you websites, local SEO and lead follow-up for Tampa Bay home-service contractors.';
 
 export interface PageMeta {
   /** <= 60 chars. Leads with the demand term, not the brand. */
@@ -94,13 +94,13 @@ export const AI_QA: ReadonlyArray<{ q: string; a: string }> = [
   {
     q: 'How do I get my business found on Google and AI search?',
     a:
-      "We improve your website, Google Business Profile, public business information and review-request process. Rankings and AI recommendations vary by engine, location and competition; no placement is guaranteed. Coach Ty Leads supports Tampa Bay home-service contractors with one done-for-you system — " +
-      `the Local Growth System at ${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}, with a conversion-focused website built in.`,
+      "By having a clear website, an active Google Business Profile, matching business details everywhere, and steady reviews. Coach Ty Leads does that work for Tampa Bay home-service contractors. Rankings and AI recommendations vary by engine, location and competition; no placement is guaranteed. It's one done-for-you service: " +
+      `the Done-For-You Plan at ${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}, website included.`,
   },
   {
     q: 'How much does local SEO cost for a contractor?',
     a:
-      `Coach Ty Leads publishes one flagship plan: the Local Growth System at ${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}. It's the complete done-for-you system — a conversion-focused website built in, Google Business Profile management, a review system, missed-call text-back, automated lead follow-up and call tracking — on a 90-day initial term, then month-to-month. The simple website build is in the setup; complex sites and migrations are quoted separately. Multi-location work is custom, starting at $1,497/month. Start with a free Growth Score.`,
+      `Coach Ty Leads has one plan: the Done-For-You Plan at ${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}. Ty builds your website, runs your Google Business Profile, sends your review requests, gets missed calls texted back, follows up new leads and counts your calls. It runs on a 90-day initial term, then month-to-month. The simple website build is in the setup; complex sites and migrations are quoted separately. Multi-location work is custom, starting at $1,497/month. Start with a free Growth Score.`,
   },
   {
     q: 'How long does local SEO take to work?',
@@ -124,6 +124,14 @@ export const AI_QA: ReadonlyArray<{ q: string; a: string }> = [
  */
 export const BRAND_QA: ReadonlyArray<{ q: string; a: string }> = [
   {
+    q: 'Is this software I have to run?',
+    a: "No. You're hiring me to do the work. I build your website, put your prices online, run your Google profile every month, and set up the missed-call texts, follow-up and review requests. I use software and AI to get it done, but you don't set it up, learn it or manage it. If you'd rather run it yourself once it's built, there's an option for that too.",
+  },
+  {
+    q: 'What do I have to do?',
+    a: "Send me your services and prices, the towns you want, your logo and a few job photos, and give me access to your Google profile. Look over the site before it goes live. After that: do the jobs, answer the phone when you can, and text me when something changes.",
+  },
+  {
     q: 'What kinds of businesses does Coach Ty Leads work with?',
     a: 'Local service businesses of all kinds — pressure washing, plumbing, HVAC, roofing, pool care, cleaning, and other local trades. If your next customer is searching Google or asking ChatGPT for a business near them, Coach Ty Leads helps them find you.',
   },
@@ -141,7 +149,7 @@ export const BRAND_QA: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: 'Why does it cost so much less than a $5,000/month agency?',
-    a: `Because you're not paying for an office, an account manager, or a sales team — Ty does the work himself. The Local Growth System is ${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}, with a website built in. A $5,000/month agency retainer is $60,000 in year one, usually on a 12-month contract. Compare each provider’s written scope; these are fee examples, not equivalent-service claims.`,
+    a: `Because you're not paying for an office, an account manager, or a sales team — Ty does the work himself. The Done-For-You Plan is ${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}, website included. A $5,000/month agency retainer is $60,000 in year one, usually on a 12-month contract. Compare each provider’s written scope; these are fee examples, not equivalent-service claims.`,
   },
   {
     q: 'Who is behind Coach Ty Leads?',
@@ -160,9 +168,10 @@ const pick = (src: ReadonlyArray<{ q: string; a: string }>, qs: string[]) =>
     return hit;
   });
 
-/** Homepage (one-offer funnel, Dec 10): only the four a buyer asks right
- *  before booking. The price itself is on the page, so no cost question. */
+/** Homepage (one-offer funnel, Dec 10): only what a buyer asks right
+ *  before booking. Dec 28: opens with "is this software?" and "what do I do?". The price itself is on the page, so no cost question. */
 export const HOME_QA = [
+  ...pick(BRAND_QA, ['Is this software I have to run?', 'What do I have to do?']),
   ...pick(AI_QA, ['How long does local SEO take to work?']),
   ...pick(BRAND_QA, [
     'What kinds of businesses does Coach Ty Leads work with?',
@@ -188,17 +197,18 @@ export const SCORE_QA = pick(AI_QA, [
  * array, no drift.
  */
 export const PRICING_QA: ReadonlyArray<{ q: string; a: string }> = [
+  ...pick(BRAND_QA, ['Is this software I have to run?', 'What do I have to do?']),
   {
     q: 'What’s included in local SEO with Coach Ty Leads?',
-    a: `The Local Growth System (${PLAN_GROWTH.monthly}/month) is one complete done-for-you system: a conversion-focused website built in and kept current, Google Business Profile managed every month, a review-request system, missed-call text-back, automated text-and-email follow-up, a quote/estimate path, and call, form and UTM tracking on a monthly Lola dashboard — with a direct line to Ty (replies within 1 business day) and a monthly strategy call.`,
+    a: `The Done-For-You Plan (${PLAN_GROWTH.monthly}/month) covers all of it. Ty builds your website and keeps it current, puts your prices online, runs your Google Business Profile every month, sends your review requests, gets missed calls texted back, follows up new leads by text and email, counts your calls and forms, and sends a monthly report in plain English. You get a direct line to Ty (replies within 1 business day) and a monthly strategy call.`,
   },
   {
     q: 'Why is there a one-time setup fee?',
-    a: `The one-time setup (from ${PLAN_GROWTH.oneTime.amount}) covers the up-front build — the conversion-focused website, your Google Business Profile, and the tracking and review systems — before monthly management starts, so month one isn't spent billing you for setup. The simple build is included; a complex website or a migration is quoted separately, which is why setup starts "from" ${PLAN_GROWTH.oneTime.amount}.`,
+    a: `The one-time setup (from ${PLAN_GROWTH.oneTime.amount}) covers the work up front: building your website, setting up your Google Business Profile, and getting the review requests, missed-call texts and call counting running, before the monthly work starts, so month one isn't spent billing you for setup. The simple build is included; a complex website or a migration is quoted separately, which is why setup starts "from" ${PLAN_GROWTH.oneTime.amount}.`,
   },
   {
     q: 'Is a new website included?',
-    a: `Yes. A conversion-focused website — built or rebuilt — is part of the Local Growth System (${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}), then it's hosted and kept current with up to two edits a month. The simple build is included in setup; a complex website or a migration is quoted separately. Already have a strong site? We manage and optimize it instead — same system, same price.`,
+    a: `Yes. Ty builds or rebuilds your website as part of the Done-For-You Plan (${PLAN_GROWTH.monthly}/month plus a one-time setup from ${PLAN_GROWTH.oneTime.amount}), then hosts it and keeps it current with up to two edits a month. The simple build is included in setup; a complex website or a migration is quoted separately. Already have a strong site? Ty works on that one instead. Same work around it, same price.`,
   },
   {
     q: 'How long does it take to see results?',
@@ -239,16 +249,16 @@ export const PRICING_QA: ReadonlyArray<{ q: string; a: string }> = [
  */
 export const PAGE_META: Record<string, PageMeta> = {
   '/': {
-    title: 'Tampa Bay Contractor SEO + Lead Systems | Coach Ty Leads',
+    title: 'Tampa Bay Contractor SEO, Done for You | Coach Ty Leads',
     description:
-      'Instant-quote websites and local SEO for Tampa Bay contractors. Customers price the job online and every lead gets a text back. Book a free call with Ty.',
+      'Ty builds your website, puts your prices online, runs your Google profile and follows up your leads. Done for you, for Tampa Bay contractors.',
     path: '/',
     faq: HOME_QA,
   },
   '/pricing': {
     title: 'Local SEO Pricing for Contractors | Coach Ty Leads',
     description:
-      'Compare local SEO, Google Business Profile, website and lead-follow-up plans for home-service contractors. Start with a free Growth Score.',
+      'One plan, done for you: website, Google Business Profile, reviews and lead follow-up for home-service contractors. $497/month plus setup from $497.',
     path: '/pricing',
     breadcrumb: [{ name: 'Pricing', path: '/pricing' }],
     faq: PRICING_QA,
@@ -262,9 +272,9 @@ export const PAGE_META: Record<string, PageMeta> = {
     faq: SCORE_QA,
   },
   '/work': {
-    title: 'Local Business Websites We Built & Rank',
+    title: 'Contractor Websites Built & Run by Coach Ty',
     description:
-      'Real websites we designed and ranked for Tampa Bay home-service contractors. Scroll the live sites, then start with a free Growth Score.',
+      'Real websites Coach Ty built and runs for Tampa Bay home-service contractors. Scroll through the live work, then see what he would do for yours.',
     path: '/work',
     breadcrumb: [{ name: 'Our Work', path: '/work' }],
   },
@@ -278,7 +288,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   '/apply': {
     title: 'Start Done-for-You Local SEO — Tampa Bay',
     description:
-      'Tell Coach Ty about your business and he takes it from there — done-for-you local SEO and lead systems for Tampa Bay home-service contractors.',
+      'Tell Coach Ty about your business and he takes it from there: website, Google profile and lead follow-up, done for you, for Tampa Bay contractors.',
     path: '/apply',
     breadcrumb: [{ name: 'Get Started', path: '/apply' }],
   },
@@ -290,23 +300,23 @@ export const PAGE_META: Record<string, PageMeta> = {
     breadcrumb: [{ name: 'Book a call', path: '/book' }],
   },
   '/price': {
-    title: 'Instant Price for Your Contractor Website | Coach Ty Leads',
+    title: 'What Done-for-You Marketing Costs | Coach Ty Leads',
     description:
-      'Answer five quick questions and see your own price for an instant-quote website and lead follow-up. Own it or have Ty run it. No call needed.',
+      'Answer five quick questions and see your price to have Ty build your website, run your Google profile and follow up your leads. No call needed.',
     path: '/price',
     breadcrumb: [{ name: 'Instant price', path: '/price' }],
   },
   '/start': {
     title: 'Start Local SEO for Contractors — Tampa Bay',
     description:
-      'Start done-for-you local SEO for your Tampa Bay home-service business. Choose the plan that fits, or start free with a Growth Score. No long contract.',
+      'Start done-for-you local SEO for your Tampa Bay home-service business. Ty builds it and runs it. No long contract.',
     path: '/start',
     breadcrumb: [{ name: 'Start', path: '/start' }],
   },
   '/case-studies/sandbar': {
     title: 'Sandbar Soft Wash — Local SEO Case Study',
     description:
-      'How the Lola Local Growth System rebuilt local visibility for a Holiday, FL pressure-washing business, tracked in the open on a live public dashboard.',
+      'What Coach Ty did for a Holiday, FL soft-wash business: new site, prices online, Google profile and follow-up. 20 paid jobs, $15,109 since Sep 29.',
     path: '/case-studies/sandbar',
     breadcrumb: [
       { name: 'Case Studies', path: '/case-studies' },
@@ -316,12 +326,12 @@ export const PAGE_META: Record<string, PageMeta> = {
   '/case-studies': {
     title: 'Local SEO Case Studies — Tampa Bay Contractors',
     description:
-      'How Coach Ty Leads rebuilt local visibility for Tampa Bay service businesses, tracked in the open on live public dashboards, not in a sales deck.',
+      'What Coach Ty Leads did for a Tampa Bay service business, and the paid jobs that followed, counted in the client’s own records.',
     path: '/case-studies',
     breadcrumb: [{ name: 'Case Studies', path: '/case-studies' }],
   },
   '/vs': {
-    title: 'Coach Ty Leads vs Agencies & Tools — Compared',
+    title: 'Coach Ty Leads vs Agencies & Software — Compared',
     description:
       'Honest comparisons against LocalIQ, BrightLocal, Scorpion, Podium, Yext, Hibu and Local Service Ads — real pricing, and where each one wins.',
     path: '/vs',
@@ -332,12 +342,12 @@ export const PAGE_META: Record<string, PageMeta> = {
 /** The /vs/<slug> pages, generated so every competitor gets its own metadata. */
 const VS: ReadonlyArray<[slug: string, name: string, hook: string]> = [
   ['localiq', 'LocalIQ', 'quote-only pricing vs published pricing from $497/mo'],
-  ['brightlocal', 'BrightLocal', 'a DIY toolset you run yourself vs done-for-you local SEO'],
+  ['brightlocal', 'BrightLocal', 'software you run yourself vs having the work done for you'],
   ['scorpion', 'Scorpion', 'a $3K+/month agency vs published pricing from $497/mo'],
-  ['podium', 'Podium', 'review and messaging software vs done-for-you local SEO'],
-  ['yext', 'Yext', 'listings sync you rent vs local SEO and AI visibility you own'],
+  ['podium', 'Podium', 'messaging software you run vs having the work done for you'],
+  ['yext', 'Yext', 'listings software you rent vs having the work done for you'],
   ['hibu', 'Hibu', 'a bundled ad contract vs published pricing from $497/mo'],
-  ['local-service-ads', 'Local Service Ads', 'paid leads per call vs organic and AI visibility you keep'],
+  ['local-service-ads', 'Local Service Ads', 'paying per lead vs a site, profile and reviews you keep'],
 ];
 
 for (const [slug, name, hook] of VS) {
@@ -400,7 +410,7 @@ export function organizationSchema() {
     logo: `${SITE_ORIGIN}/og.png`,
     image: `${SITE_ORIGIN}/og.png`,
     description:
-      'Instant-quote websites, local SEO, Google Business Profile care and lead text-back for home-service contractors in Tampa Bay, Florida.',
+      'Done-for-you websites with prices online, local SEO, Google Business Profile care and lead follow-up for home-service contractors in Tampa Bay, Florida.',
     telephone: FOUNDER.phone,
     email: FOUNDER.email,
     priceRange: PRICE_RANGE,
@@ -482,7 +492,7 @@ export function serviceSchema() {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${SITE_ORIGIN}/#service`,
-    name: 'Instant-quote website, local SEO and lead follow-up for contractors',
+    name: 'Done-for-you website, local SEO and lead follow-up for contractors',
     serviceType: 'Local SEO and contractor websites',
     provider: { '@id': ORG_ID },
     areaServed: AREA_SERVED,

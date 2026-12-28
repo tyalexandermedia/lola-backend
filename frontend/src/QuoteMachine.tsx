@@ -94,7 +94,7 @@ export default function QuoteMachine() {
             <span className="h-2.5 w-2.5 rounded-full bg-[#3A3F4B]" />
           </span>
           <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#8B93A3]">
-            Live demo · your future site
+            What your customers see · demo
           </span>
           <span className="w-[42px]" aria-hidden />
         </div>
@@ -190,7 +190,7 @@ export default function QuoteMachine() {
               {/* the follow-up text */}
               {step >= 2 && (
                 <div className="demo-in">
-                  <p className="text-[11px] uppercase tracking-[0.1em] text-[#8B93A3]">Text to your customer, seconds later</p>
+                  <p className="text-[11px] uppercase tracking-[0.1em] text-[#8B93A3]">The follow-up I set up for you</p>
                   <div className="mt-1.5 max-w-[92%] rounded-2xl rounded-bl-sm bg-[#2B3140] px-3.5 py-2.5 text-[13.5px] leading-[1.45] text-[#EEF0F4]">
                     Hi, it&apos;s [Your Company]. Your price for {street} is saved. Want me to hold Thursday morning for you?
                   </div>
@@ -202,7 +202,7 @@ export default function QuoteMachine() {
                 <div className="demo-in flex items-center gap-3 rounded-xl border border-[#22C55E]/40 bg-[#22C55E]/10 px-3.5 py-3">
                   <span aria-hidden className="text-[18px]">📲</span>
                   <p className="text-[13.5px] leading-[1.4] text-[#E8EBF1]">
-                    <span className="font-semibold text-[#FFFFFF]">New lead on your phone.</span> Name, address, job and price, already in your CRM.
+                    <span className="font-semibold text-[#FFFFFF]">New lead on your phone.</span> Name, address, job and price. You just call them.
                   </p>
                 </div>
               )}
@@ -217,7 +217,7 @@ export default function QuoteMachine() {
                     onClick={() => { try { track('home_cta_click', { location: 'quote_machine', cta: 'price', trade: trade.key }); } catch { /* noop */ } }}
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#F4D47C] px-4 text-[13px] font-bold uppercase tracking-[0.04em] text-[#1A1404]"
                   >
-                    I want this <span aria-hidden>→</span>
+                    Set this up for me <span aria-hidden>→</span>
                   </a>
                 </div>
               )}

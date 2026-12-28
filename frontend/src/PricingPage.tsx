@@ -6,7 +6,7 @@
  * The model (2026-10-30): a FREE Growth Score diagnostic is the primary
  * conversion, then ONE flagship plan and a custom Expansion route:
  *   • Free Growth Score — $0 (diagnostic, primary CTA)
- *   • Local Growth System — $497/mo + a one-time setup from $497 (website built in)
+ *   • Done-For-You Plan — $497/mo + a one-time setup from $497 (website built in)
  *   • Expansion — custom, from $1,497/mo (multi-location / multi-territory)
  *
  * This replaced the $397/$797 two-plan page (Local Visibility + Local Growth
@@ -88,11 +88,11 @@ function PricingHero() {
         className="mx-auto mt-4 max-w-[860px] text-balance font-display font-bold leading-[1.04] tracking-[-0.02em] text-ink"
         style={{ fontSize: 'clamp(2.1rem, 5vw, 3.6rem)' }}
       >
-        Local growth pricing built around calls — not marketing clutter.
+        One price. I do the work.
       </h1>
       <p className="mx-auto mt-5 max-w-[640px] text-[16px] leading-[1.6] text-ink-2 sm:text-[17px]">
-        Start with your free Growth Score. When you&rsquo;re ready, choose the level of
-        visibility, follow-up and website support your business actually needs.
+        You&rsquo;re not buying software. You&rsquo;re hiring Ty to build your website, run your
+        Google profile and get your leads followed up, every month, while you do the jobs.
       </p>
 
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -107,7 +107,7 @@ function PricingHero() {
           href="#plans"
           className="inline-flex min-h-[56px] w-full max-w-[340px] items-center justify-center rounded-xl border border-ink/15 px-7 py-3 text-[15px] font-semibold text-ink transition hover:border-gold/60 hover:text-gold sm:w-auto"
         >
-          Compare plans
+          See the plan
         </a>
       </div>
 
@@ -165,10 +165,10 @@ function OneOffer() {
   return (
     <section id="plans" className="mt-16 scroll-mt-20 sm:mt-24">
       <div className="text-center">
-        <h2 className="font-display text-[28px] font-bold text-ink sm:text-[36px]">One plan. Everything built in.</h2>
+        <h2 className="font-display text-[28px] font-bold text-ink sm:text-[36px]">One plan. All of it done for you.</h2>
         <p className="mx-auto mt-3 max-w-[560px] text-[15px] leading-[1.6] text-ink-3">
-          No tiers to decode. One done-for-you system — website included — plus a one-time
-          setup from $497. 90 days, then month to month. No long contract.
+          No tiers to decode, and nothing to set up yourself. Ty does all of it, website included, for one
+          monthly price plus a one-time setup from $497. 90 days, then month to month. No long contract.
         </p>
       </div>
 
@@ -263,10 +263,10 @@ function DeliverablesTable() {
   return (
     <section className="mt-16 sm:mt-24">
       <h2 className="text-center font-display text-[26px] font-bold text-ink sm:text-[32px]">
-        Everything that&rsquo;s included
+        Everything Ty does for you
       </h2>
       <p className="mx-auto mt-3 max-w-[560px] text-center text-[15px] leading-[1.6] text-ink-3">
-        The full list — nothing hidden behind a drop-down or an upsell.
+        The full list. Nothing hidden behind a drop-down or an upsell.
       </p>
 
       <ul className="mx-auto mt-8 grid max-w-[820px] gap-x-8 gap-y-3 sm:grid-cols-2">
@@ -288,12 +288,11 @@ function SandbarProof() {
       <div className="mx-auto max-w-[780px] rounded-2xl border border-ink/12 bg-surface p-6 text-left shadow-lift sm:p-8">
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">Where this was proven</p>
         <h2 className="mt-3 font-display text-[24px] font-bold leading-[1.15] text-ink sm:text-[30px]">
-          Sandbar Soft Wash — the original testing ground
+          Sandbar Soft Wash, the first business Ty did this for
         </h2>
         <p className="mt-4 text-[15px] leading-[1.65] text-ink-2">
-          Sandbar Soft Wash is the original testing ground for
-          the Lola Local Growth System. It&rsquo;s where the plan you&rsquo;re looking at was built and
-          run before it was offered to anyone else. Since Sep 29, Sandbar has booked 20 paid
+          Ty built the site, put the prices online, set up the follow-up and runs it. The plan
+          you&rsquo;re looking at is that same work, proven there before it was offered to anyone else. Since Sep 29, Sandbar has booked 20 paid
           jobs worth $15,109, counted in its own CRM.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -358,7 +357,7 @@ function BreakEven() {
 
         <div className="mt-6">
           <div className="rounded-xl bg-navy p-5">
-            <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-on-navy-2">Local Growth System · {PLAN_GROWTH.monthly}/mo</p>
+            <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-on-navy-2">Done-For-You Plan · {PLAN_GROWTH.monthly}/mo</p>
             <p className="mt-1.5 text-[22px] font-bold text-on-navy">
               {valid ? <>≈ {label(jobs)}<span className="text-[14px] font-semibold text-on-navy-2"> / month to cover it</span></> : <span className="text-on-navy-2">—</span>}
             </p>
@@ -396,7 +395,7 @@ function ServiceModel() {
       <div className="mx-auto max-w-[820px] rounded-2xl border border-gold/25 bg-surface p-6 text-left shadow-lift sm:p-8">
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">{SERVICE_MODEL.title}</p>
         <h2 className="mt-3 font-display text-[24px] font-bold leading-[1.2] text-ink sm:text-[30px]">
-          A direct line to Ty — with structure behind it
+          A direct line to Ty, the person doing the work
         </h2>
         <p className="mt-4 text-[15px] leading-[1.65] text-ink-2">{SERVICE_MODEL.intro}</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -451,7 +450,7 @@ function Commitment() {
         </p>
         <p className="mt-5 text-[13.5px] leading-[1.6] text-on-navy-2">{COMMITMENT.qualification}</p>
         <p className="mt-6 text-[12px] font-bold uppercase tracking-[0.2em] text-gold-bright">
-          Lola watches. Ty does the work.
+          You do the jobs. Ty does this.
         </p>
       </div>
     </section>
@@ -486,8 +485,8 @@ function FinalCta() {
         Start free. See where your leads are leaking.
       </h2>
       <p className="mx-auto mt-4 max-w-[520px] text-[15px] leading-[1.6] text-ink-2">
-        Run your Growth Score first — 60 seconds, no card, no call. When you&rsquo;re ready,
-        pick the plan that fits.
+        Get your Growth Score first: about a minute, no card, no call. When you&rsquo;re ready,
+        Ty takes it from there.
       </p>
       <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <a
@@ -501,7 +500,7 @@ function FinalCta() {
           href="#plans"
           className="inline-flex min-h-[56px] w-full max-w-[340px] items-center justify-center rounded-xl border border-ink/15 px-8 py-3 text-[15px] font-semibold text-ink transition hover:border-gold/60 hover:text-gold sm:w-auto"
         >
-          Compare plans
+          See the plan
         </a>
       </div>
       <p className="mt-5 text-[14px] text-ink-2">
@@ -511,7 +510,7 @@ function FinalCta() {
       <p className="mt-3 text-[13px] text-ink-3">
         Prefer to ask first?{' '}
         <a
-          href={startSmsHref(`Hi ${FOUNDER.knownAs} — I have a question about the plans.`)}
+          href={startSmsHref(`Hi ${FOUNDER.knownAs} — I have a question about the plan.`)}
           className="font-semibold text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold"
         >
           Text {FOUNDER.knownAs} at {FOUNDER.phoneDisplay}

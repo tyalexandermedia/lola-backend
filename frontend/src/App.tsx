@@ -361,8 +361,8 @@ function SiteFooter({ route }: { route: Route }) {
             </span>
           </a>
           <p className="mt-2 max-w-[260px] text-[12px] leading-[1.55] text-ink-3">
-            Local SEO, websites and lead follow-up for Tampa Bay home-service
-            contractors.
+            Websites, Google and lead follow-up, done for you, for Tampa Bay
+            home-service contractors.
           </p>
           {/* #5A5F68 on #0A0A0B is 3.08:1 — below the 4.5:1 AA minimum for
               11px text. #8A8F98 is 6.09:1. Breaks are unconditional: hiding
@@ -381,7 +381,7 @@ function SiteFooter({ route }: { route: Route }) {
         <FooterCol title="Get found">
           <FooterLink href="/growth-score">Free Growth Score</FooterLink>
           <FooterLink href="/pricing">Pricing — $497/mo</FooterLink>
-          <FooterLink href="/work">See sites we've built</FooterLink>
+          <FooterLink href="/work">See our work</FooterLink>
           <FooterLink href="/case-studies">Case studies</FooterLink>
           <FooterLink href="/#sandbar-results">Sandbar results: 20 jobs, $15,109</FooterLink>
         </FooterCol>
@@ -395,9 +395,9 @@ function SiteFooter({ route }: { route: Route }) {
         </FooterCol>
 
         <FooterCol title="Trust">
-          <FooterLink href="/methodology">Scoring methodology</FooterLink>
+          <FooterLink href="/methodology">How the score works</FooterLink>
           <FooterLink href="/lp/industries">Industries we serve</FooterLink>
-          <FooterLink href="/apply">Apply for a slot</FooterLink>
+          <FooterLink href="/apply">Get started</FooterLink>
           {/* Moved here from the founder letter's sign-off. Honest by default:
               it claims a verified listing only when VITE_GBP_URL points at a
               real one; otherwise it is a Maps search, labelled as such. */}
@@ -523,7 +523,7 @@ function MobileStickyCTA({ route }: { route: Route }) {
           onClick={() => { try { track('sticky_cta_click', { cta: 'price' }); } catch { /* noop */ } }}
           className="flex h-12 flex-1 items-center justify-center rounded-md bg-gradient-to-r from-gold via-gold-bright to-gold px-3 text-[12px] font-bold uppercase tracking-[0.06em] text-on-gold shadow-glow transition-transform duration-150 ease-press active:scale-[0.97]"
         >
-          Get my instant price →
+          Get my price →
         </a>
         ) : (<>
         <a
@@ -643,13 +643,13 @@ function Header({ bare = false, funnel = false }: { bare?: boolean; funnel?: boo
 function NotFound() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center py-32 text-center">
-      <h2 className="text-2xl font-semibold text-ink">No trail here.</h2>
-      <p className="mt-3 max-w-md text-base text-ink-3">Lola couldn't find a page at this URL.</p>
+      <h2 className="text-2xl font-semibold text-ink">That page isn&apos;t here.</h2>
+      <p className="mt-3 max-w-md text-base text-ink-3">The link may be old. Start from the homepage.</p>
       <a
         href="/"
         className="mt-8 inline-flex h-14 items-center justify-center rounded-[12px] bg-gradient-to-br from-gold-hi via-gold-deep to-gold-deep px-8 text-[16px] font-bold text-slate-950 shadow-[0_18px_40px_rgba(255,193,7,0.22)] transition-all duration-200 hover:shadow-[0_22px_44px_rgba(255,193,7,0.32)] active:scale-[0.99] focus:outline-none focus:ring-4 focus:ring-gold-hi/25"
       >
-        Back to the Growth Score
+        Back to the homepage
       </a>
     </main>
   );

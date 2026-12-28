@@ -27,7 +27,7 @@ export default function SharedReport({ auditId }: { auditId: string }) {
     title: audit ? `Growth Score — ${audit.business_name}` : 'Growth Score report',
     description: audit
       ? `Google and AI search visibility report for ${audit.business_name}.`
-      : 'A Lola Growth Score report.',
+      : 'A Growth Score from Coach Ty Leads.',
     robots: 'noindex',
   });
 
@@ -66,7 +66,7 @@ export default function SharedReport({ auditId }: { auditId: string }) {
           <span className="h-3 w-3 animate-sniff rounded-full bg-gold-hi" style={{ animationDelay: '180ms' }} />
           <span className="h-3 w-3 animate-sniff rounded-full bg-gold-hi" style={{ animationDelay: '360ms' }} />
         </div>
-        <p className="mt-6 text-sm text-slate-400">Fetching this audit…</p>
+        <p className="mt-6 text-sm text-slate-400">Opening your Growth Score…</p>
       </main>
     );
   }
@@ -74,7 +74,7 @@ export default function SharedReport({ auditId }: { auditId: string }) {
   if (error || !audit) {
     return (
       <main className="flex flex-1 flex-col items-center justify-center text-center">
-        <h2 className="text-2xl font-semibold text-white">Lola lost the scent.</h2>
+        <h2 className="text-2xl font-semibold text-white">That page didn&apos;t load.</h2>
         <p className="mt-3 max-w-md text-base text-slate-400">{error ?? 'Growth Score not available.'}</p>
         <a
           href="/"
@@ -106,7 +106,7 @@ export default function SharedReport({ auditId }: { auditId: string }) {
       audit={audit}
       cta={
         justScored
-          ? { label: 'Fix this for me — see the plans', href: '/pricing' }
+          ? { label: 'Fix this for me: see the plan', href: '/pricing' }
           : { label: 'Run your own Growth Score', href: '/growth-score' }
       }
     />

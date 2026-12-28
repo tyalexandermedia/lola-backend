@@ -181,10 +181,9 @@ export default function GrowthScore() {
     const blocks = [
       {
         '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'LOLA OS Growth Score',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web',
+        '@type': 'Service',
+        name: 'Free Growth Score',
+        serviceType: 'Website and Google listing check for contractors',
         url: `${SITE_ORIGIN}/growth-score`,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         provider: { '@id': `${SITE_ORIGIN}/#business` },
@@ -192,12 +191,12 @@ export default function GrowthScore() {
       {
         '@context': 'https://schema.org',
         '@type': 'HowTo',
-        name: 'How the LOLA Growth Score works',
+        name: 'How the free Growth Score works',
         description: 'Complete a one-minute form for an on-screen snapshot of available website and business checks, plus recommended fixes.',
         totalTime: 'PT1M',
         step: [
           { '@type': 'HowToStep', name: 'Enter your business', text: 'Business name, city, website, and a phone or email. No account required.' },
-          { '@type': 'HowToStep', name: 'Lola scores you', text: 'We check business profile match, reviews, mobile speed, SEO basics, accessibility, local contact information and site safety.' },
+          { '@type': 'HowToStep', name: 'We check your business', text: 'We check business profile match, reviews, mobile speed, SEO basics, accessibility, local contact information and site safety.' },
           { '@type': 'HowToStep', name: 'See what to fix first', text: 'Your report shows available checks, unavailable signals and recommended fixes. It is not a search ranking or AI recommendation measurement.' },
           { '@type': 'HowToStep', name: 'Get your results', text: 'Your report opens on screen after successful checks.' },
         ],
@@ -400,7 +399,7 @@ export default function GrowthScore() {
   if (phase === 'error') {
     return (
       <main className="flex flex-1 flex-col items-center justify-center py-20 text-center">
-        <h2 className="text-[26px] font-bold text-ink">Lola lost the scent.</h2>
+        <h2 className="text-[26px] font-bold text-ink">That check didn&apos;t finish.</h2>
         <p className="mt-3 max-w-md text-[15px] text-ink-3">{apiError}</p>
         <p className="mt-3 max-w-md text-[15px] text-ink-2">
           {leadSaved
@@ -442,7 +441,7 @@ export default function GrowthScore() {
         />
 
         <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">
-          Free Tool · One-Minute Form · No Account Needed
+          Free check · About a minute · No account
         </p>
 
         {/* The pitch earns the first answer; after that it's just furniture
@@ -461,7 +460,7 @@ export default function GrowthScore() {
 
         {step === 0 && (
           <p className="mt-6 max-w-[680px] text-[16px] leading-[1.55] text-ink-2 sm:text-[18px]">
-            Check your website and public business information, then see recommended fixes. Missing signals are labeled. This does not measure missed calls, response times or actual revenue.
+            Answer five quick questions and see what needs fixing on your website and Google listing. If you want it fixed, I do the work. Anything I can&apos;t check is labeled, and this doesn&apos;t measure missed calls, response times or revenue.
           </p>
         )}
 
@@ -671,10 +670,10 @@ export default function GrowthScore() {
           className="mt-3 font-bold leading-[1.1] tracking-[-0.02em] text-ink"
           style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)' }}
         >
-          Seven checks. Available evidence. A clear next step.
+          Seven checks. Then a clear list of what to fix.
         </h2>
         <p className="mt-4 max-w-[680px] text-[15px] leading-[1.6] text-ink-2 sm:text-[16px]">
-          Your Growth Score combines available checks into a 0–100 snapshot. With too little data, the result is incomplete. Recommendations help you choose what to investigate first.
+          Your Growth Score combines available checks into a 0–100 snapshot. With too little data, the result is incomplete. You see what to fix first, and I can do the fixing.
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -707,11 +706,11 @@ export default function GrowthScore() {
           className="mt-3 font-bold leading-[1.1] tracking-[-0.02em] text-ink"
           style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)' }}
         >
-          See it, then fix it — yourself or with us.
+          See what&apos;s wrong. I&apos;ll fix it.
         </h2>
         <p className="mt-4 max-w-[680px] text-[15px] leading-[1.6] text-ink-2 sm:text-[16px]">
-          Your score shows exactly where you&apos;re losing calls. From there you pick one: do it
-          yourself, or have us build it and rank it.
+          Your score shows where to start. If you want it handled, I build the website, run your
+          Google profile and get your leads followed up.
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -730,7 +729,7 @@ export default function GrowthScore() {
               <p className="mt-3 text-[13px] leading-[1.5] text-ink-2">
                 {false
                   ? 'Your full Growth Score plus a simple 5-step fix-it checklist. Fix it on your own time.'
-                  : 'We build the site and get you found on Google and in AI answers. Backed by our launch commitment.'}
+                  : 'I build the site, run your Google profile and handle the follow-up, every month. Backed by our launch commitment.'}
               </p>
             </div>
           ))}
@@ -740,12 +739,12 @@ export default function GrowthScore() {
       {/* ── CTA ───────────────────────────────────────────────────── */}
       <section className="mt-16 rounded-2xl border border-gold/25 bg-white/[0.02] p-6 sm:mt-20 sm:p-8">
         <h2 className="text-[22px] font-bold leading-[1.15] text-ink sm:text-[28px]">
-          Get your report first. Choose your next step.
+          Get your score first. Then decide if you want me to fix it.
         </h2>
         <p className="mt-3 text-[15px] leading-[1.6] text-ink-2 sm:text-[16px]">
-          Complete the free form above to open your report when checks succeed. Or skip the
-          wait and start the complete system — <span className="font-semibold text-ink">{PLAN.price}{PLAN.period}</span>{' '}
-          with your website built in. Backed by {GUARANTEE.title}: {GUARANTEE.short.toLowerCase()}{' '}
+          Use the free form above to get your score. Or skip it and have me start on the
+          work: <span className="font-semibold text-ink">{PLAN.price}{PLAN.period}</span>{' '}
+          with your website included. Backed by {GUARANTEE.title}: {GUARANTEE.short.toLowerCase()}{' '}
           <a href="/#founder" className="text-gold underline underline-offset-2 decoration-gold/50 hover:decoration-gold">
             Who&apos;s behind it →
           </a>

@@ -124,13 +124,13 @@ function Hero() {
             </div>
 
             <h1 className="mt-5 text-balance font-display text-[36px] font-bold leading-[1.0] tracking-[-0.035em] text-[#FFFFFF] sm:text-[56px] lg:text-[64px]">
-              Price the job before they call{' '}
-              <span className="text-[#F4D47C]">your competitor.</span>
+              You do the jobs. I run the{' '}
+              <span className="text-[#F4D47C]">marketing that books them.</span>
             </h1>
 
             <p className="mt-5 max-w-[540px] text-[16.5px] leading-[1.55] text-[#C9CED8] sm:text-[18.5px]">
-              I build your instant-quote website, run your Google profile and text every lead back in seconds.{' '}
-              <span className="font-semibold text-[#FFFFFF]">You show up and do the work.</span>
+              I build your website, put your prices online, run your Google profile and make sure missed calls get a text back.{' '}
+              <span className="font-semibold text-[#FFFFFF]">Nothing for you to set up, learn or manage.</span>
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
@@ -140,7 +140,7 @@ function Hero() {
                 onClick={cta('hero', 'price')}
                 className={`${GOLD_CTA} w-full whitespace-nowrap px-7 py-3 sm:w-auto`}
               >
-                Get my instant price
+                Get my price
                 <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
               </a>
               <a
@@ -214,10 +214,10 @@ function ProofSection() {
           </blockquote>
           <p className="mt-8 max-w-[520px] text-[17px] leading-[1.65] text-ink-2">
             Sandbar is a soft-wash business in Holiday, FL, and the first one I built this for. Customers price the job on the site,
-            pick a day and prepay. That's the system behind the numbers above.
+            pick a day and prepay. I built it and I run it. That's the work behind the numbers above.
           </p>
           <a href="/case-studies/sandbar" onClick={cta('proof', 'case_study')} className={`${LINK} mt-6 inline-block text-[15px]`}>
-            How Sandbar's site works
+            What I did for Sandbar
           </a>
         </div>
 
@@ -271,12 +271,12 @@ function OfferSection() {
       />
 
       <div className="relative mx-auto w-full max-w-[960px] px-4 sm:px-6">
-        <p className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#F4D47C]">What you get</p>
+        <p className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#F4D47C]">What I do for you</p>
         <h2 className="mt-3 text-balance font-display text-[32px] font-bold leading-[1.05] tracking-[-0.03em] text-[#FFFFFF] sm:text-[46px]">
-          One offer: <span className="text-[#F4D47C]">the same system Sandbar runs.</span>
+          One offer: <span className="text-[#F4D47C]">the same work I do for Sandbar.</span>
         </h2>
         <p className="mt-4 max-w-[560px] text-[16.5px] leading-[1.6] text-[#C9CED8] sm:text-[18px]">
-          I build it for your business, then I run it every month. You get a direct line to me.
+          I build it, then I run it every month. No software for you to learn. When something needs to change, you text me and I do it.
         </p>
 
         <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
@@ -343,7 +343,7 @@ function OfferSection() {
                 onClick={cta('offer', 'price')}
                 className={`${GOLD_CTA} w-full whitespace-nowrap px-8 py-3 sm:w-auto`}
               >
-                Get my instant price
+                Get my price
                 <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
               </a>
               <a
@@ -361,11 +361,12 @@ function OfferSection() {
   );
 }
 
-/* ── HOW IT WORKS ── three lines, starting with the call. ─────────────── */
+/* ── HOW IT WORKS ── four lines, starting with the call. ─────────────── */
 const STEPS: ReadonlyArray<{ title: string; body: string }> = [
-  { title: 'See your price, then talk to me.', body: 'Get your instant price online, then a free 20-minute call where we look at your site and Google profile together.' },
-  { title: 'We agree what gets built.', body: 'In writing, before you pay for anything.' },
-  { title: 'I build it, then run it.', body: 'Your site, your instant price and your follow-up, kept working every month.' },
+  { title: 'See your price, then talk to me.', body: 'Get your price online, then a free 20-minute call where we look at your site and Google profile together.' },
+  { title: 'We agree what I’ll do.', body: 'In writing, before you pay for anything.' },
+  { title: 'You send me the basics.', body: 'Your services and prices, your towns, your logo and a few job photos.' },
+  { title: 'I build it, then run it.', body: 'You look over a preview first. Then I run your site, your Google profile and your follow-up every month.' },
 ];
 
 function HowItWorks() {

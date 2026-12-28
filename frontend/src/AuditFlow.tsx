@@ -614,7 +614,7 @@ export function ResultsStage({
       {/* Print-only branded header — only renders in the saved PDF, turning a
           screenshot-y page into a clean forwardable scorecard. */}
       <div className="print-only print-header">
-        <span className="print-brand">🐾 LOLA OS — Growth Score Report</span>
+        <span className="print-brand">Coach Ty Leads — Growth Score</span>
         <span className="print-meta">
           {businessTypeDisplay ? `${businessTypeDisplay} · ` : ''}
           {SITE_ORIGIN.replace(/^https?:\/\/(www\.)?/, '')}
@@ -680,7 +680,7 @@ export function ResultsStage({
           }}
           className="mt-8 inline-flex h-14 w-full items-center justify-center gap-2 rounded-[14px] bg-gradient-to-r from-gold via-gold-bright to-gold bg-[length:200%_100%] bg-left px-6 text-[14px] font-bold uppercase tracking-[0.05em] text-on-gold shadow-[inset_0_1px_0_rgba(255,255,255,0.3),inset_0_-1px_0_rgba(0,0,0,0.1),0_6px_20px_rgba(212,175,55,0.32)] transition-all duration-[400ms] ease-out hover:scale-[1.02] hover:bg-right hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-1px_0_rgba(0,0,0,0.1),0_10px_32px_rgba(212,175,55,0.55)] active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-gold sm:mt-10 sm:h-16 sm:text-[16px]"
         >
-          <span>Start my Growth System — {PLAN.price}{PLAN.period}</span>
+          <span>Have Ty do it for me — {PLAN.price}{PLAN.period}</span>
           <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">→</span>
         </a>
 
@@ -742,11 +742,11 @@ export function ResultsStage({
 
       {audit.segment === 'incomplete' && (
         <section className="mt-5 rounded-3xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm text-amber-100">
-          <p className="font-semibold text-amber-200">Audit ran with degraded data.</p>
+          <p className="font-semibold text-amber-200">Some checks didn&apos;t come back.</p>
           <p className="mt-1 text-amber-200/90">
-            Google's APIs didn't return enough signal to grade fairly, so this score is a
-            conservative baseline. The playbook below is the safe-bet starting point — once the data
-            is flowing again, Lola can grade the real score.
+            Google didn't send back enough to grade you fairly, so treat this score as a rough
+            start. The fixes below are the safe place to begin. Text me and I'll look at the rest
+            myself.
           </p>
         </section>
       )}
@@ -754,8 +754,8 @@ export function ResultsStage({
       {audit.recommendations && audit.recommendations.length > 0 && (
         <section className="mt-5 rounded-3xl border border-slate-800 bg-slate-900/60 p-6">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-xs uppercase tracking-[0.24em] text-gold-300">Lola's playbook</p>
-            <p className="text-xs text-slate-500">Ranked by impact × effort</p>
+            <p className="text-xs uppercase tracking-[0.24em] text-gold-300">What I'd fix first</p>
+            <p className="text-xs text-slate-500">Biggest wins first</p>
           </div>
           <ul className="mt-4 space-y-3">
             {audit.recommendations.map((rec, i) => (
@@ -866,12 +866,12 @@ export function ResultsStage({
 
           <div className="mt-5 rounded-xl border border-gold/20 bg-gold/[0.04] p-4 text-[13px] leading-[1.6] text-ink-2 sm:text-[14px]">
             <p className="font-semibold text-white">
-              From what Lola sees on local business audits: top-3 takes most of the clicks.
-              The rest fight over the scraps.
+              Most people call one of the first names they see.
+              The rest wait for the leftovers.
             </p>
             <p className="mt-2">
-              That's the gap. Lola moves you into the top-3 zone — month after month —
-              so the calls land with you instead of the next business down the list.
+              That's the gap I work on for you, every month: your website, your Google profile and
+              your reviews. No spot on Google is guaranteed, but the work gets done.
             </p>
           </div>
         </section>
@@ -1054,7 +1054,7 @@ function DataFreshnessAccordion() {
       </summary>
       <p className="mt-3 text-[13px] leading-[1.6] text-ink-3">
         Some external data sources are temporarily syncing. Partial data may show as "pending" and
-        will populate within 24 hours. The Growth Score above reflects only the signals Lola could
+        will populate within 24 hours. The Growth Score above reflects only the signals we could
         confirm directly with Google.
       </p>
     </details>
@@ -1092,9 +1092,9 @@ function ResultsFooter({ audit, cta }: { audit: AuditResult; cta: ResultsCta }) 
           {headline}
         </h2>
         <p className="mt-5 max-w-[640px] text-[15px] leading-[1.6] text-ink-2 sm:text-[17px]">
-          Most owners just grind harder.
+          You&apos;ve got jobs to run.
           <br className="hidden sm:inline" />{' '}
-          The ones who win fix the system.
+          Let me handle this part for you.
         </p>
 
         <a
@@ -1122,7 +1122,7 @@ function ResultsFooter({ audit, cta }: { audit: AuditResult; cta: ResultsCta }) 
 
         <ul className="mt-6 space-y-2.5 text-[14px] sm:text-[15px]">
           {[
-            'Your website designed and built — part of your launch',
+            'Your website built for you, part of your launch',
             `${GUARANTEE.title}: ${GUARANTEE.short}`,
             `${EXCLUSIVITY.short} — once yours is taken, it's taken`,
           ].map((item) => (
@@ -1158,14 +1158,14 @@ function ResultsFooter({ audit, cta }: { audit: AuditResult; cta: ResultsCta }) 
             onClick={onGuideClick}
             className="text-[14px] font-medium text-gold/75 transition hover:text-gold hover:underline"
           >
-            → Get the full fix kit
+            → Get the free guide
           </a>
           <a
             href={CASE_STUDY_URL}
             onClick={onCaseStudyClick}
             className="text-[14px] font-medium text-gold/75 transition hover:text-gold hover:underline"
           >
-            → See the playbook that booked Sandbar Soft Wash 20 paid jobs
+            → See what I did for Sandbar Soft Wash (20 paid jobs)
           </a>
           {cta.href ? (
             <a
@@ -1346,13 +1346,13 @@ function DeliverablesBlock({ audit }: { audit: AuditResult }) {
   let topFix: string;
   if (score >= 80) {
     assessment = 'strong';
-    topFix = 'Tighten the title tag + add 2 GBP posts this week';
+    topFix = 'a sharper page title and two Google posts this week';
   } else if (score >= 65) {
     assessment = 'solid, with a few high-impact gaps to close';
-    topFix = 'Fix the GBP description + add LocalBusiness schema';
+    topFix = 'a better Google profile description, and business details Google can read';
   } else {
     assessment = 'a real opportunity — the foundation needs work, and that gap is your upside';
-    topFix = 'Deploy all 4 copy-paste fixes below this week';
+    topFix = 'getting the four fixes above done this week';
   }
 
   // Build share URL only if we have a valid audit_id — otherwise the link
@@ -1388,22 +1388,22 @@ function DeliverablesBlock({ audit }: { audit: AuditResult }) {
             can see inside doesn't sell; you have to taste the cooking. The
             other three are what $397/month buys. */}
         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">
-          Your fix kit
+          Your first fix
         </p>
         <h3 className="mt-3 text-[22px] font-bold leading-tight text-white sm:text-[26px]">
-          Here's the first one. Free, finished, yours.
+          Here's one fix, already done. It's yours.
         </h3>
         <p className="mt-3 text-[14px] leading-[1.6] text-ink-2 sm:text-[15px]">
-          Generated from {audit.business_name}'s actual audit — not a template. Paste it in and
-          it works. The other three fixes are written the same way, and they're part of what the{' '}
-          {PLAN.price}{PLAN.period} plan covers.
+          This is the title I'd put on {audit.business_name}'s home page. Use it yourself if you
+          want. The next three are work I do for you, along with everything else on the{' '}
+          {PLAN.price}{PLAN.period} plan.
         </p>
 
         <div className="mt-6">
           <CopyCard
-            eyebrow="1 · Title tag — free, yours"
-            title="Optimized <title> for this page"
-            hint="Paste into Wix → Page Settings → SEO → Title (or your CMS equivalent)."
+            eyebrow="1 · Page title, free"
+            title="Your new home page title"
+            hint="Doing it yourself? It goes in your website's SEO settings, under page title."
             body={titleTag}
             trackProp="title_tag"
           />
@@ -1414,17 +1414,17 @@ function DeliverablesBlock({ audit }: { audit: AuditResult }) {
             {
               n: '2',
               label: 'Google Business Profile description',
-              why: '~150 words, written for your services and service area.',
+              why: 'Written for your services and your towns.',
             },
             {
               n: '3',
-              label: 'Your first GBP post',
-              why: 'Ready to publish today, then repeat weekly.',
+              label: 'Your first Google post',
+              why: 'Written and posted for you.',
             },
             {
               n: '4',
-              label: 'LocalBusiness schema',
-              why: "Pre-filled with your real details — this is what AI reads.",
+              label: 'Business details for Google and AI',
+              why: 'Set up so they can read what you do and where.',
             },
           ].map((d) => (
             <div
@@ -1432,7 +1432,7 @@ function DeliverablesBlock({ audit }: { audit: AuditResult }) {
               className="rounded-[14px] border border-gold/20 bg-surface-2 p-4"
             >
               <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink-3">
-                {d.n} · Locked
+                {d.n} · I do this for you
               </p>
               <p className="mt-1.5 text-[14px] font-semibold leading-[1.35] text-white">
                 {d.label}
@@ -1460,7 +1460,7 @@ function DeliverablesBlock({ audit }: { audit: AuditResult }) {
           Get all four done for you — {PLAN.price}{PLAN.period} →
         </a>
         <p className="mt-2.5 text-[12.5px] leading-[1.5] text-ink-3">
-          Website design is part of it too, and I do all of it — backed by
+          Your website is part of it too, and I do all of it, backed by
           our launch commitment.
         </p>
       </section>
@@ -1487,7 +1487,7 @@ function DeliverablesBlock({ audit }: { audit: AuditResult }) {
       {/* Lola's Take — signed closing block */}
       <section className="mt-5 rounded-3xl border-2 border-gold/45 bg-gradient-to-br from-gold/[0.08] via-gold-deep/[0.04] to-gold/[0.16] p-6 shadow-[0_0_44px_rgba(212,175,55,0.10)] sm:p-7">
         <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">
-          🦴 Lola's quick take on {audit.business_name}
+          My quick take on {audit.business_name}
         </p>
         <div className="mt-4 space-y-3 text-[15px] leading-[1.65] text-white sm:text-[16px]">
           <p>
@@ -1509,7 +1509,7 @@ function DeliverablesBlock({ audit }: { audit: AuditResult }) {
             onClick={() => trackClick('roadmap_cta_clicked', { from: 'lolas_take' })}
             className="inline-flex h-12 w-full items-center justify-center rounded-[10px] bg-gradient-to-r from-gold via-gold-bright to-gold px-6 text-[13px] font-bold uppercase tracking-[0.05em] text-on-gold sm:w-auto"
           >
-            See the plans that fix this →
+            See what I'd do for you →
           </a>
           <p className="mt-3 text-[12.5px] leading-[1.5] text-ink-3">
             Prefer to skip ahead?{' '}
@@ -1663,7 +1663,7 @@ function EnhancementBlock({ audit }: { audit: AuditResult }) {
     return (
       <section className="mt-5 rounded-3xl border border-gold/20 bg-white/[0.02] p-6 sm:p-7">
         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">
-          🦴 Lola's enhanced opportunity report
+          A closer look at your business
         </p>
         <p className="mt-3 text-[14px] text-ink-3">
           {status === 'pending' ? 'Generating your business-specific report…' : 'Loading deeper analysis…'}
@@ -1677,7 +1677,7 @@ function EnhancementBlock({ audit }: { audit: AuditResult }) {
   return (
     <section className="mt-5 rounded-3xl border-2 border-gold/40 bg-gradient-to-br from-gold/[0.06] via-surface to-gold/[0.16] p-6 shadow-[0_0_44px_rgba(212,175,55,0.10)] sm:p-7">
       <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">
-        🦴 Lola's enhanced opportunity report
+        A closer look at your business
       </p>
       <h2 className="mt-3 text-[24px] font-bold leading-tight text-white sm:text-[30px]">
         {payload.title || `${audit.business_name} — Local SEO Opportunity Report`}
@@ -1691,7 +1691,7 @@ function EnhancementBlock({ audit }: { audit: AuditResult }) {
 
       {payload.revenue_leak && payload.revenue_leak.explanation && (
         <div className="mt-6 rounded-2xl border border-gold/30 bg-surface-2 p-5 sm:p-6">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Lola's deeper read</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">A deeper read</p>
           <p className="mt-3 text-[13px] leading-[1.6] text-ink-2 sm:text-[14px]">{payload.revenue_leak.explanation}</p>
         </div>
       )}

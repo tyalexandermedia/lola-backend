@@ -52,17 +52,17 @@ const HEADACHES = [
   {
     key: 'calls',
     label: 'Not enough calls',
-    answer: 'Your site and Google profile get built around what people in your towns actually search for.',
+    answer: 'I build your site and run your Google profile around what people in your towns actually search for.',
   },
   {
     key: 'slow',
     label: "Leads come in, but I can't answer fast enough",
-    answer: 'Every new lead gets a text back in seconds, and so does every missed call.',
+    answer: 'Missed calls get a text back, new leads get a follow-up, and every lead goes straight to your phone.',
   },
   {
     key: 'quotes',
     label: 'Too much time driving out to give quotes',
-    answer: 'Customers price the job by their address and pick a day, so you stop driving out for small jobs.',
+    answer: 'I put your prices on your site. Customers price the job by address and pick a day, so you stop driving out for small jobs.',
   },
   {
     key: 'burned',
@@ -195,11 +195,11 @@ export default function InstantPrice() {
       {!done && (
         <div>
           <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-gold">
-            Coach Ty Leads · instant price
+            Your price in about a minute
           </p>
           {step === 0 && (
             <h1 className="mt-3 text-balance font-display text-[34px] font-bold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[46px]">
-              Get your price in about a minute. No call needed.
+              See what it costs to have it all done for you.
             </h1>
           )}
 
@@ -372,10 +372,10 @@ function includedRows(trade: string, towns: TownsTier, services: ServicesTier, w
   const fill: Record<string, Partial<Row>> = {
     'A new website for your business': {
       item: website.key === 'none' ? 'A new website for your business' : 'A new website to replace your current one',
-      detail: `Built for ${tradeWord(trade)}, fast on phones, with your logo, photos and reviews.`,
+      detail: `I build it for ${tradeWord(trade)}, fast on phones, with your logo, photos and reviews.`,
     },
     'A page for each service and town': { item: `A page for each service and town (${townPages} towns)` },
-    'Instant price by address': { item: `Instant price by address (${servicePrices} services)` },
+    'Customers see your price by address': { item: `Customers see your price by address (${servicePrices} services)` },
   };
   return WHAT_YOU_GET.map((g) => ({ group: g.group, rows: g.rows.map((r) => ({ ...r, ...fill[r.item] })) }));
 }
@@ -384,8 +384,8 @@ const NEXT_STEPS: ReadonlyArray<{ title: string; body: string }> = [
   { title: 'We confirm the plan.', body: 'By text or a short call. What gets built goes in writing before you pay anything.' },
   { title: 'You send the basics.', body: 'Your services and prices, your towns, your logo and a few job photos.' },
   { title: 'I build it and you check it.', body: 'You get a preview link to click through before anything goes live.' },
-  { title: 'It goes live.', body: 'Your instant price is on, and new leads start getting texted back.' },
-  { title: 'Then it depends on your pick.', body: 'Own it: I walk you through running it and hand you the keys. Done for you: I run it every month.' },
+  { title: 'It goes live.', body: 'Customers can see your price, and missed calls start getting a text back.' },
+  { title: 'Then it depends on your pick.', body: 'Done for you: I run it every month. Own it: I walk you through running it and hand you the keys.' },
 ];
 
 function Result(props: {
@@ -451,33 +451,33 @@ function Result(props: {
       </h2>
       <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
         <PriceCard
-          name="Own it"
-          tagline="I build the whole system. You run it."
-          price={usd(q.ownIt.build)}
-          priceNote="one-time build"
-          then={`Then ${usd(q.ownIt.monthly)}/month for hosting, to keep your site and system online.`}
-          lines={[
-            `All ${buildCount} pieces of the system, built for ${who}`,
-            'A walkthrough of how it all runs',
-            'You keep the site',
-          ]}
-          active={picked === 'own'}
-          onPick={() => onPick('own')}
-        />
-        <PriceCard
           name="Done for you"
           tagline="I build it, then I run it every month."
           price={usd(q.doneForYou.monthly)}
           priceNote="/month"
           then={`Plus a one-time setup from ${usd(q.doneForYou.setup)}. ${TERM_LINE}`}
           lines={[
-            `All ${buildCount} pieces of the system, built for ${who}`,
-            `Plus ${runCount} things I handle every month, listed below`,
-            'You do the jobs. I keep the leads coming in and answered.',
+            `All ${buildCount} parts below, built and set up for ${who}`,
+            `Plus ${runCount} things I handle every month`,
+            'You do the jobs. I run the site, the Google profile and the follow-up.',
           ]}
           featured
           active={picked === 'dfy'}
           onPick={() => onPick('dfy')}
+        />
+        <PriceCard
+          name="Own it"
+          tagline="I build it and set it up. You take it from there."
+          price={usd(q.ownIt.build)}
+          priceNote="one-time build"
+          then={`Then ${usd(q.ownIt.monthly)}/month for hosting, to keep your site online.`}
+          lines={[
+            `The same ${buildCount} parts, built and set up for ${who}`,
+            'I walk you through running it',
+            'You keep the site',
+          ]}
+          active={picked === 'own'}
+          onPick={() => onPick('own')}
         />
       </div>
 
@@ -530,7 +530,7 @@ function Result(props: {
       {/* Everything included, side by side */}
       <section id="included" className="mt-12 scroll-mt-20">
         <h2 className="font-display text-[24px] font-bold tracking-[-0.015em] text-ink sm:text-[28px]">
-          Exactly what you get
+          Exactly what I do for you
         </h2>
         <p className="mt-2 text-[15.5px] leading-[1.6] text-ink-2">Built for your answers: {TOWNS[towns]}, {SERVICES[services]}.</p>
         <div className="mt-6 overflow-hidden rounded-2xl border border-ink/10 bg-[#FFFFFF] shadow-sm">
@@ -587,7 +587,7 @@ function Result(props: {
           ))}
         </ol>
         <p className="mt-4 text-[14.5px] leading-[1.6] text-ink-3">
-          No promises on a number of leads. You'll see every lead and booked job in your own pipeline, so the results are yours to check.
+          No promises on a number of leads. You'll see every lead and booked job, so the results are yours to check.
         </p>
       </section>
 

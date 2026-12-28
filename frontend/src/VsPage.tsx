@@ -63,7 +63,7 @@ interface Competitor {
 // Source of truth. Add new competitors by appending here.
 
 const LOLA_PRICE = 'published plans from $497/month';
-const LOLA_MODEL = 'Done-for-you, transparent pricing';
+const LOLA_MODEL = 'Done for you, price published';
 
 const LOCALIQ: Competitor = {
   slug: 'localiq',
@@ -72,8 +72,8 @@ const LOCALIQ: Competitor = {
   category: 'Enterprise local marketing platform (Gannett-owned)',
   oneLine: 'A large-scale digital marketing service used by 1,000s of multi-location franchises and ad-spend-heavy local businesses.',
   priceRange: 'Quote-only (hidden)',
-  metaTitle: 'Lola SEO vs LocalIQ — Which Local SEO is Right for You? | Lola',
-  metaDescription: 'Honest comparison: LocalIQ\'s quote-only enterprise model vs Lola\'s published plans from $497/month — done-for-you local SEO and AI search visibility.',
+  metaTitle: 'Coach Ty Leads vs LocalIQ — Which Local SEO is Right for You? | Coach Ty Leads',
+  metaDescription: 'Honest comparison: LocalIQ\'s quote-only enterprise model vs Coach Ty Leads\' published plans from $497/month — done-for-you local SEO and AI search visibility.',
   tldr: {
     pickThemIf: [
       'You manage 10+ locations and want a full ad-spend partner',
@@ -93,7 +93,7 @@ const LOCALIQ: Competitor = {
   ],
   whereLolaWins: [
     'Published pricing on the homepage — no demo gate to see what it costs',
-    'AI search visibility is the core product, not an add-on (ChatGPT, Perplexity, Gemini, Google AI Overviews)',
+    'One person does the work: your website, your Google profile, your reviews and your follow-up',
     'You text Coach Ty directly — no account-manager telephone game',
     'Launch commitment, in writing — most enterprise vendors won\'t put their deliverables on paper',
   ],
@@ -101,32 +101,32 @@ const LOCALIQ: Competitor = {
     { label: 'Pricing',                lola: '$497/month (public)', them: 'Request a quote',          lolaWin: true  },
     { label: 'Done-for-you?',          lola: 'Yes — every stage',                them: 'Yes (enterprise tiers)',   lolaWin: false },
     { label: 'Contract',               lola: '90-day initial term, then month-to-month',          them: 'Typical annual term',      lolaWin: true  },
-    { label: 'AI search visibility',   lola: 'Core product (ChatGPT / Perplexity / Gemini / Google AI)', them: 'Not a primary offering', lolaWin: true },
-    { label: 'Free tool',              lola: '60-second Growth Score',  them: 'Website Grader (email-gated, 2 layers)', lolaWin: true },
+    { label: 'AI search visibility',   lola: 'Part of the work', them: 'Not a primary offering', lolaWin: true },
+    { label: 'Free check',             lola: 'Growth Score, about a minute',  them: 'Website Grader (email-gated, 2 layers)', lolaWin: true },
     { label: 'Guarantee',              lola: 'Launch commitment (in writing)',    them: 'Not published',            lolaWin: true  },
-    { label: 'Founder access',         lola: 'Direct text / Slack with Coach Ty', them: 'Account manager',        lolaWin: true  },
+    { label: 'Founder access',         lola: 'Text Coach Ty directly', them: 'Account manager',        lolaWin: true  },
     { label: 'Best for',               lola: '$200K–$2M/yr local service biz',  them: 'Multi-location / enterprise', lolaWin: false },
   ],
   faqs: [
     {
-      q: 'Is Lola SEO a real alternative to LocalIQ for a single-location local business?',
-      a: 'Yes — and arguably the better fit. LocalIQ\'s strength is multi-location scale and ad-spend management. If you\'re one location running on word-of-mouth + Google Maps, Lola\'s published pricing — from $497/month — done-for-you local SEO is built for exactly that.',
+      q: 'Is Coach Ty Leads a real alternative to LocalIQ for a single-location local business?',
+      a: 'Yes — and arguably the better fit. LocalIQ\'s strength is multi-location scale and ad-spend management. If you\'re one location running on word of mouth and Google Maps, Coach Ty Leads is built for exactly that: Ty does the work for you, from $497/month.',
     },
     {
-      q: 'How does Lola\'s pricing compare to LocalIQ\'s?',
-      a: 'LocalIQ does not publish pricing — every plan is quote-only behind a sales call. Lola publishes its pricing up front: plans from $497/month, a 90-day initial term, then month-to-month. You can see exactly what you\'ll pay before any conversation.',
+      q: 'How does Coach Ty Leads\' pricing compare to LocalIQ\'s?',
+      a: 'LocalIQ does not publish pricing — every plan is quote-only behind a sales call. Coach Ty Leads publishes its pricing up front: plans from $497/month, a 90-day initial term, then month-to-month. You can see exactly what you\'ll pay before any conversation.',
     },
     {
-      q: 'Can I switch from LocalIQ to Lola?',
-      a: "Yes. Most LocalIQ contracts run annually — we'll help you run Lola in parallel during your remaining term so you have full data continuity, then transition cleanly. Start whenever you're ready and we'll map the handoff — no call required.",
+      q: 'Can I switch from LocalIQ to Coach Ty Leads?',
+      a: "Yes. Most LocalIQ contracts run annually. Ty can start while your term runs out, then take over the rest when it ends. No call required.",
     },
     {
-      q: 'Does Lola handle paid ads like LocalIQ?',
-      a: 'No — Lola is organic + AI search visibility. If you need paid Google Local Service Ads, paid social, or display ads managed in the same vendor, LocalIQ is the broader pick. Many Lola clients run paid ads separately and have us focus on the organic + AI side.',
+      q: 'Does Coach Ty Leads handle paid ads like LocalIQ?',
+      a: 'No. We work on your website, Google profile, reviews and follow-up, not ads. If you need paid Google Local Service Ads, paid social, or display ads managed in the same vendor, LocalIQ is the broader pick. If you run ads with someone else, that\'s fine. We handle the website, Google profile, reviews and follow-up.',
     },
     {
       q: 'What about AI search (ChatGPT, Perplexity, Gemini)?',
-      a: 'Lola was built around AI search visibility — it\'s the core product. We track which AI agents recommend you (and which competitor they recommend instead) and optimize for the queries buyers actually run. LocalIQ\'s search SEO is solid but AI-search isn\'t a primary offering today.',
+      a: 'It\'s part of the work. We set up your website, Google profile and business details so AI tools can read what you do and where, and keep your reviews coming. Nobody can promise an AI recommendation. LocalIQ\'s search SEO is solid but AI-search isn\'t a primary offering today.',
     },
   ],
 };
@@ -138,8 +138,8 @@ const BRIGHTLOCAL: Competitor = {
   category: 'Local SEO software platform (DIY)',
   oneLine: 'A respected local-SEO toolset used by 15,000+ businesses and SEO agencies — you do the work yourself.',
   priceRange: '$39 – $59/mo (software only)',
-  metaTitle: 'Lola SEO vs BrightLocal — DIY Tool or Done-for-You? | Lola',
-  metaDescription: 'BrightLocal is a great DIY tool ($39–$59/mo). Lola is done-for-you at published pricing from $497/month. Which fits your business? Honest comparison.',
+  metaTitle: 'Coach Ty Leads vs BrightLocal — DIY Tool or Done-for-You? | Coach Ty Leads',
+  metaDescription: 'BrightLocal is a great DIY tool ($39–$59/mo). Coach Ty Leads is done-for-you at published pricing from $497/month. Which fits your business? Honest comparison.',
   tldr: {
     pickThemIf: [
       'You have an in-house marketer or SEO agency doing the work',
@@ -149,7 +149,7 @@ const BRIGHTLOCAL: Competitor = {
     pickLolaIf: [
       'You\'d rather run your business than learn SEO',
       'You want the work done, not a dashboard',
-      'You also want AI search visibility built in, not just classic SEO',
+      'You also want your site and profile set up so AI tools can read them',
     ],
   },
   whereTheyWin: [
@@ -158,40 +158,40 @@ const BRIGHTLOCAL: Competitor = {
     'Trusted by SEO agencies for white-label local SEO audits',
   ],
   whereLolaWins: [
-    'We do the work. BrightLocal hands you a tool — Lola hands you results.',
-    'AI search visibility is built in — citations + ChatGPT/Perplexity/Gemini tracking, not just Google',
-    'Coach Ty + AI agents execute weekly. No 4-hour-a-week DIY commitment.',
+    'We do the work. BrightLocal hands you a tool. Coach Ty Leads is the person who does the job.',
+    'It covers more than SEO: website, prices online, Google profile, reviews and missed-call texts',
+    'Ty does it every month. No 4 hours a week from you.',
     'Launch commitment, in writing — we finish the agreed launch scope; a DIY tool has no delivery to stand behind.',
   ],
   table: [
     { label: 'Pricing',           lola: '$497/month',       them: '$39 / $49 / $59 /mo (software)',  lolaWin: false },
     { label: 'Work done for you?', lola: 'Yes — full execution',          them: 'No — you DIY',                    lolaWin: true  },
-    { label: 'Setup time',        lola: '48-hour onboarding',             them: 'Hours of setup + ongoing weekly', lolaWin: true  },
-    { label: 'AI search included?', lola: 'Yes — core product',            them: 'Not a primary feature',           lolaWin: true  },
+    { label: 'Your part of setup', lola: 'Send your services, prices and photos', them: 'Hours of setup + ongoing weekly', lolaWin: true  },
+    { label: 'AI search included?', lola: 'Yes, part of the work',            them: 'Not a primary feature',           lolaWin: true  },
     { label: 'Guarantee',         lola: 'Launch commitment (in writing)',   them: 'Free-trial only',                 lolaWin: true  },
     { label: 'Direct founder access', lola: 'Yes — Coach Ty',              them: 'Customer support',                lolaWin: true  },
     { label: 'Best for',          lola: 'Owners who\'d rather operate',    them: 'In-house marketers + agencies',   lolaWin: false },
   ],
   faqs: [
     {
-      q: 'Should I use BrightLocal or Lola SEO?',
-      a: 'They serve different needs. BrightLocal ($39–$59/mo) is a software tool — you do the SEO work, it gives you the dashboard. Lola is done-for-you at published pricing — from $497/month — we run the playbook for you. If your time is worth more than the price gap, Lola pays back. If you have an in-house SEO already, BrightLocal is the better tool.',
+      q: 'Should I use BrightLocal or Coach Ty Leads?',
+      a: 'They serve different needs. BrightLocal ($39–$59/mo) is a software tool — you do the SEO work, it gives you the dashboard. With Coach Ty Leads you pay from $497/month and the work gets done for you. If your time is worth more than the price gap, that\'s the better deal. If you have an in-house SEO already, BrightLocal is the better tool.',
     },
     {
       q: 'Is BrightLocal worth it for a small business owner?',
-      a: 'Honest answer: only if you\'re going to actually use it. Most small-business owners buy SEO software and abandon the dashboard within 60 days because running local SEO weekly takes hours. If that\'s likely you, save the time and go done-for-you.',
+      a: 'Honest answer: only if you\'re going to actually use it. Running local SEO takes hours a week, and it\'s easy to buy the software and never open it. If that\'s likely you, save the time and go done-for-you.',
     },
     {
-      q: 'Can I use BrightLocal alongside Lola?',
-      a: 'Yes. Some Lola clients keep BrightLocal as their reporting dashboard while we execute the work. We\'re happy to feed data wherever you track it.',
+      q: 'Can I use BrightLocal alongside Coach Ty Leads?',
+      a: 'Yes. If you already track things in BrightLocal, keep it. We do the work either way.',
     },
     {
       q: 'Does BrightLocal track AI search like ChatGPT and Perplexity?',
-      a: 'Not as a primary feature today. BrightLocal\'s strength is Google rank tracking, citation building, and review monitoring. Lola tracks AI search visibility (ChatGPT, Perplexity, Gemini, Google AI Overviews) as a core part of the monthly playbook.',
+      a: 'Not as a primary feature today. BrightLocal\'s strength is Google rank tracking, citation building, and review monitoring. We work on how you show up in AI search as part of the monthly work.',
     },
     {
-      q: 'Does Lola use tools like BrightLocal under the hood?',
-      a: 'We use a mix of our own AI agents and selected best-of-breed APIs. The client doesn\'t see the toolchain — they see the work done and the score moving.',
+      q: 'Does Coach Ty Leads use software like BrightLocal behind the scenes?',
+      a: 'We use software and AI behind the scenes to get the work done. You never have to log in to it or learn it. You see the work, and a report each month.',
     },
   ],
 };
@@ -203,8 +203,8 @@ const SCORPION: Competitor = {
   category: 'Enterprise local-services digital agency',
   oneLine: 'A large local-services marketing agency serving home services, legal, and franchise brands at the higher end of the spend curve.',
   priceRange: 'Quote-only (hidden)',
-  metaTitle: 'Lola SEO vs Scorpion — Local SEO for Service Businesses | Lola',
-  metaDescription: 'Scorpion is a full-stack agency for $3K+/mo accounts. Lola is transparent, founder-led local SEO + AI search from $497/month. Which fits your business?',
+  metaTitle: 'Coach Ty Leads vs Scorpion — Local SEO for Service Businesses | Coach Ty Leads',
+  metaDescription: 'Scorpion is a full-stack agency for $3K+/mo accounts. Coach Ty Leads is one person doing the work for you, from $497/month. Which fits your business?',
   tldr: {
     pickThemIf: [
       'Your monthly marketing budget is $3K+ and you want one vendor handling everything',
@@ -213,7 +213,7 @@ const SCORPION: Competitor = {
     ],
     pickLolaIf: [
       'You want to know your price before booking a call',
-      'You want focused local SEO + AI search visibility, not a media-buying agency',
+      'You want your website, Google profile and follow-up handled, not a media-buying agency',
       'You want a founder on the work, not an account manager',
     ],
   },
@@ -225,40 +225,40 @@ const SCORPION: Competitor = {
   whereLolaWins: [
     'Public pricing — see exactly what you\'ll pay before scheduling a call',
     '90-day initial term, then month-to-month — Scorpion typically runs annual retainers',
-    'AI search visibility as the core product, not a bolt-on',
+    'Website, prices online, Google profile, reviews and follow-up, all handled by one person',
     'Launch commitment, in writing',
-    'You text Coach Ty directly — no agency layer between you and the work',
+    'You text Coach Ty directly. No agency layer between you and the work',
   ],
   table: [
     { label: 'Pricing',                 lola: '$497/month (public)', them: 'Quote-only, typically $3K+/mo',   lolaWin: true  },
     { label: 'Contract',                lola: '90-day initial term, then month-to-month',           them: 'Typically annual',                lolaWin: true  },
     { label: 'Done-for-you?',           lola: 'Yes',                              them: 'Yes',                             lolaWin: false },
-    { label: 'AI search visibility',    lola: 'Core product',                     them: 'Not a primary offering',          lolaWin: true  },
-    { label: 'Service scope',           lola: 'Local SEO + AI search (focused)',  them: 'Full stack (site, ads, CRM, intake)', lolaWin: false },
+    { label: 'AI search visibility',    lola: 'Part of the work',                 them: 'Not a primary offering',          lolaWin: true  },
+    { label: 'Service scope',           lola: 'Site, Google, reviews, follow-up',  them: 'Full stack (site, ads, CRM, intake)', lolaWin: false },
     { label: 'Founder access',          lola: 'Direct — Coach Ty',                them: 'Account manager',                 lolaWin: true  },
     { label: 'Guarantee',               lola: 'Launch commitment (in writing)',     them: 'Not published',                   lolaWin: true  },
     { label: 'Best for',                lola: '$200K–$2M/yr local service biz',   them: 'Multi-location, large operators', lolaWin: false },
   ],
   faqs: [
     {
-      q: 'Is Lola SEO a real alternative to Scorpion?',
-      a: 'For most independent local service businesses, yes. Scorpion is built for larger operators with $3K+/mo budgets who want a full-stack media buying + SEO + CRM partner. Lola is focused: done-for-you local SEO + AI search visibility at published pricing from $497/month — a 90-day initial term, then month-to-month, founder-led.',
+      q: 'Is Coach Ty Leads a real alternative to Scorpion?',
+      a: 'For most independent local service businesses, yes. Scorpion is built for larger operators with $3K+/mo budgets who want a full-stack media buying + SEO + CRM partner. Coach Ty Leads is one person who builds your website, runs your Google profile and handles your follow-up from $497/month, on a 90-day initial term, then month-to-month.',
     },
     {
       q: 'Is Scorpion really $3K+ per month?',
-      a: 'Their pricing isn\'t published, but reported engagements consistently run in that range for full-service work. Lola publishes its pricing up front — from $497/month — so you can decide before any call.',
+      a: 'Their pricing isn\'t published, but reported engagements consistently run in that range for full-service work. Coach Ty Leads publishes its pricing up front — from $497/month — so you can decide before any call.',
     },
     {
-      q: 'Can I move from Scorpion to Lola mid-contract?',
-      a: "Most Scorpion contracts are annual — we'll help you run Lola in parallel for the remaining term so you keep data continuity, then transition cleanly. Start whenever you're ready and we'll map the handoff — no call required.",
+      q: 'Can I move from Scorpion to Coach Ty Leads mid-contract?',
+      a: "Most Scorpion contracts are annual. Ty can start while your term runs out, then take over the rest when it ends. No call required.",
     },
     {
-      q: 'Does Lola do website builds or paid ads like Scorpion?',
-      a: 'Websites yes, paid ads no. Lola\'s Growth System plan includes a conversion-focused website build; if you already have a usable site, the entry plan focuses on local + AI search instead. Lola doesn\'t manage paid ads — if you need media buying and a full stack in one vendor, Scorpion fits better. Many Lola clients run paid ads through a specialist and have us own the organic + AI side.',
+      q: 'Does Coach Ty Leads do website builds or paid ads like Scorpion?',
+      a: 'Websites yes, paid ads no. Your website is built as part of the plan, or we work on the one you have. If you need ads bought for you too, Scorpion fits better, or run ads with a specialist and let us handle the rest.',
     },
     {
       q: 'What\'s the difference in AI search?',
-      a: 'Lola was built around AI search visibility. We track whether ChatGPT, Perplexity, Gemini, and Google AI Overviews recommend you (and who they recommend instead) and tune the playbook accordingly. Scorpion\'s SEO is solid but AI-search isn\'t a primary offering today.',
+      a: 'It\'s part of the work here: your website, profile and business details get set up so AI tools can read them. Nobody can promise an AI recommendation. Scorpion\'s SEO is solid but AI-search isn\'t a primary offering today.',
     },
   ],
 };
@@ -270,8 +270,8 @@ const PODIUM: Competitor = {
   category: 'Local lead-capture + AI messaging platform',
   oneLine: 'A leading messaging + reviews platform used by 100,000+ local businesses to capture leads from website chat, SMS, and Google reviews.',
   priceRange: '$399 – $799+/mo (software)',
-  metaTitle: 'Lola vs Podium — Lead Capture or Lead Generation? | Lola',
-  metaDescription: 'Podium captures leads you already get. Lola generates new leads via AI search + local SEO. Transparent pricing from $497/month. Honest comparison.',
+  metaTitle: 'Coach Ty Leads vs Podium — Lead Capture or Lead Generation? | Coach Ty Leads',
+  metaDescription: 'Podium is software for the leads you already get. Coach Ty Leads is done-for-you work to help new customers find you, from $497/month. Honest comparison.',
   tldr: {
     pickThemIf: [
       'You already get a lot of inbound web/SMS traffic and need to convert it faster',
@@ -281,7 +281,7 @@ const PODIUM: Competitor = {
     pickLolaIf: [
       'You need MORE leads, not better conversion of existing ones',
       'You want to be found on Google + recommended in ChatGPT/Perplexity/Gemini',
-      'You want done-for-you SEO + AI visibility, not another inbox to manage',
+      'You want the work done for you, not another inbox to manage',
     ],
   },
   whereTheyWin: [
@@ -290,16 +290,16 @@ const PODIUM: Competitor = {
     'Built-in marketing automation for review requests and follow-up',
   ],
   whereLolaWins: [
-    "Lola fills the top of the funnel — Podium converts what's already there",
-    'AI search visibility (ChatGPT, Perplexity, Gemini) is the core product, not an add-on',
-    'Done-for-you execution — Lola runs the playbook, not a tool you have to operate',
+    "Ty works on getting you found. Podium works on people who already found you",
+    'Website, prices online, Google profile and reviews are all in the plan',
+    'Someone does the work for you. It isn\'t a tool you have to operate',
     'Transparent, published pricing from $497/month — vs Podium\'s $399+ software plus setup costs',
   ],
   table: [
     { label: 'Pricing',          lola: '$497/month (public)', them: '$399 – $799+/mo (software)',     lolaWin: true  },
-    { label: 'What it does',     lola: 'Generates leads (SEO + AI search)', them: 'Converts existing traffic',    lolaWin: false },
+    { label: 'What it does',     lola: 'Gets you found, then follows up', them: 'Converts existing traffic',    lolaWin: false },
     { label: 'Done-for-you?',    lola: 'Yes — full execution',             them: 'No — you operate the platform', lolaWin: true  },
-    { label: 'AI search included?', lola: 'Yes — core product',             them: 'No — focused on messaging',      lolaWin: true  },
+    { label: 'AI search included?', lola: 'Yes, part of the work',             them: 'No — focused on messaging',      lolaWin: true  },
     { label: 'Lead capture chat', lola: 'Not included',                    them: 'Yes — best in class',           lolaWin: false },
     { label: 'Guarantee',        lola: 'Launch commitment (in writing)',     them: 'Trial-based',                   lolaWin: true  },
     { label: 'Founder access',   lola: 'Direct — Coach Ty',                them: 'Customer success team',         lolaWin: true  },
@@ -307,24 +307,24 @@ const PODIUM: Competitor = {
   ],
   faqs: [
     {
-      q: 'Is Podium an alternative to Lola SEO?',
-      a: "They solve different problems. Podium is built to convert traffic you already have into leads (chat, SMS, review collection). Lola is built to bring you new traffic from Google and AI search. Many businesses use both — Lola at the top, Podium at the bottom of the funnel.",
+      q: 'Is Podium an alternative to Coach Ty Leads?',
+      a: "They solve different problems. Podium is built to convert traffic you already have into leads (chat, SMS, review collection). Coach Ty Leads is a service that works on getting you found in the first place, with missed-call texts and follow-up included. You can use both.",
     },
     {
-      q: 'Can I use Lola and Podium together?',
-      a: "Yes — that's actually the strongest combo. Lola drives the visibility (Google Maps, AI search), Podium captures + converts the inbound. We're happy to coordinate so the data flows clean.",
+      q: 'Can I use Coach Ty Leads and Podium together?',
+      a: "Yes. Ty works on getting you found, and Podium handles the chat with people who land on your site. If you already pay for Podium, keep it and we'll work around it.",
     },
     {
       q: "I don't have enough website traffic to make Podium worth it — what should I do?",
-      a: "Start with Lola. If you're not getting enough inbound, no chat tool fixes that. Once Lola has you ranking and AI-recommended, layer Podium on for conversion — that's the right order.",
+      a: "Start with getting found. If not enough people reach your site, no chat tool fixes that. Add Podium later if you still need it.",
     },
     {
-      q: "Does Lola do AI chat like Podium?",
+      q: "Does Coach Ty Leads do AI chat like Podium?",
       a: "No — that's not our focus. We optimize what AI search engines say about you when buyers ask them, not chat on your own site. If you need both, run both.",
     },
     {
-      q: "How does Lola's pricing compare to Podium's?",
-      a: "Podium starts around $399/mo for the base tier and goes up with seats/features. Lola's published pricing starts at $497/month — done-for-you SEO + AI search visibility, different product, different value, transparent pricing on both ends.",
+      q: "How does Coach Ty Leads' pricing compare to Podium's?",
+      a: "Podium starts around $399/mo for the base tier and goes up with seats/features. Podium is software you run. Coach Ty Leads is $497/month plus setup, and the work gets done for you.",
     },
   ],
 };
@@ -336,8 +336,8 @@ const YEXT: Competitor = {
   category: 'Enterprise listings management + Answers platform',
   oneLine: 'A publicly-traded enterprise platform managing business listings across 200+ directories and AI Answers — used by Fortune 500 brands and multi-location operators.',
   priceRange: 'Enterprise — quote-only',
-  metaTitle: 'Lola vs Yext — Local Listings + AI Search Compared | Lola',
-  metaDescription: 'Yext manages listings at enterprise scale. Lola does done-for-you local SEO + AI search for service businesses at published pricing from $497/month.',
+  metaTitle: 'Coach Ty Leads vs Yext — Local Listings + AI Search Compared | Coach Ty Leads',
+  metaDescription: 'Yext manages listings at enterprise scale. Coach Ty Leads does the work for one business per trade in each area, from $497/month.',
   tldr: {
     pickThemIf: [
       'You have 50+ locations and need bulk listings management',
@@ -356,16 +356,16 @@ const YEXT: Competitor = {
     'Enterprise-grade compliance and multi-location workflows',
   ],
   whereLolaWins: [
-    'We do the work. Yext is a platform — Lola is execution.',
-    "Lola's AI search visibility tracks ChatGPT/Perplexity/Gemini/Google AI — Yext focuses on listings + on-site Answers",
+    'We do the work. Yext is a platform you or your team run',
+    "Your website, Google profile, reviews and follow-up are covered. Yext focuses on listings and on-site Answers",
     'Public, transparent pricing — Yext is quote-only enterprise',
-    'Founder-led — text Coach Ty, not file a ticket',
+    'You text Coach Ty. You don\'t file a ticket',
   ],
   table: [
     { label: 'Pricing',            lola: '$497/month',       them: 'Enterprise quote-only',           lolaWin: true  },
     { label: 'Done-for-you?',      lola: 'Yes',                             them: 'Platform — you operate it',       lolaWin: true  },
-    { label: 'Listings coverage',  lola: 'Top 10-20 (Lola playbook)',       them: '200+ directories',                lolaWin: false },
-    { label: 'AI search visibility', lola: 'Core product',                  them: 'Yext Answers (different focus)',   lolaWin: true  },
+    { label: 'Listings coverage',  lola: 'Top 10 to 20, done for you',       them: '200+ directories',                lolaWin: false },
+    { label: 'AI search visibility', lola: 'Part of the work',              them: 'Yext Answers (different focus)',   lolaWin: true  },
     { label: 'Contract',           lola: '90-day initial term, then month-to-month',          them: 'Annual enterprise term',          lolaWin: true  },
     { label: 'Guarantee',          lola: 'Launch commitment (in writing)',    them: 'Not published',                   lolaWin: true  },
     { label: 'Best for',           lola: 'Single + small-multi local biz',  them: 'Enterprise + 50+ location brands', lolaWin: false },
@@ -373,23 +373,23 @@ const YEXT: Competitor = {
   faqs: [
     {
       q: 'Is Yext overkill for my single-location business?',
-      a: "Honest answer: usually yes. Yext is engineered for 50+ locations with central IT. For a single service business, Lola's done-for-you local SEO + AI visibility at published pricing from $497/month fits without the platform overhead.",
+      a: "Honest answer: usually yes. Yext is engineered for 50+ locations with central IT. For a single service business, having the work done for you from $497/month fits better, with no platform to run.",
     },
     {
-      q: 'Does Lola sync listings to as many directories as Yext?',
-      a: "No. Yext pushes to 200+ aggregators; Lola focuses on the 10-20 directories that actually move local rankings (the 80/20). That's a real trade-off — but for most small local businesses, the long tail of obscure directories doesn't move the needle.",
+      q: 'Does Coach Ty Leads sync listings to as many directories as Yext?',
+      a: "No. Yext pushes to 200+ aggregators; we focus on the 10-20 directories that actually move local rankings (the 80/20). That's a real trade-off — but for most small local businesses, the long tail of obscure directories doesn't move the needle.",
     },
     {
-      q: 'Can I switch from Yext to Lola?',
+      q: 'Can I switch from Yext to Coach Ty Leads?',
       a: "Yes. Most Yext contracts run annual — we'll help you map the handoff so you don't lose listing coverage. Text me and I'll walk you through it — no call required.",
     },
     {
-      q: 'What about Yext Answers vs Lola AI search visibility?',
-      a: "Different products. Yext Answers powers branded search on your own website. Lola AI search visibility tracks and optimizes how external AI agents (ChatGPT, Perplexity, Gemini, Google AI Overviews) recommend you to buyers searching for your category.",
+      q: 'What about Yext Answers vs what Coach Ty Leads does for AI search?',
+      a: "Different products. Yext Answers powers branded search on your own website. Our work is on what's outside your site too: your Google profile, listings and reviews, which AI tools read when someone asks for a business like yours.",
     },
     {
       q: 'Is Yext expensive?',
-      a: "Yext is quote-only but commonly reported in the $400/mo (base) to $2,000+/mo (enterprise) range per location. Lola publishes its pricing — plans from $497/month — with no per-location fees for single-location businesses.",
+      a: "Yext is quote-only but commonly reported in the $400/mo (base) to $2,000+/mo (enterprise) range per location. Coach Ty Leads publishes its pricing — plans from $497/month — with no per-location fees for single-location businesses.",
     },
   ],
 };
@@ -401,8 +401,8 @@ const HIBU: Competitor = {
   category: 'Full-service local digital marketing agency',
   oneLine: 'A full-service local digital marketing agency offering websites, SEO, paid ads, social, and listings management for small businesses.',
   priceRange: 'Quote-only (typically $300 – $2,500+/mo)',
-  metaTitle: 'Lola vs Hibu — Local SEO + AI Visibility Compared | Lola',
-  metaDescription: 'Hibu is a full-stack local agency. Lola is focused local SEO + AI search at published pricing from $497/month. Which fits your business?',
+  metaTitle: 'Coach Ty Leads vs Hibu — Local SEO + AI Visibility Compared | Coach Ty Leads',
+  metaDescription: 'Hibu is a full-stack local agency. Coach Ty Leads is one person doing the work for you, from $497/month. Which fits your business?',
   tldr: {
     pickThemIf: [
       'You want one vendor handling website + ads + SEO + social + listings',
@@ -410,9 +410,9 @@ const HIBU: Competitor = {
       'You\'re comfortable with quote-only pricing and a sales conversation',
     ],
     pickLolaIf: [
-      'You want focused local SEO + AI search visibility, not a full media stack',
+      'You want your website, Google profile and follow-up handled, not a full media stack',
       'You want to see your price before a sales call',
-      'You want founder-led execution, not an account manager',
+      'You want the person doing the work, not an account manager',
     ],
   },
   whereTheyWin: [
@@ -421,41 +421,41 @@ const HIBU: Competitor = {
     'Mature local-business sales process',
   ],
   whereLolaWins: [
-    'Focused — local SEO + AI search visibility, not spread across 6 services',
+    'Focused on what gets local jobs: website, Google profile, reviews and follow-up',
     'Public, transparent pricing — Hibu is quote-only',
-    'AI search visibility (ChatGPT, Perplexity, Gemini, Google AI) is the core product',
+    'Your prices go online, so customers can price the job and pick a day',
     '90-day initial term, then month-to-month — Hibu typically runs annual contracts',
     'Coach Ty answers his own phone — no account manager layer',
   ],
   table: [
     { label: 'Pricing',                 lola: '$497/month (public)', them: 'Quote-only',                     lolaWin: true  },
     { label: 'Contract',                lola: '90-day initial term, then month-to-month',            them: 'Typically annual',                lolaWin: true  },
-    { label: 'Service scope',           lola: 'Local SEO + AI search (focused)',   them: 'Full stack (sites, ads, SEO, social)', lolaWin: false },
-    { label: 'AI search visibility',    lola: 'Core product',                      them: 'Not a primary offering',          lolaWin: true  },
+    { label: 'Service scope',           lola: 'Site, Google, reviews, follow-up',   them: 'Full stack (sites, ads, SEO, social)', lolaWin: false },
+    { label: 'AI search visibility',    lola: 'Part of the work',                  them: 'Not a primary offering',          lolaWin: true  },
     { label: 'Guarantee',               lola: 'Launch commitment (in writing)',      them: 'Not published',                   lolaWin: true  },
     { label: 'Founder access',          lola: 'Direct — Coach Ty',                 them: 'Account manager',                 lolaWin: true  },
-    { label: 'Best for',                lola: 'Focused execution, transparent',     them: 'One-vendor full-stack',           lolaWin: false },
+    { label: 'Best for',                lola: 'Owners who want it handled',     them: 'One-vendor full-stack',           lolaWin: false },
   ],
   faqs: [
     {
       q: 'Is Hibu a good fit for a single-location service business?',
-      a: "Depends on what you actually need. If you need a website rebuild, paid ads, SEO, and social all from one shop, Hibu's full-stack model is convenient. If you have a working site and just want local SEO + AI search visibility done right, Lola is the more focused play at transparent pricing.",
+      a: "Depends on what you actually need. If you need a website rebuild, paid ads, SEO, and social all from one shop, Hibu's full-stack model is convenient. If you want one person to handle your website, Google profile, reviews and follow-up at a price you can see, that's us.",
     },
     {
-      q: 'How does Lola compare to Hibu on price?',
-      a: "Hibu doesn't publish pricing — reported engagements range from ~$300/mo (basic listings) to $2,500+/mo (full stack). Lola publishes its pricing up front: plans from $497/month. You see exactly what you'll pay before any call.",
+      q: 'How does Coach Ty Leads compare to Hibu on price?',
+      a: "Hibu doesn't publish pricing — reported engagements range from ~$300/mo (basic listings) to $2,500+/mo (full stack). Coach Ty Leads publishes its pricing up front: plans from $497/month. You see exactly what you'll pay before any call.",
     },
     {
-      q: 'Can I move from Hibu to Lola mid-contract?',
-      a: "Most Hibu contracts are annual. We'll help you run Lola in parallel during the remainder so you don't lose data continuity, then transition cleanly. Text me and we'll plan the handoff — no call required.",
+      q: 'Can I move from Hibu to Coach Ty Leads mid-contract?',
+      a: "Most Hibu contracts are annual. Ty can start while your term runs out, then take over the rest when it ends. Text me and we'll plan it. No call required.",
     },
     {
-      q: 'Does Lola do paid ads or websites like Hibu?',
-      a: "Websites yes, paid ads no. Lola's Growth System plan includes a conversion-focused website build; if you already have a usable site, the entry plan focuses on local SEO + AI search. Lola doesn't manage paid ads — many clients use a specialist for that and have us own the organic + AI side.",
+      q: 'Does Coach Ty Leads do paid ads or websites like Hibu?',
+      a: "Websites yes, paid ads no. Your website is built as part of the plan, or we work on the one you have. If you want ads too, use a specialist for those and let us handle the rest.",
     },
     {
       q: 'Does Hibu do AI search visibility?',
-      a: "Not as a primary offering. Hibu's SEO is traditional Google-focused. Lola tracks and optimizes how ChatGPT, Perplexity, Gemini, and Google AI Overviews recommend you — the angle Hibu doesn't lead with.",
+      a: "Not as a primary offering. Hibu's SEO is traditional Google-focused. Here it's part of the monthly work, though nobody can promise an AI recommendation.",
     },
   ],
 };
@@ -503,32 +503,32 @@ const LSA: Competitor = {
     'You only pay for leads, not clicks, so the cost maps cleanly to jobs',
   ],
   whereLolaWins: [
-    'The moment you stop paying LSA, the leads stop that day. Organic ranking keeps working',
-    'LSA does not put you in ChatGPT, Perplexity, or Google AI Overviews — that is the whole point of Lola',
+    'The moment you stop paying LSA, the leads stop that day. Your website, profile and reviews stay yours',
+    'LSA is an ad slot. It does nothing for your website, your reviews or your follow-up. We do that work for you',
     'Your spend does not scale with each lead — LSA charges per lead and rises with competition',
     'Your website, reviews, and content are assets you own; ad placement is rented',
   ],
   table: [
     { label: 'Cost model', lola: 'Flat monthly — from $497 + one-time setup', them: 'Per lead, ongoing, forever', lolaWin: true },
     { label: 'Speed to first lead', lola: 'Weeks — compounds', them: 'Days once approved', lolaWin: false },
-    { label: 'Stops when you stop paying', lola: 'No — ranking persists', them: 'Yes, immediately', lolaWin: true },
+    { label: 'Stops when you stop paying', lola: 'No. What we built stays yours', them: 'Yes, immediately', lolaWin: true },
     { label: 'Trust badge', lola: 'Reviews + real site', them: 'Google Guaranteed ✓', lolaWin: false },
-    { label: 'Shows up in AI answers', lola: 'Yes — the core product', them: 'No', lolaWin: true },
+    { label: 'Shows up in AI answers', lola: 'Worked on, never guaranteed', them: 'No', lolaWin: true },
     { label: 'Screening required', lola: 'None', them: 'Background check + license + insurance', lolaWin: false },
     { label: 'Best for', lola: 'Building visibility you keep', them: 'Filling the calendar right now', lolaWin: false },
   ],
   faqs: [
     {
       q: 'Are Google Local Service Ads worth it for a local contractor?',
-      a: "Usually yes, if you can carry the budget — LSA puts you above the map pack and the Google Guaranteed badge genuinely converts. The catch is that it is rented: the day you stop paying, the leads stop. It is the fastest way to fill a slow week, and the most expensive way to stay visible for years.",
+      a: "Usually yes, if you can carry the budget — LSA puts you above the map pack and the Google Guaranteed badge genuinely converts. The catch is that it is rented: the day you stop paying, the leads stop. It is the fastest way to fill a slow week, and an expensive way to stay visible for years.",
     },
     {
       q: 'Should I run Local Service Ads or SEO?',
-      a: "Both, in that order, if cash allows. LSA buys you leads this week while organic is still compounding; organic is what stops you needing LSA forever. Anyone who tells you to pick one is selling the one they happen to offer — we sell the organic side and we still tell contractors to run LSA when they need work now.",
+      a: "Both, in that order, if cash allows. LSA buys you leads this week while organic is still compounding; organic is what makes you less dependent on it. Anyone who tells you to pick one is selling the one they happen to offer — we sell the organic side and we still tell contractors to run LSA when they need work now.",
     },
     {
       q: 'Do Local Service Ads help me show up in ChatGPT or Google AI answers?',
-      a: 'No. LSA is ad placement inside Google Search. When someone asks ChatGPT, Perplexity, or Gemini for a pressure washer in their town, the answer is built from what those models can read about your business — your site, your profile, your reviews. Paid placement does not enter into it. That gap is the reason Lola exists.',
+      a: 'No. LSA is ad placement inside Google Search. When someone asks ChatGPT, Perplexity, or Gemini for a pressure washer in their town, the answer is built from what those models can read about your business — your site, your profile, your reviews. Paid placement does not enter into it. That gap is part of what we work on.',
     },
     {
       q: 'What does Google Guaranteed actually require?',
@@ -583,7 +583,7 @@ export default function VsPage({ slug }: { slug: string }) {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
           { '@type': 'ListItem', position: 2, name: 'Compare', item: `${SITE_ORIGIN}/vs` },
-          { '@type': 'ListItem', position: 3, name: `Lola vs ${c.name}`, item: url },
+          { '@type': 'ListItem', position: 3, name: `Coach Ty Leads vs ${c.name}`, item: url },
         ],
       },
     ];
@@ -618,7 +618,7 @@ export default function VsPage({ slug }: { slug: string }) {
       <main className="flex flex-1 flex-col items-center justify-center py-32 text-center">
         <h2 className="text-2xl font-semibold text-ink">Comparison not found.</h2>
         <p className="mt-3 max-w-md text-base text-ink-3">
-          We compare Lola to a short list of direct competitors. See the homepage to find Lola.
+          We compare Coach Ty Leads to a short list of direct competitors. Head back to the homepage.
         </p>
         <a href="/" className="mt-8 text-gold underline-offset-2 hover:underline">
           Back to home →
@@ -651,7 +651,7 @@ export default function VsPage({ slug }: { slug: string }) {
           className="mt-4 font-bold leading-[1.05] tracking-[-0.02em] text-ink"
           style={{ fontSize: 'clamp(2.25rem, 5vw, 4rem)' }}
         >
-          Lola SEO{' '}
+          Coach Ty Leads{' '}
           <span className="bg-gradient-to-br from-gold-hi via-gold-bright to-gold bg-clip-text text-transparent">
             vs {c.name}
           </span>
@@ -659,7 +659,7 @@ export default function VsPage({ slug }: { slug: string }) {
 
         <p className="mt-5 max-w-[720px] text-[16px] leading-[1.6] text-ink-2 sm:text-[18px]">
           {c.oneLine} Here&apos;s an honest look at where {c.name} is the right pick — and where
-          Lola is the better fit.
+          Coach Ty Leads is the better fit.
         </p>
 
         <p className="mt-3 text-[12px] text-ink-4">
@@ -690,7 +690,7 @@ export default function VsPage({ slug }: { slug: string }) {
 
           <div className="rounded-[14px] border border-gold/40 bg-gradient-to-br from-gold/[0.06] via-transparent to-transparent p-5 shadow-[0_0_24px_rgba(212,175,55,0.10)] sm:p-6">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-              Pick Lola if…
+              Pick Coach Ty Leads if…
             </p>
             <ul className="mt-3 flex flex-col gap-2.5">
               {c.tldr.pickLolaIf.map((row) => (
@@ -713,7 +713,7 @@ export default function VsPage({ slug }: { slug: string }) {
           className="mt-3 font-bold leading-[1.1] tracking-[-0.02em] text-ink"
           style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.25rem)' }}
         >
-          The honest feature compare.
+          The honest compare.
         </h2>
 
         <div className="mt-6 overflow-x-auto rounded-2xl border border-white/[0.08]">
@@ -722,7 +722,7 @@ export default function VsPage({ slug }: { slug: string }) {
               <tr>
                 <th className="px-4 py-3 text-ink-3 sm:px-5 sm:py-4"></th>
                 <th className="border-l-2 border-gold/50 bg-gold/[0.06] px-4 py-3 text-gold sm:px-5 sm:py-4">
-                  Lola
+                  Coach Ty Leads
                   <span className="block text-[10px] font-normal text-gold/85">{LOLA_PRICE}</span>
                   <span className="block text-[10px] font-normal text-gold/70">{LOLA_MODEL}</span>
                 </th>
@@ -775,7 +775,7 @@ export default function VsPage({ slug }: { slug: string }) {
       {/* ── WHERE LOLA WINS ───────────────────────────────── */}
       <section className="mt-14 sm:mt-20">
         <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">
-          Where Lola wins
+          Where Coach Ty Leads wins
         </p>
         <h2
           className="mt-3 font-bold leading-[1.1] tracking-[-0.02em] text-ink"
@@ -843,8 +843,8 @@ export default function VsPage({ slug }: { slug: string }) {
           See where you actually stand.
         </h2>
         <p className="mx-auto mt-4 max-w-[560px] text-[15px] leading-[1.55] text-ink-2 sm:text-[16px]">
-          Run the free 60-second Growth Score — or just start. Either way you&apos;ll
-          know within a week whether Lola or {c.name} is the right fit.
+          Get your free Growth Score and see what needs fixing. If you want it done for you, Ty does
+          the work. If {c.name} fits better, go with them.
         </p>
         <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <a
@@ -872,7 +872,7 @@ export default function VsPage({ slug }: { slug: string }) {
           with them, which is exactly why we want to be fair about where they win.
           {' '}<a href={c.url} target="_blank" rel="noopener noreferrer" className="text-gold underline-offset-2 hover:underline">
             Visit {c.name} ↗
-          </a>{' '}— if they&apos;re the better fit, go win with them. If Lola is, {GUARANTEE.short.toLowerCase()}
+          </a>{' '}— if they&apos;re the better fit, go win with them. If we are, {GUARANTEE.short.toLowerCase()}
         </p>
       </section>
 

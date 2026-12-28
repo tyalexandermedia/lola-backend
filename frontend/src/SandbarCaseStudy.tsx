@@ -92,15 +92,14 @@ export default function SandbarCaseStudy() {
         >
           Sandbar Soft Wash —{' '}
           <span className="bg-gradient-to-br from-gold-hi via-gold-bright to-gold bg-clip-text text-transparent">
-            the business Lola was built for
+            the first business Ty did this for
           </span>
           .
         </h1>
         <p className="mt-5 max-w-[720px] text-[16px] leading-[1.6] text-ink-2 sm:text-[18px]">
-          The original proof story. Lola was built to fix Sandbar — a
-          15+ year pressure-washing business in Holiday, FL, Trident Master Certified for pavers. Great
-          work, dialed crew, near-invisible on Google. Here&apos;s what the playbook actually
-          did. See the live site at{' '}
+          Sandbar is a 15+ year pressure-washing business in Holiday, FL, Trident Master Certified for pavers. Great
+          work, dialed crew, near-invisible on Google. Here&apos;s what Ty did for them
+          while they stayed on the job. See the live site at{' '}
           <a href="https://www.sandbarsoftwash.com" target="_blank" rel="noreferrer" className="text-gold underline-offset-2 hover:underline">sandbarsoftwash.com</a>.
         </p>
 
@@ -146,7 +145,7 @@ export default function SandbarCaseStudy() {
             <ul className="mt-3 flex flex-col gap-2.5 text-[14px] leading-[1.55] text-ink-2 sm:text-[15px]">
               <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Family-owned soft wash + pressure washing operation in Holiday, FL</span></li>
               <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Trident Master Certified for pavers · eco-friendly chemicals · fully insured</span></li>
-              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>The first business on this system — the reason Lola exists</span></li>
+              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>The first business Ty did this for</span></li>
               <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Service area covers 20+ cities across Tampa Bay + Pinellas County</span></li>
             </ul>
           </div>
@@ -156,10 +155,10 @@ export default function SandbarCaseStudy() {
               What was leaking
             </p>
             <ul className="mt-3 flex flex-col gap-2.5 text-[14px] leading-[1.55] text-white sm:text-[15px]">
-              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Word-of-mouth + referrals were the entire pipeline — no Google flow</span></li>
-              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Google Business Profile underbuilt: thin categories, sparse photos, no posts</span></li>
-              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Citation gaps and NAP inconsistency across the directories that actually move local rankings</span></li>
-              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Site had no LocalBusiness schema — AI agents had to guess what the business was</span></li>
+              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Every job came from word of mouth and referrals, almost none from Google</span></li>
+              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>A bare Google profile: few categories, few photos, no posts</span></li>
+              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>Name, address and phone didn&apos;t match across the directories Google checks</span></li>
+              <li className="flex items-start gap-2"><span aria-hidden className="mt-1 text-gold">→</span><span>The website never told Google or AI, in a form they can read, what the business was</span></li>
             </ul>
           </div>
         </div>
@@ -168,40 +167,40 @@ export default function SandbarCaseStudy() {
       {/* ── THE PLAYBOOK ──────────────────────────────────── */}
       <section className="mt-14 sm:mt-20">
         <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">
-          What we did
+          What Ty did for them
         </p>
         <h2
           className="mt-3 font-bold leading-[1.1] tracking-[-0.02em] text-white"
           style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.25rem)' }}
         >
-          The first-30-days playbook — exact moves.
+          The first 30 days, step by step.
         </h2>
 
         <div className="mt-8 flex flex-col gap-5">
           {[
             {
               w: 'Week 1',
-              h: 'GBP rebuild + Growth Score',
-              body: 'Ran the full Lola Growth Score. Rebuilt Google Business Profile: primary + secondary categories, full service list, hours, photo cadence, first GBP posts. Pulled the existing citation footprint and identified the NAP-inconsistent listings to fix.',
-              moves: ['Full Lola Growth Score run', 'GBP categories + service list rebuilt', 'Photo cadence started (weekly batches)', 'Citation footprint mapped'],
+              h: 'Rebuilt their Google profile',
+              body: 'Ran a Growth Score to see what was wrong. Rebuilt the Google profile: the right categories, the full service list, hours, photos and first posts. Then found every listing with the wrong name, address or phone.',
+              moves: ['Growth Score run', 'Categories and services rebuilt', 'Photos added', 'Wrong listings found'],
             },
             {
               w: 'Week 2',
-              h: 'Citation cleanup + on-page',
-              body: 'Fixed NAP across the top 10 high-authority directories for the soft-wash + pressure-washing categories. Added LocalBusiness schema (and the proper subtypes) so AI agents have a clean entity to reference. Tightened title tags + meta to match Palm Harbor intent queries.',
-              moves: ['Top 10 directories NAP-corrected', 'LocalBusiness JSON-LD shipped', 'Title + meta tags tuned for local intent', 'On-page schema validated'],
+              h: 'Fixed the listings and the website',
+              body: 'Corrected the name, address and phone on the top 10 directories for soft washing and pressure washing. Set up the website so Google and AI can read what the business does and where, and rewrote the page titles to match what people nearby search for.',
+              moves: ['Top 10 directories corrected', 'Business details readable by Google and AI', 'Page titles rewritten for local searches'],
             },
             {
               w: 'Week 3',
-              h: 'AI search + review velocity',
-              body: 'Started tracking what AI agents (Claude in AI Mode) said when asked the high-intent queries — "best pressure washer in Palm Harbor," etc. Stood up the review-request system so post-service text + email asks land within 24 hours of every job.',
-              moves: ['AI Mode tracker running on 6 high-intent prompts', 'Review-request automation live (SMS + email)', 'Ranking tracker live — every snapshot logged'],
+              h: 'Set up the review requests',
+              body: 'Set it up so customers get asked for a review after the job without anyone having to remember. Started checking what AI says when someone asks for the "best pressure washer in Palm Harbor."',
+              moves: ['Customers asked for reviews after the job', 'AI answers checked on 6 searches'],
             },
             {
               w: 'Ongoing',
-              h: 'Every week, more visible',
-              body: 'The same proven checklist runs every week, and you can see exactly what got done on your client dashboard. We also track whether ChatGPT, Perplexity, and Gemini name Sandbar when people ask for a pressure washer — and who they name instead when they don’t.',
-              moves: ['Fresh Google posts weekly', 'Review request after every job', 'AI answers tracked weekly', 'Checked every month'],
+              h: 'Still running it',
+              body: 'Ty didn’t hand over a login and leave. He put their prices online so customers can price the job by address, pick a day and prepay, and he still runs the site and the follow-up.',
+              moves: ['Prices online by address', 'Missed calls texted back', 'Review requests after jobs', 'Paid jobs counted in their CRM'],
             },
           ].map((p) => (
             <div key={p.w} className="rounded-[14px] border border-white/[0.08] bg-white/[0.02] p-5 sm:p-7">
@@ -236,13 +235,13 @@ export default function SandbarCaseStudy() {
           className="mt-3 font-bold leading-[1.1] tracking-[-0.02em] text-white"
           style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.25rem)' }}
         >
-          Same playbook every Lola client gets.
+          The same work you&apos;d get.
         </h2>
         <p className="mt-4 max-w-[720px] text-[15px] leading-[1.6] text-ink-2 sm:text-[16px]">
           What we promised at the start of the engagement: <span className="text-white font-semibold">visibility, clicks, calls,
           form fills.</span> What the first month built: a Google Business Profile that
-          finally looks like a 15-year operation, a clean citation footprint, schema AI
-          agents can actually read, and an instant-price site that turns visits into booked
+          finally looks like a 15-year operation, matching listings, business details Google and AI
+          can actually read, and a site with prices on it that turns visits into booked
           jobs. Since Sep 29 that has come to 20 paid jobs worth $15,109, counted in
           Sandbar&apos;s own CRM. Closing the leads is still on
           the crew — that&apos;s the craft, and they&apos;re great at it.
@@ -283,7 +282,7 @@ export default function SandbarCaseStudy() {
           Honest fine print
         </p>
         <p className="mt-3 text-[14px] leading-[1.6] text-ink-2 sm:text-[15px]">
-          Sandbar was the first business on this system and the reason Lola was built. We
+          Sandbar was the first business Ty did this for. We
           built and tested everything there before offering it to anyone else. The numbers on this page are facts about the business itself (20+ cities,
           15+ years) and the 20 paid jobs worth $15,109 counted in Sandbar&apos;s own CRM since
           Sep 29. Ranking and review results stay off this page until we have
@@ -294,24 +293,24 @@ export default function SandbarCaseStudy() {
       {/* ── CTA ───────────────────────────────────────────── */}
       <section className="mt-12 rounded-3xl border border-gold/40 bg-gradient-to-br from-gold/[0.10] via-gold-deep/[0.05] to-gold/[0.16] p-7 text-center shadow-[0_0_44px_rgba(212,175,55,0.15)] sm:mt-16 sm:p-12">
         <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">
-          Same playbook
+          Your turn
         </p>
         <h2
           className="mt-4 font-bold leading-[1.1] tracking-[-0.02em] text-white"
           style={{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)' }}
         >
-          Run the playbook on your business.
+          Want this done for your business?
         </h2>
         <p className="mx-auto mt-4 max-w-[560px] text-[15px] leading-[1.55] text-ink-2 sm:text-[16px]">
-          Get your AI Visibility Score in 60 seconds — same five categories Sandbar
-          ran against — then run the same playbook on yours.
+          Get your free Growth Score to see what needs fixing. Then Ty does the work,
+          the same way he did it for Sandbar.
         </p>
         <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <a
             href="/growth-score"
             className="inline-flex h-14 items-center justify-center gap-2 rounded-[12px] bg-gradient-to-r from-gold via-gold-bright to-gold bg-[length:200%_100%] bg-left px-7 text-[14px] font-bold uppercase tracking-[0.05em] text-on-gold shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_20px_rgba(212,175,55,0.32)] transition-all hover:bg-right hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_32px_rgba(212,175,55,0.55)] sm:h-16 sm:text-[15px]"
           >
-            Run the free Growth Score →
+            Get my free Growth Score →
           </a>
           <a
             href={startHref()}
