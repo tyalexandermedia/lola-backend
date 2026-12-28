@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { API_URL } from './api';
 import { formatNumber } from './AuditFlow';
+import AdminPayLink from './AdminPayLink';
 
 type Filter = 'all' | 'warm' | 'hot';
 
@@ -134,7 +135,9 @@ export default function AdminLeads() {
         </button>
       </div>
 
-      <div className="mt-5 inline-flex gap-1 rounded-2xl border border-slate-800 bg-slate-900/60 p-1 text-sm">
+      <AdminPayLink adminKey={key} />
+
+      <div className="mt-5 inline-flex gap-1 self-start rounded-2xl border border-slate-800 bg-slate-900/60 p-1 text-sm">
         {(['all', 'warm', 'hot'] as Filter[]).map((f) => (
           <button
             key={f}

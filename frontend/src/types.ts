@@ -22,6 +22,8 @@ export interface SignalStatus {
   weight: number;
   value: number;
   available: boolean;
+  /** missing: looked for and not there, so 0. unverified: couldn't be checked. */
+  status?: 'scored' | 'missing' | 'unverified';
 }
 
 export type Impact = 'critical' | 'high' | 'medium' | 'low';

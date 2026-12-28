@@ -218,3 +218,22 @@ Growth Score saves the lead before scoring starts. Both depend on
 `GHL_PRICE_TOKEN` in Vercel, so rotating that token means updating it there.
 `GHL_ALERT_EMAIL` changes where alerts go; previews send none. Leave
 `GHL_INBOUND_WEBHOOK_URL` off, or leads will be saved twice.
+
+## 2026-12-28 — D-018: The Growth Score only pays for what it can see
+
+**Decision.** Every check ends as scored, missing (0, still counted) or
+unverified (no credit, left out, named on the report). A Google listing only
+counts when its name, website or phone matches the business that was asked
+about. The rules live in `audits/growth_score.py`, tested by
+`test_growth_score.py`.
+
+**Why.** A made-up business with no website scored 82, "top tier". Google always
+returns its closest guess, so the score used another company's reviews, and the
+website checks that failed were dropped instead of counted as 0. A real business
+on Google with no website could score 91.
+
+**Consequences.** No website now caps out around 50. With a fifth or more of the
+weight unverified the score stops at 79; with more than half unverified there is
+no number. Business-name autofill and the outreach grader use the same match.
+The admin page (`/admin/leads`) can make a payment link for an approved client;
+the admin key is only ever what Ty types, and the server checks it.

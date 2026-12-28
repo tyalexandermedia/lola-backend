@@ -26,6 +26,7 @@ from typing import List, Optional
 
 import httpx
 
+from audits.growth_score import listing_matches
 from db.api_cache import cache_get, cache_set
 
 # ── Keys ────────────────────────────────────────────────────
@@ -86,11 +87,17 @@ class ApiBudget:
 # ── PageSpeed ───────────────────────────────────────────────
 
 
+def _lighthouse_points(categories: dict, key: str) -> Optional[int]:
+    """0-100, or None when Lighthouse couldn't score it. A real 0 stays a 0."""
+    score = (categories.get(key) or {}).get("score")
+    return None if score is None else int(round(score * 100))
+
+
 async def get_page_speed(
     client: httpx.AsyncClient, website: str, budget: ApiBudget
 ) -> dict:
-    fallback = {"ok": False, "performance": 50, "accessibility": 50, "seo": 50}
-    if not GOOGLE_PAGESPEED_KEY or not budget.can_spend(1):
+    fallback = {"ok": False, "performance": None, "accessibility": None, "seo": None}
+    if not website or not GOOGLE_PAGESPEED_KEY or not budget.can_spend(1):
         return fallback
 
     cache_params = {"website": website, "strategy": "mobile"}
@@ -125,9 +132,9 @@ async def get_page_speed(
         cats = body["lighthouseResult"].get("categories", {})
         result = {
             "ok": True,
-            "performance": int((cats.get("performance", {}).get("score") or 0.5) * 100),
-            "accessibility": int((cats.get("accessibility", {}).get("score") or 0.5) * 100),
-            "seo": int((cats.get("seo", {}).get("score") or 0.5) * 100),
+            "performance": _lighthouse_points(cats, "performance"),
+            "accessibility": _lighthouse_points(cats, "accessibility"),
+            "seo": _lighthouse_points(cats, "seo"),
         }
         _record_api("pagespeed", True)
         await cache_set("pagespeed", cache_params, result)
@@ -145,7 +152,7 @@ async def get_safe_browsing(
     client: httpx.AsyncClient, website: str, budget: ApiBudget
 ) -> dict:
     fallback = {"ok": False, "is_safe": True}
-    if not GOOGLE_SAFE_BROWSING_KEY or not budget.can_spend(1):
+    if not website or not GOOGLE_SAFE_BROWSING_KEY or not budget.can_spend(1):
         return fallback
 
     cache_params = {"website": website}
@@ -217,9 +224,16 @@ PLACES_FIELD_MASK = ",".join(
 )
 
 
-def _blank_business_info(business_name: str, place_id: Optional[str] = None) -> dict:
+def _blank_business_info(
+    business_name: str, place_id: Optional[str] = None, searched: bool = False
+) -> dict:
+    """
+    `searched` is True when Google answered and had nothing for this business,
+    False when the lookup itself couldn't run. The score treats those differently.
+    """
     return {
         "ok": False,
+        "searched": searched,
         "name": business_name,
         "address": "",
         "phone": "",
@@ -234,23 +248,64 @@ def _blank_business_info(business_name: str, place_id: Optional[str] = None) -> 
     }
 
 
-async def get_business_info(
-    client: httpx.AsyncClient,
-    business_name: str,
-    city: str,
-    budget: ApiBudget,
-) -> dict:
+def _place_to_business_info(p: dict, business_name: str) -> dict:
+    review_count = p.get("userRatingCount", 0)
+    signals = sum(
+        [
+            bool(p.get("websiteUri")),
+            bool(p.get("regularOpeningHours")),
+            len(p.get("photos") or []) > 0,
+            review_count > 0,
+            bool(p.get("formattedAddress")),
+            bool(p.get("nationalPhoneNumber")),
+        ]
+    )
+    confidence = "high" if signals >= 5 else "medium" if signals >= 3 else "low"
+
+    return {
+        "ok": True,
+        "searched": True,
+        "name": (p.get("displayName") or {}).get("text") or business_name,
+        "address": p.get("formattedAddress", ""),
+        "phone": p.get("nationalPhoneNumber", ""),
+        "website": p.get("websiteUri", ""),
+        "rating": p.get("rating", 0),
+        "review_count": review_count,
+        "business_status": p.get("businessStatus"),
+        "place_id": p.get("id"),
+        "place_url": p.get("googleMapsUri"),
+        "verified": None,
+        "verification_confidence": confidence,
+        "primary_category": p.get("primaryType"),
+        "all_categories": p.get("types", []),
+        "has_hours": bool(p.get("regularOpeningHours")),
+        "photo_count": len(p.get("photos") or []),
+        "recent_reviews": [
+            {
+                "rating": r.get("rating"),
+                "text": ((r.get("text") or {}).get("text") or "")[:300],
+                "author": (r.get("authorAttribution") or {}).get("displayName"),
+                "time": r.get("publishTime"),
+            }
+            for r in (p.get("reviews") or [])[:5]
+        ],
+    }
+
+
+async def _search_places(
+    client: httpx.AsyncClient, business_name: str, city: str, budget: ApiBudget
+) -> Optional[List[dict]]:
     """
-    Single-call lookup against the NEW Places API. Replaces the deprecated
-    legacy findplacefromtext + details two-call sequence.
+    Single-call lookup against the NEW Places API. Returns Google's first few
+    results, best first; [] when it found none; None when the lookup failed.
     """
     if not GOOGLE_PLACES_KEY or not budget.can_spend(1):
-        return _blank_business_info(business_name)
+        return None
 
-    cache_params = {"name": business_name, "city": city}
+    cache_params = {"name": business_name, "city": city, "results": 5}
     cached = await cache_get("places", cache_params)
     if cached:
-        return cached
+        return cached["places"]
 
     try:
         budget.spend(1)
@@ -265,70 +320,62 @@ async def get_business_info(
             timeout=API_TIMEOUT,
         )
         if resp.status_code != 200:
-            err = f"HTTP {resp.status_code}: {resp.text[:160]}"
-            _record_api("places", False, err)
-            return _blank_business_info(business_name)
+            _record_api("places", False, f"HTTP {resp.status_code}: {resp.text[:160]}")
+            return None
 
         body = resp.json()
         if "error" in body:
-            err = body.get("error", {}).get("message", "")
-            _record_api("places", False, err)
-            return _blank_business_info(business_name)
+            _record_api("places", False, body.get("error", {}).get("message", ""))
+            return None
 
-        places = body.get("places") or []
-        if not places:
-            _record_api("places", True)
-            return _blank_business_info(business_name)
-
-        p = places[0]
-        review_count = p.get("userRatingCount", 0)
-        signals = sum(
-            [
-                bool(p.get("websiteUri")),
-                bool(p.get("regularOpeningHours")),
-                len(p.get("photos") or []) > 0,
-                review_count > 0,
-                bool(p.get("formattedAddress")),
-                bool(p.get("nationalPhoneNumber")),
-            ]
-        )
-        confidence = "high" if signals >= 5 else "medium" if signals >= 3 else "low"
-
-        result = {
-            "ok": True,
-            "name": (p.get("displayName") or {}).get("text") or business_name,
-            "address": p.get("formattedAddress", ""),
-            "phone": p.get("nationalPhoneNumber", ""),
-            "website": p.get("websiteUri", ""),
-            "rating": p.get("rating", 0),
-            "review_count": review_count,
-            "business_status": p.get("businessStatus"),
-            "place_id": p.get("id"),
-            "place_url": p.get("googleMapsUri"),
-            "verified": None,
-            "verification_confidence": confidence,
-            "primary_category": p.get("primaryType"),
-            "all_categories": p.get("types", []),
-            "has_hours": bool(p.get("regularOpeningHours")),
-            "photo_count": len(p.get("photos") or []),
-            "recent_reviews": [
-                {
-                    "rating": r.get("rating"),
-                    "text": ((r.get("text") or {}).get("text") or "")[:300],
-                    "author": (r.get("authorAttribution") or {}).get("displayName"),
-                    "time": r.get("publishTime"),
-                }
-                for r in (p.get("reviews") or [])[:5]
-            ],
-        }
+        found = [
+            _place_to_business_info(p, business_name)
+            for p in (body.get("places") or [])[:5]
+        ]
         _record_api("places", True)
-        await cache_set("places", cache_params, result)
-        return result
+        await cache_set("places", cache_params, {"places": found})
+        return found
     except Exception as e:
         print(f"Places error: {e}")
         traceback.print_exc()
         _record_api("places", False, str(e))
-        return _blank_business_info(business_name)
+        return None
+
+
+async def get_business_info(
+    client: httpx.AsyncClient,
+    business_name: str,
+    city: str,
+    budget: ApiBudget,
+) -> dict:
+    """
+    Google's top result for a search, whoever it belongs to. For an admin who
+    will look at the answer. Anything that grades or fills in a business on its
+    own should use find_business_listing().
+    """
+    places = await _search_places(client, business_name, city, budget)
+    if not places:
+        return _blank_business_info(business_name, searched=places is not None)
+    return dict(places[0])
+
+
+async def find_business_listing(
+    client: httpx.AsyncClient,
+    business_name: str,
+    city: str,
+    budget: ApiBudget,
+    website: str = "",
+    phone: str = "",
+) -> dict:
+    """
+    The Google listing that belongs to this business, or a blank one. Google
+    always offers its closest guess, so the guess has to match before we use it.
+    """
+    places = await _search_places(client, business_name, city, budget)
+    for listing in places or []:
+        if listing_matches(listing, business_name, city, website, phone):
+            return dict(listing)
+    return _blank_business_info(business_name, searched=places is not None)
 
 
 # ── Custom Search ───────────────────────────────────────────

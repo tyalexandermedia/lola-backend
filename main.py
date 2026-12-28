@@ -83,7 +83,7 @@ from api_clients.google_apis import (
     ApiBudget,
     get_page_speed,
     get_safe_browsing,
-    get_business_info,
+    find_business_listing,
     get_competitors,
 )
 from db.outreach import (
@@ -318,6 +318,13 @@ from audits.page_seo_checks import (  # noqa: E402
     to_recommendations as page_seo_to_recommendations,
 )
 from audits.schema_generator import suggested_schemas_for_audit  # noqa: E402
+from audits.growth_score import (  # noqa: E402
+    compute_home_services_score,
+    listing_status,
+    score_basis,
+    website_status,
+    website_to_check,
+)
 
 
 GOOGLE_PAGESPEED_KEY = os.getenv("GOOGLE_PAGESPEED_API_KEY", "").strip() or None
@@ -440,6 +447,7 @@ class AuditResponse(BaseModel):
     competitors: List[dict]
     categories: dict
     signals: dict
+    score_basis: Optional[dict] = None
     recommendations: List[Recommendation]
     page_seo: Optional[dict] = None
     agent_readiness: Optional[dict] = None
@@ -537,16 +545,6 @@ def get_grade(score: int) -> tuple:
 
 
 
-# ── PHASE 1 HOME SERVICES SCORING ───────────────────────────
-#
-# Home services contractors rank on GBP completeness, reviews, mobile speed,
-# and local trust. Weights below reflect that priority. Each signal is 0-100;
-# missing signals are excluded from the denominator (graceful degradation, not
-# a zero penalty for an unavailable API).
-
-CONFIDENCE_TO_SCORE = {"high": 90, "medium": 65, "low": 35}
-
-
 def compute_agent_readiness_score(
     page_speed: dict, business_info: dict, safe_browsing: dict
 ) -> dict:
@@ -595,14 +593,14 @@ def compute_agent_readiness_score(
 
     # 4. Content Depth (15) — Lighthouse SEO + a11y
     if ps_ok:
-        content_pts = int(15 * ((page_speed.get("seo", 50) + page_speed.get("accessibility", 50)) / 200))
+        content_pts = int(15 * (((page_speed.get("seo") or 0) + (page_speed.get("accessibility") or 0)) / 200))
     else:
         content_pts = 0
 
     # 5. Technical Foundation (15) — Lighthouse perf + Safe Browsing clean
     if ps_ok:
-        perf_component = page_speed.get("performance", 50) / 100
-        safety_component = 1.0 if (not sb_ok or is_safe) else 0.0
+        perf_component = (page_speed.get("performance") or 0) / 100
+        safety_component = 1.0 if (sb_ok and is_safe) else 0.0
         tech_pts = int(15 * (0.7 * perf_component + 0.3 * safety_component))
     else:
         tech_pts = 0
@@ -635,101 +633,6 @@ def compute_agent_readiness_score(
     }
 
 
-def compute_home_services_score(
-    page_speed: dict, business_info: dict, safe_browsing: dict
-) -> tuple:
-    """Returns (total_score, category_scores, signal_status)."""
-    entries = []
-
-    # GBP completeness — 25%
-    confidence = business_info.get("verification_confidence", "low")
-    entries.append(
-        (
-            "gbp_completeness",
-            25,
-            CONFIDENCE_TO_SCORE.get(confidence, 35),
-            bool(business_info.get("ok", False)),
-        )
-    )
-
-    # Reviews + rating — 20%
-    rating = float(business_info.get("rating") or 0)
-    review_count = int(business_info.get("review_count") or 0)
-    if business_info.get("ok") and review_count > 0:
-        rating_pts = (rating / 5.0) * 100 if rating else 0
-        count_pts = min(100, (review_count / 50.0) * 100)
-        review_score = int(0.6 * rating_pts + 0.4 * count_pts)
-    else:
-        review_score = 0
-    entries.append(
-        (
-            "reviews",
-            20,
-            review_score,
-            bool(business_info.get("ok", False)) and review_count > 0,
-        )
-    )
-
-    # Mobile speed — 20%
-    entries.append(
-        ("mobile_speed", 20, page_speed.get("performance", 50), bool(page_speed.get("ok", False)))
-    )
-
-    # SEO basics (Lighthouse SEO) — 10%
-    entries.append(
-        ("seo_basics", 10, page_speed.get("seo", 50), bool(page_speed.get("ok", False)))
-    )
-
-    # Accessibility — 10%
-    entries.append(
-        (
-            "accessibility",
-            10,
-            page_speed.get("accessibility", 50),
-            bool(page_speed.get("ok", False)),
-        )
-    )
-
-    # Local trust (address + phone present) — 10%
-    local_pts = 0
-    if business_info.get("address"):
-        local_pts += 50
-    if business_info.get("phone"):
-        local_pts += 50
-    entries.append(("local_trust", 10, local_pts, bool(business_info.get("ok", False))))
-
-    # Safe browsing — 5%. Only counted when the API actually responded;
-    # otherwise we have no idea whether the site is safe, so we say so
-    # instead of optimistically pretending it's clean.
-    sb_ok = bool(safe_browsing.get("ok", False))
-    entries.append(
-        ("safety", 5, 100 if safe_browsing.get("is_safe", True) else 0, sb_ok)
-    )
-
-    available_weight = sum(w for _, w, _, ok in entries if ok)
-    total_weight = sum(w for _, w, _, _ in entries)
-
-    # If fewer than 30% of total weight is available, we don't have enough
-    # signal to grade fairly. Return an explicit "incomplete" sentinel and let
-    # the endpoint surface that to the UI.
-    if available_weight < total_weight * 0.30:
-        return -1, {name: {"score": int(v)} for name, _, v, _ in entries}, {
-            name: {"weight": w, "value": int(v), "available": bool(ok)}
-            for name, w, v, ok in entries
-        }
-
-    weighted = sum(w * v for _, w, v, ok in entries if ok)
-    total_score = int(round(weighted / available_weight))
-    total_score = max(0, min(100, total_score))
-
-    category_scores = {name: {"score": int(v)} for name, _, v, _ in entries}
-    signal_status = {
-        name: {"weight": w, "value": int(v), "available": bool(ok)}
-        for name, w, v, ok in entries
-    }
-    return total_score, category_scores, signal_status
-
-
 # ── RECOMMENDATIONS ───────────────────────────────────────
 #
 # Signal-driven, ranked, capped at 5. Customers don't need 12 things to do —
@@ -741,9 +644,12 @@ _EFFORT_RANK = {"low": 0, "medium": 1, "high": 2}
 
 
 def generate_recommendations(
-    business_info: dict, page_speed: dict, safety: dict
+    business_info: dict, page_speed: dict, safety: dict, site: str = "checked"
 ) -> List[dict]:
+    """`site` is audits.growth_score.website_status()."""
     recs: List[dict] = []
+    has_site = site not in ("none", "not_found")
+    listing = listing_status(business_info)
 
     # Safety first — a flagged site beats every other priority.
     if not safety.get("is_safe", True):
@@ -753,6 +659,31 @@ def generate_recommendations(
             "impact": "critical",
             "effort": "high",
             "category": "safety",
+        })
+
+    if listing == "not_found":
+        recs.append({
+            "title": "We couldn't match your business to a Google listing",
+            "detail": "Search your exact business name on Google. If nothing comes up, set up a free Google Business Profile first: it's how most homeowners find a local company. If yours is there, check that its name, phone and website match what you typed here.",
+            "impact": "critical",
+            "effort": "low",
+            "category": "gbp",
+        })
+    if site == "none":
+        recs.append({
+            "title": "Get a website of your own",
+            "detail": "You told us there's no website yet, so the website part of your score is 0. A fast page with your services, your area and a tap-to-call number gives Google and homeowners somewhere to land.",
+            "impact": "critical",
+            "effort": "medium",
+            "category": "website",
+        })
+    elif site == "not_found":
+        recs.append({
+            "title": "Your website address doesn't lead anywhere",
+            "detail": "Nothing exists at the address you gave us, so visitors can't reach you. Check the spelling first. If it's right, your domain or hosting may have lapsed.",
+            "impact": "critical",
+            "effort": "low",
+            "category": "website",
         })
 
     bi_ok = bool(business_info.get("ok"))
@@ -808,9 +739,13 @@ def generate_recommendations(
         })
 
     ps_ok = bool(page_speed.get("ok"))
-    perf = page_speed.get("performance", 100)
-    seo = page_speed.get("seo", 100)
-    a11y = page_speed.get("accessibility", 100)
+
+    def points(key: str) -> int:
+        # No reading means nothing to recommend, so treat it as fine here.
+        value = page_speed.get(key)
+        return 100 if value is None else value
+
+    perf, seo, a11y = points("performance"), points("seo"), points("accessibility")
 
     if ps_ok and perf < 50:
         recs.append({
@@ -849,7 +784,8 @@ def generate_recommendations(
 
     # Always-on contractor playbook moves, but only added if we have headroom.
     # We never want to push generic advice over data-driven advice.
-    headroom = 5 - len(recs)
+    # "Post photos to your listing" is no use to someone without a listing.
+    headroom = max(0, 5 - len(recs))
     fallback_picks = [
         {
             "title": "Post one photo to your GBP every week",
@@ -857,6 +793,7 @@ def generate_recommendations(
             "impact": "medium",
             "effort": "low",
             "category": "general",
+            "needs": "listing",
         },
         {
             "title": "One service-area page per city you cover",
@@ -864,6 +801,7 @@ def generate_recommendations(
             "impact": "medium",
             "effort": "medium",
             "category": "general",
+            "needs": "website",
         },
         {
             "title": "Click-to-call button above the fold on mobile",
@@ -871,10 +809,12 @@ def generate_recommendations(
             "impact": "medium",
             "effort": "low",
             "category": "general",
+            "needs": "website",
         },
     ]
-    for f in fallback_picks[:headroom]:
-        recs.append(f)
+    usable = {"listing": listing != "not_found", "website": has_site}
+    fallback_picks = [f for f in fallback_picks if usable[f.pop("needs")]]
+    recs.extend(fallback_picks[:headroom])
 
     recs.sort(
         key=lambda r: (
@@ -1199,12 +1139,30 @@ P.S. — That {total_score} score means you're already doing the hard part. The 
 # subset here so the API always has a Day-0 message ready without re-parsing
 # the markdown on every request.
 
-def lola_message_for(segment: str, business_name: str) -> str:
+def lola_message_for(
+    segment: str, business_name: str, site: str = "checked", listing: str = "matched"
+) -> str:
     bn = business_name or "your business"
+    no_site = site in ("none", "not_found")
+    if no_site and listing == "not_found":
+        return (
+            f"We couldn't find a website or a Google listing for {bn}. Right now a "
+            "homeowner searching for you finds someone else. Those two come first."
+        )
     if segment == "incomplete":
         return (
-            f"Lola couldn't get enough signal to grade {bn} fairly — Google's APIs "
-            "are quiet on this run. The playbook below is the safe-bet starting point."
+            f"Google didn't answer enough of our checks to score {bn} fairly, and we "
+            "won't guess. The steps below still apply."
+        )
+    if no_site and listing == "matched":
+        return (
+            f"{bn} is on Google, but there's no working website behind it. "
+            "That's the biggest gap, and it's fixable."
+        )
+    if listing == "not_found":
+        return (
+            f"We couldn't match {bn} to a Google listing, so the Google half of "
+            "this score is empty. Start there."
         )
     if segment == "urgent":
         return (
@@ -1227,9 +1185,8 @@ def lola_message_for(segment: str, business_name: str) -> str:
 
 @app.post("/audit", response_model=AuditResponse)
 async def audit(request: AuditRequest) -> AuditResponse:
-    website = (
-        request.website if request.website.startswith("http") else f"https://{request.website}"
-    )
+    # "" when they have no site of their own, so nothing gets graded in its place.
+    website = website_to_check(request.website)
     business_type = normalize_business_type(request.business_type)
 
     print(f"🐾 AUDIT: {request.business_name} ({request.city}) — {business_type}")
@@ -1247,13 +1204,18 @@ async def audit(request: AuditRequest) -> AuditResponse:
             ) = await asyncio.gather(
                 get_page_speed(client, website, budget),
                 get_safe_browsing(client, website, budget),
-                get_business_info(client, request.business_name, request.city, budget),
+                find_business_listing(
+                    client, request.business_name, request.city, budget,
+                    website=website, phone=request.phone or "",
+                ),
                 get_competitors(client, business_type, request.city, budget),
                 run_page_seo_checks(website),
             )
 
+            site = website_status(website, page_speed_result, page_seo_result)
+            listing = listing_status(business_info_result)
             total_score, category_scores, signal_status = compute_home_services_score(
-                page_speed_result, business_info_result, safe_browsing_result,
+                page_speed_result, business_info_result, safe_browsing_result, site,
             )
             agent_readiness = compute_agent_readiness_score(
                 page_speed_result, business_info_result, safe_browsing_result,
@@ -1277,7 +1239,9 @@ async def audit(request: AuditRequest) -> AuditResponse:
                 segment = "education"
             else:
                 segment = "optimization"
-            lola_message = lola_message_for(segment, request.business_name)
+            lola_message = lola_message_for(
+                segment, request.business_name, site, listing
+            )
 
             lead_score, temperature = classify_temperature(
                 seo_score=scoring_score,
@@ -1294,7 +1258,7 @@ async def audit(request: AuditRequest) -> AuditResponse:
             )
 
             recommendations = generate_recommendations(
-                business_info_result, page_speed_result, safe_browsing_result
+                business_info_result, page_speed_result, safe_browsing_result, site
             )
             # On-page SEO recommendations (H1, title, meta, canonical, schema)
             # adapted from JeffLi1993/seo-audit-skill — fills gaps the Google
@@ -1322,9 +1286,10 @@ async def audit(request: AuditRequest) -> AuditResponse:
                 "grade_label": grade_label,
                 "revenue_leak": revenue_leak,
                 "page_speed": {
-                    "performance": page_speed_result.get("performance", 50),
-                    "accessibility": page_speed_result.get("accessibility", 50),
-                    "seo": page_speed_result.get("seo", 50),
+                    # 0 with ok=False means "not measured"; see signals.
+                    "performance": page_speed_result.get("performance") or 0,
+                    "accessibility": page_speed_result.get("accessibility") or 0,
+                    "seo": page_speed_result.get("seo") or 0,
                     "ok": page_speed_result.get("ok", False),
                 },
                 "safety": {
@@ -1338,6 +1303,7 @@ async def audit(request: AuditRequest) -> AuditResponse:
                 "lola_message": lola_message,
                 "categories": category_scores,
                 "signals": signal_status,
+                "score_basis": score_basis(signal_status, site, business_info_result),
                 "recommendations": recommendations,
                 "page_seo": page_seo_result,
                 "agent_readiness": agent_readiness,
@@ -1609,7 +1575,7 @@ async def grader_lookup(name: str = "", city: str = ""):
         return {"ok": False, "error": "name required (min 2 chars)"}
     async with httpx.AsyncClient() as client:
         budget = ApiBudget(1)
-        info = await get_business_info(client, n, (city or "").strip(), budget)
+        info = await find_business_listing(client, n, (city or "").strip(), budget)
     if not info.get("ok"):
         return {"ok": False, "matched": False}
     return {
@@ -2913,25 +2879,29 @@ async def grade_prospect(
     ~3 calls so a batch of 15 stays well under the daily ceiling.
     """
     bt = normalize_business_type(niche)
-    site = website.strip() if website and website.strip() else ""
-    site_url = site if site.startswith("http") else (f"https://{site}" if site else "")
+    site_url = website_to_check(website)
     budget = ApiBudget(4)
 
     async with httpx.AsyncClient() as client:
         page_speed_result, safe_browsing_result, business_info_result = await asyncio.gather(
             get_page_speed(client, site_url, budget) if site_url else _noop_dict(),
             get_safe_browsing(client, site_url, budget) if site_url else _noop_dict(),
-            get_business_info(client, business_name, city, budget),
+            find_business_listing(client, business_name, city, budget, website=site_url),
         )
 
+    # A blank website on a prospect list means nobody looked it up, not that the
+    # business has none, so it's "unverified" here rather than "none".
+    site_state = "checked" if page_speed_result.get("ok") else "unverified"
     total_score, _cats, _sigs = compute_home_services_score(
-        page_speed_result, business_info_result, safe_browsing_result,
+        page_speed_result, business_info_result, safe_browsing_result, site_state,
     )
     incomplete = total_score < 0
     scoring_score = 50 if incomplete else total_score
     monthly_leak = calculate_revenue_leak(bt, scoring_score).get("monthly_leak", 0)
     grade, _label = get_grade(total_score)
-    recs = generate_recommendations(business_info_result, page_speed_result, safe_browsing_result)
+    recs = generate_recommendations(
+        business_info_result, page_speed_result, safe_browsing_result, site_state
+    )
     top = recs[0] if recs else None
     found = bool(business_info_result.get("website") or business_info_result.get("place_id"))
     resolved_site = site_url or (business_info_result.get("website") or "")
@@ -3948,7 +3918,8 @@ async def _refresh_client_metrics(slug: str, rc: dict) -> dict:
         if site:
             async with httpx.AsyncClient() as client:
                 ps = await get_page_speed(client, site if site.startswith("http") else f"https://{site}", ApiBudget(1))
-            await save_cwv(slug, int(ps.get("performance", 0)), int(ps.get("accessibility", 0)), int(ps.get("seo", 0)))
+            if ps.get("ok"):  # a failed run has no numbers worth saving
+                await save_cwv(slug, int(ps.get("performance") or 0), int(ps.get("accessibility") or 0), int(ps.get("seo") or 0))
             out["cwv"] = "ok" if ps.get("ok") else "skipped"
         else:
             out["cwv"] = "skipped: no site"
