@@ -32,6 +32,7 @@ import { track } from './analytics';
 import Vsl from './Vsl';
 import QuoteMachine from './QuoteMachine';
 import StatCounter from './StatCounter';
+import JobWorth from './JobWorth';
 import { usePageMeta } from './lib/seo';
 import { useReveal } from './lib/useReveal';
 
@@ -318,9 +319,10 @@ function OfferSection() {
           ))}
         </div>
 
-        {/* Price card with a gold edge */}
-        <div className="mt-4 rounded-2xl bg-gradient-to-br from-[#F4D47C]/70 via-[#F4D47C]/15 to-[#F4D47C]/60 p-px">
-          <div className="rounded-[15px] qm-night px-5 py-7 sm:flex sm:items-center sm:justify-between sm:gap-10 sm:px-8 sm:py-8">
+        {/* Price card with a gold edge, and the owner's own numbers beside it */}
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="rounded-2xl bg-gradient-to-br from-[#F4D47C]/70 via-[#F4D47C]/15 to-[#F4D47C]/60 p-px">
+          <div className="flex h-full flex-col justify-between rounded-[15px] qm-night px-5 py-7 sm:px-8 sm:py-8">
             <div>
               <p className="font-display text-[46px] font-bold leading-none tracking-[-0.035em] text-[#FFFFFF] sm:text-[56px]">
                 <span className="mr-1 text-[0.36em] font-semibold tracking-normal text-[#AEB5C2]">from</span>
@@ -333,11 +335,11 @@ function OfferSection() {
                 Plus a one-time setup from {PLAN_GROWTH.oneTime.amount}. {TERM_LINE}
               </p>
               <p className="mt-3 text-[15px] font-semibold leading-[1.5] text-[#F4D47C]">
-                Sandbar&apos;s average paid job was ${Math.round(SANDBAR_RESULT.booked / SANDBAR_RESULT.jobs).toLocaleString('en-US')}. One extra job a month covers the plan.
+                Sandbar&apos;s average paid job was ${Math.round(SANDBAR_RESULT.booked / SANDBAR_RESULT.jobs).toLocaleString('en-US')}.
               </p>
               <p className="mt-2 text-[14.5px] leading-[1.6] text-[#9AA2B1]">{GUARANTEE.short}</p>
             </div>
-            <div className="mt-7 flex shrink-0 flex-col items-stretch gap-3 sm:mt-0 sm:items-center">
+            <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-6">
               <a
                 href="/price"
                 onClick={cta('offer', 'price')}
@@ -355,6 +357,8 @@ function OfferSection() {
               </a>
             </div>
           </div>
+        </div>
+        <JobWorth />
         </div>
       </div>
     </section>
