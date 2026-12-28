@@ -76,6 +76,7 @@ export default function Homepage() {
           phone reader knows what booking leads to before the price. */}
       <HowItWorks />
       <OfferSection />
+      <CheckMe />
       <FromTy />
       <div className={`${COL} mt-20 sm:mt-28`}>
         <AnswerBlock items={HOME_QA} heading="Straight answers" collapsible />
@@ -370,7 +371,7 @@ const STEPS: ReadonlyArray<{ title: string; body: string }> = [
   { title: 'See your price, then talk to me.', body: 'Get your price online, then a free 20-minute call where we look at your site and Google profile together.' },
   { title: 'We agree what I’ll do.', body: 'In writing, before you pay for anything.' },
   { title: 'You send me the basics.', body: 'Your services and prices, your towns, your logo and a few job photos.' },
-  { title: 'I build it, then run it.', body: 'You look over a preview first. Then I run your site, your Google profile and your follow-up every month.' },
+  { title: 'I build it, then run it.', body: 'You look over a preview first. Once it’s live, customers can see your prices and missed calls get a text back. Then I run it every month.' },
 ];
 
 function HowItWorks() {
@@ -387,6 +388,31 @@ function HowItWorks() {
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+/* ── CHECK ME ── for the owner an agency has burned before. Every line is a
+   term already published on /price, /pricing or /book; add nothing new here. */
+const CHECKS: ReadonlyArray<{ title: string; body: string }> = [
+  { title: 'It’s in writing before you pay.', body: 'What I’ll build and what I’ll do each month. If I don’t finish what we agreed for launch, I keep working at no extra management charge until it’s done.' },
+  { title: 'You can check my work.', body: 'You see every lead and booked job, and you get a report each month in plain English.' },
+  { title: 'No long contract.', body: '90 days, then month to month.' },
+  { title: 'I don’t work for your competitor.', body: 'One client per trade, per area.' },
+  { title: 'I won’t promise you a number of leads.', body: 'Nobody honestly can. I promise the work gets done.' },
+];
+
+function CheckMe() {
+  return (
+    <section id="check-me" className={`${COL} mt-16 scroll-mt-24 sm:mt-28`}>
+      <h2 className={H2}>Been burned by an agency before?</h2>
+      <ul className="mt-8">
+        {CHECKS.map((c) => (
+          <li key={c.title} className="border-t border-ink/12 py-5 text-[17px] leading-[1.6] text-ink-2">
+            <span className="font-semibold text-ink">{c.title}</span> {c.body}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
