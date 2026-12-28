@@ -1,4 +1,0 @@
-<!doctype html><meta name=robots content=noindex><title>Refusal test</title><pre id=o>running</pre><script>
-(async()=>{const o=[];for(const [n,h,p] of [['no key',{},'growth'],['blank key',{'X-Admin-Key':''},'growth'],['wrong key',{'X-Admin-Key':'not-the-key'},'growth'],['wrong key, leads',{'X-Admin-Key':'not-the-key'},null]]){
-const r=p?await fetch('/backend/admin/checkout-link',{method:'POST',headers:{'Content-Type':'application/json',...h},body:JSON.stringify({plan:p})}):await fetch('/backend/leads?limit=1',{headers:h});
-o.push(n+' -> '+r.status+' '+(await r.text()).slice(0,120));}document.getElementById('o').textContent=o.join('\n')+'\nDONE'})()</script>

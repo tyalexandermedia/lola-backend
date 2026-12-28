@@ -1,5 +1,0 @@
-<!doctype html><meta name=robots content=noindex><meta name=viewport content="width=device-width"><title>Panel test</title><style>body{margin:0}iframe{border:0;width:100vw;height:100vh}</style><iframe id=f></iframe><script>
-const ok=location.hash==='#ok';sessionStorage.setItem('lola.adminKey','not-the-key');const f=document.getElementById('f');
-f.src='/admin/leads';f.onload=()=>{const w=f.contentWindow;const real=w.fetch.bind(w);if(ok)w.fetch=(u,i)=>{
-if(String(u).includes('checkout-link')){w.parent.document.title='sent '+i.body;return Promise.resolve(new Response(JSON.stringify({url:'https://checkout.stripe.com/c/pay/cs_test_EXAMPLE_ONLY#fid2cGd2ZndsdXFsamtQa2x0cGBrYHZ2QGtkZ2lgYSc%2FY2RpdmApJ2hsYXYnP34nYnBsYScifgdG',id:'x'}),{status:200}))}
-if(String(u).includes('/leads'))return Promise.resolve(new Response('{"leads":[]}',{status:200}));return real(u,i)}}</script>
