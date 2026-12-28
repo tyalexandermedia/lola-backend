@@ -205,7 +205,7 @@ SERVICES = {
     "pressure-washing": _svc(
         "Pressure Washing", "pressure washing pros", "Pressure Washing", "Pressure Washing",
         h1=lambda c: f'{c["name"]} pressure washing: you wash the houses. I run the marketing.',
-        sub=lambda c: f'Homeowners in {c["name"]} search the second they see the green creeping up the driveway. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
+        sub=lambda c: f'Homeowners in {c["name"]} search the second they see the green creeping up the driveway. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. The marketing is my job.',
         not_this=[
             'Buying shared leads you split with 3 other washers',
             'Boosting Facebook posts that never reach buyers ready to book',
@@ -244,7 +244,7 @@ SERVICES = {
     "plumber": _svc(
         "Plumbing", "plumbers", "Plumber", "Plumbing",
         h1=lambda c: f'{c["name"]} plumbers: you fix the pipes. I run the marketing.',
-        sub=lambda c: f'Emergency plumbing searches in {c["name"]} happen on phones, mostly at night, mostly desperate. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
+        sub=lambda c: f'Emergency plumbing searches in {c["name"]} happen on phones, mostly at night, mostly desperate. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. The marketing is my job.',
         not_this=[
             '"Pay $50/lead" services that share your leads with 3 competitors',
             '$2,500/mo plumbing agencies with 12-month contracts',
@@ -283,7 +283,7 @@ SERVICES = {
     "hvac": _svc(
         "HVAC", "HVAC contractors", "HVAC", "HVAC",
         h1=lambda c: f'{c["name"]} HVAC: you keep the AC running. I run the marketing.',
-        sub=lambda c: f'When the AC dies in a {c["name"]} summer, people grab a phone and search — fast. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
+        sub=lambda c: f'When the AC dies in a {c["name"]} summer, people grab a phone and search — fast. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. The marketing is my job.',
         not_this=[
             'Lead resellers who sell the same homeowner to 4 HVAC shops',
             '$3,000/mo agencies locking you into a year',
@@ -322,7 +322,7 @@ SERVICES = {
     "roofing": _svc(
         "Roofing", "roofers", "Roofing", "Roofing",
         h1=lambda c: f'{c["name"]} roofers: you put on the roofs. I run the marketing.',
-        sub=lambda c: f'After a {c["name"]} storm, homeowners search "roof repair near me" and call whoever shows up first on Google. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
+        sub=lambda c: f'After a {c["name"]} storm, homeowners search "roof repair near me" and call whoever shows up first on Google. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. The marketing is my job.',
         not_this=[
             'Out-of-state storm-chasers buying your local keywords',
             '$4,000/mo agencies on 12-month contracts',
@@ -361,7 +361,7 @@ SERVICES = {
     "pool-service": _svc(
         "Pool Service", "pool service pros", "Pool Service", "Pool Service",
         h1=lambda c: f'{c["name"]} pool service: you clean the pools. I run the marketing.',
-        sub=lambda c: f'In {c["name"]}, a pool that turns green sends the owner straight to Google. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
+        sub=lambda c: f'In {c["name"]}, a pool that turns green sends the owner straight to Google. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. The marketing is my job.',
         not_this=[
             'Shared-lead apps that pit you against every other route',
             '$2,000/mo agencies that never sold a weekly service plan',
@@ -400,7 +400,7 @@ SERVICES = {
     "lawn-care": _svc(
         "Lawn Care", "lawn care pros", "Lawn Care", "Lawn Care",
         h1=lambda c: f'{c["name"]} lawn care: you cut the grass. I run the marketing.',
-        sub=lambda c: f'In {c["name"]}, "lawn care near me" searches turn into recurring weekly routes — if you show up first. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
+        sub=lambda c: f'In {c["name"]}, "lawn care near me" searches turn into recurring weekly routes — if you show up first. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. The marketing is my job.',
         not_this=[
             'Lead apps that auction you against every mower in town',
             '$1,500/mo agencies that never built a route business',
@@ -439,7 +439,7 @@ SERVICES = {
     "electrician": _svc(
         "Electrical", "electricians", "Electrician", "Electrical",
         h1=lambda c: f'{c["name"]} electricians: you do the wiring. I run the marketing.',
-        sub=lambda c: f'When a panel trips or the power\'s out in {c["name"]}, people search and call the first trusted result. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
+        sub=lambda c: f'When a panel trips or the power\'s out in {c["name"]}, people search and call the first trusted result. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. The marketing is my job.',
         not_this=[
             'Lead resellers selling the same homeowner to 4 shops',
             '$2,500/mo agencies on 12-month contracts',
@@ -478,7 +478,7 @@ SERVICES = {
     "cleaning": _svc(
         "Cleaning Services", "cleaning companies", "Cleaning", "Cleaning",
         h1=lambda c: f'{c["name"]} cleaning services: you clean the homes. I run the marketing.',
-        sub=lambda c: f'In {c["name"]}, "house cleaning near me" and "move-out cleaning" searches turn into recurring clients — if you rank. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
+        sub=lambda c: f'In {c["name"]}, "house cleaning near me" and "move-out cleaning" searches turn into recurring clients — if you rank. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. The marketing is my job.',
         not_this=[
             'Lead apps that auction you against every cleaner in town',
             '$1,800/mo agencies that never sold a recurring plan',
