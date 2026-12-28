@@ -329,7 +329,7 @@ BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip() or None
 BREVO_LIST_ID = os.getenv("BREVO_LIST_ID", "2").strip()
 RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip() or None
 AUDIT_FROM_EMAIL = os.getenv(
-    "AUDIT_FROM_EMAIL", "Coach Ty (Lola) <ty@tyalexandermedia.com>"
+    "AUDIT_FROM_EMAIL", "Coach Ty <ty@tyalexandermedia.com>"
 ).strip()
 AUDIT_REPLY_TO_EMAIL = os.getenv(
     "AUDIT_REPLY_TO_EMAIL", "ty@tyalexandermedia.com"
@@ -954,15 +954,13 @@ def _derive_first_name(business_name: str, email: str) -> str:
     return "there"
 
 
-# A/B test subject — round-robined by audit_id hash so users hitting the same
-# audit twice see the same subject (no inconsistency on resend).
-def _pick_subject(business_name: str, monthly_leak: int, audit_id: str) -> str:
-    leak_fmt = f"${monthly_leak:,}"
-    variants = [
-        f"{business_name} — your Growth Score's in (and there's {leak_fmt}/mo on the table)",
-        f"[{business_name}] Lola sniffed out {leak_fmt}/mo leaking from your site",
-    ]
-    return variants[hash(audit_id) % 2]
+def _pick_subject(business_name: str) -> str:
+    # No dollar figure: monthly_leak is a guess from the score band and an
+    # industry job price, not something measured for this business.
+    return f"{business_name}: your Growth Score, and what I'd fix first"
+
+
+from html import escape as _html_escape  # noqa: E402
 
 
 async def send_audit_email(
@@ -981,193 +979,80 @@ async def send_audit_email(
         return False
 
     first_name = _derive_first_name(business_name, to_email)
-    tier_label = f"{grade_label} ({grade} tier)"
-    monthly_fmt = f"${monthly_leak:,}"
-    yearly_fmt = f"${monthly_leak * 12:,}"
     report_url = f"{PUBLIC_APP_URL}/r/{audit_id}"
     pricing_url = f"{PUBLIC_APP_URL}/pricing"
-    apply_url = f"{PUBLIC_APP_URL}/apply"
-    subject = _pick_subject(business_name, monthly_leak, audit_id)
+    book_url = f"{PUBLIC_APP_URL}/book"
+    subject = _pick_subject(business_name)
+    biz_html = _html_escape(business_name)
+    first_html = _html_escape(first_name)
+    if total_score < 0:
+        score_line = "Not enough came back to score you fairly"
+    else:
+        score_line = f"{total_score}/100 ({grade_label})"
 
-    # Live founding-counter for the P.S. — falls back gracefully if DB hiccups.
-    try:
-        founding_used = await get_founding_count("growth")
-        founding_remaining = max(0, FOUNDING_CAP - founding_used)
-    except Exception:
-        founding_remaining = FOUNDING_CAP  # safe fallback — never says "0 left" on error
-    founding_line = (
-        "P.P.S. — Our launch commitment: we agree the launch scope and the search terms "
-        "we track before any work starts, and if we don't finish the agreed foundation in "
-        "the launch window for reasons on our side, we keep working at no extra management "
-        "charge until it's done."
-    )
-
-    # Plain-text fallback (Gmail uses this for the preview pane + accessibility)
     text = f"""Hey {first_name},
 
-Lola finished sniffing around {business_name}'s local SEO — and she's got news.
+Your Growth Score for {business_name} is ready.
 
-THE SCORE
-{total_score}/100 — {tier_label}
+{score_line}
 
-You're already ahead of most contractors in Florida. That's the good news.
-
-THE LEAK
-{monthly_fmt}/month walking out the door
-
-That's not theoretical. That's the estimated revenue slipping to competitors every 30 days because of fixable gaps Lola found in your local SEO + AI search visibility.
-
-{yearly_fmt}/year. Every year. Until it's fixed.
-
-VIEW YOUR FULL GROWTH SCORE REPORT:
+See your report and what to fix first:
 {report_url}
 
-Inside the report:
-- Your priority fix list (ranked by revenue impact)
-- AI Search Visibility score (ChatGPT + Google AI)
-- GMB optimization gaps
-- Citation cleanup opportunities
-- The exact moves to lock in your lead
+The report is yours. Use it yourself, or hand it to anyone you like.
 
-WANT ME TO FIX IT?
+WANT ME TO DO IT FOR YOU?
 
-One plan — the Local Growth System, $497/month.
+You do the jobs. I run the marketing that brings them in. I build your website, put your prices online, run your Google profile, and set up the missed-call texts, lead follow-up and review requests. Then I run it every month. You don't set up, learn or manage any of it.
 
-The Local Growth System is $497/month plus a one-time setup from $497 — a conversion-focused website built in, your Google Business Profile managed, reviews, missed-call text-back, automated follow-up and lead tracking. The simple build is included; complex sites and migrations are quoted separately. Everything's done for you, with a live dashboard you can open any time to check my work.
+$497/month plus a one-time setup from $497. 90 days, then month to month.
 
-Our launch commitment: we agree the launch scope and the search terms we track before work starts, and if we don't finish the agreed foundation in the launch window for reasons on our side, we keep working at no extra management charge until it's done.
+- We agree what I'll do in writing before you pay for anything.
+- If I don't finish what we agreed for launch, I keep working at no extra management charge until it's done.
+- One client per trade, per area.
+- I won't promise you a number of leads. I promise the work gets done.
 
-One client per trade, per agreed territory — I can't rank two soft-wash companies in the same town against each other, so I don't take the second one.
+See what's included: {pricing_url}
+Book a free 20-minute call: {book_url}
 
-See the plans and pick what fits: {pricing_url}
-
-Or just hit reply. Tell me what you want fixed first, and I'll walk you through the order. No pitch, no pressure.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-→ See everything included: {pricing_url}
+Or just reply and tell me what you want fixed first.
 
 Coach Ty
-Founder, Ty Alexander Media
-Tampa Bay, FL
-+1-727-300-6573 · ty@tyalexandermedia.com
-@tyalexandermedia on IG
-
-P.S. — That {total_score} score means you're already doing the hard part. The next gap is where the {monthly_fmt}/mo lives. Don't leave it on the table.
-
-{founding_line}
+Coach Ty Leads, Tampa Bay
+727-300-6573
 """
 
-    # Mobile-responsive HTML — single column, 600px max, inline styles (email-safe).
-    # Tap targets are 48px tall minimum. Stripe links open in new tab (target=_blank).
+    # Mobile-friendly HTML, single column, inline styles (email-safe).
+    p_css = "margin:0 0 16px;font-size:16px;line-height:1.6;color:#D8D2C4;"
+    btn_css = (
+        "display:inline-block;padding:15px 28px;font-size:16px;font-weight:700;"
+        "color:#0A0A0A;background:#C9A84C;border-radius:8px;text-decoration:none;"
+    )
     html = f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{subject}</title></head>
-<body style="margin:0;padding:0;background:#0A0A0A;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#E8E4D8;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0A0A0A;">
-<tr><td align="center" style="padding:24px 12px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#111111;border:1px solid #222222;border-radius:12px;overflow:hidden;">
-
-<tr><td style="padding:32px 28px 8px;">
-<p style="margin:0 0 18px;font-size:17px;line-height:1.55;color:#E8E4D8;">Hey {first_name},</p>
-<p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#C8C0B0;">Lola finished sniffing around <strong style="color:#F0EAD6;">{business_name}</strong>'s local SEO — and she's got news.</p>
-</td></tr>
-
-<tr><td style="padding:0 28px;"><hr style="border:0;border-top:1px solid #1F1F1F;margin:0;"></td></tr>
-
-<tr><td style="padding:24px 28px;">
-<p style="margin:0 0 6px;font-family:'DM Mono',monospace,Courier;font-size:10px;letter-spacing:0.16em;color:#A89F94;text-transform:uppercase;font-weight:600;">THE SCORE</p>
-<p style="margin:0 0 8px;"><span style="font-size:38px;font-weight:700;color:#C9A84C;">{total_score}</span><span style="font-size:18px;color:#A89F94;">/100</span></p>
-<p style="margin:0 0 18px;font-size:14px;color:#E8E4D8;font-weight:600;">{tier_label}</p>
-<p style="margin:0;font-size:15px;line-height:1.65;color:#C8C0B0;">You're already ahead of most contractors in Florida. That's the good news.</p>
-</td></tr>
-
-<tr><td style="padding:0 28px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0A0A0A;border:1px solid #E05252;border-radius:8px;">
-<tr><td style="padding:22px 24px;">
-<p style="margin:0 0 6px;font-family:'DM Mono',monospace,Courier;font-size:10px;letter-spacing:0.16em;color:#E05252;text-transform:uppercase;font-weight:600;">THE LEAK</p>
-<p style="margin:0 0 12px;"><span style="font-size:32px;font-weight:700;color:#F0EAD6;">{monthly_fmt}</span><span style="font-size:14px;color:#A89F94;">/month walking out the door</span></p>
-<p style="margin:0 0 12px;font-size:14px;line-height:1.65;color:#C8C0B0;">That's not theoretical. That's the estimated revenue slipping to competitors every 30 days because of fixable gaps Lola found in your local SEO + AI search visibility.</p>
-<p style="margin:0;font-size:15px;line-height:1.65;color:#F0EAD6;font-weight:600;">{yearly_fmt}/year. Every year. Until it's fixed.</p>
-</td></tr></table>
-</td></tr>
-
-<tr><td style="padding:28px 28px 12px;">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
-<tr><td style="border-radius:8px;background:#C9A84C;">
-<a href="{report_url}" target="_blank" rel="noopener" style="display:inline-block;padding:16px 32px;font-size:16px;font-weight:700;color:#0A0A0A;text-decoration:none;min-height:48px;line-height:1.2;">📊 View Your Full Growth Score Report →</a>
-</td></tr></table>
-<p style="margin:14px 0 0;text-align:center;font-size:12px;color:#7A7268;word-break:break-all;">{report_url}</p>
-</td></tr>
-
-<tr><td style="padding:8px 28px 24px;">
-<p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#C8C0B0;">Inside the report:</p>
-<ul style="margin:0 0 0 20px;padding:0;font-size:14px;line-height:1.7;color:#C8C0B0;">
-<li>Your priority fix list (ranked by revenue impact)</li>
-<li>AI Search Visibility score (ChatGPT + Google AI)</li>
-<li>GMB optimization gaps</li>
-<li>Citation cleanup opportunities</li>
-<li>The exact moves to lock in your lead</li>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{_html_escape(subject)}</title></head>
+<body style="margin:0;padding:0;background:#0A0A0A;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0A0A0A;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#111111;border:1px solid #222222;border-radius:12px;"><tr><td style="padding:32px 28px;">
+<p style="{p_css}">Hey {first_html},</p>
+<p style="{p_css}">Your Growth Score for <strong style="color:#F0EAD6;">{biz_html}</strong> is ready.</p>
+<p style="margin:0 0 20px;font-size:26px;font-weight:700;line-height:1.3;color:#C9A84C;">{_html_escape(score_line)}</p>
+<p style="margin:0 0 20px;"><a href="{report_url}" target="_blank" rel="noopener" style="{btn_css}">See what to fix first</a></p>
+<p style="{p_css}">The report is yours. Use it yourself, or hand it to anyone you like.</p>
+<hr style="border:0;border-top:1px solid #2A2A2A;margin:28px 0;">
+<p style="margin:0 0 12px;font-size:20px;font-weight:700;color:#F0EAD6;">Want me to do it for you?</p>
+<p style="{p_css}">You do the jobs. I run the marketing that brings them in. I build your website, put your prices online, run your Google profile, and set up the missed-call texts, lead follow-up and review requests. Then I run it every month. You don't set up, learn or manage any of it.</p>
+<p style="{p_css}"><strong style="color:#F0EAD6;">$497/month plus a one-time setup from $497.</strong> 90 days, then month to month.</p>
+<ul style="margin:0 0 20px 20px;padding:0;font-size:15px;line-height:1.7;color:#D8D2C4;">
+<li>We agree what I'll do in writing before you pay for anything.</li>
+<li>If I don't finish what we agreed for launch, I keep working at no extra management charge until it's done.</li>
+<li>One client per trade, per area.</li>
+<li>I won't promise you a number of leads. I promise the work gets done.</li>
 </ul>
-</td></tr>
-
-<tr><td style="padding:0 28px;"><hr style="border:0;border-top:1px solid #1F1F1F;margin:0;"></td></tr>
-
-<tr><td style="padding:28px 28px 8px;">
-<p style="margin:0 0 18px;font-family:'DM Mono',monospace,Courier;font-size:11px;letter-spacing:0.16em;color:#A89F94;text-transform:uppercase;font-weight:600;">WHAT NOW? YOUR CHOICE:</p>
-</td></tr>
-
-<tr><td style="padding:0 28px 14px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0A0A0A;border:1px solid #222222;border-radius:8px;">
-<tr><td style="padding:20px 22px;">
-<p style="margin:0 0 6px;font-size:15px;color:#F0EAD6;"><span style="font-size:18px;">🦴</span> <strong>Want to fix it yourself?</strong></p>
-<p style="margin:0 0 14px;font-size:13px;line-height:1.55;color:#C8C0B0;">Everything above is yours to act on — the score, the gaps, and the order to fix them in. No charge, nothing to buy. If you'd rather I did it, that's below.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-radius:6px;background:#222222;border:1px solid #C9A84C;">
-<a href="{pricing_url}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;font-size:13px;font-weight:700;color:#C9A84C;text-decoration:none;min-height:44px;line-height:1.4;">See what's included →</a>
+<p style="margin:0 0 14px;"><a href="{pricing_url}" target="_blank" rel="noopener" style="{btn_css}">See what's included</a></p>
+<p style="{p_css}"><a href="{book_url}" target="_blank" rel="noopener" style="color:#C9A84C;">Or book a free 20-minute call</a></p>
+<p style="{p_css}">Or just reply and tell me what you want fixed first.</p>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#F0EAD6;"><strong>Coach Ty</strong><br><span style="color:#A89F94;">Coach Ty Leads, Tampa Bay</span><br><a href="tel:+17273006573" style="color:#C9A84C;text-decoration:none;">727-300-6573</a></p>
 </td></tr></table>
-</td></tr></table>
-</td></tr>
-
-<tr><td style="padding:0 28px 24px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#1A1408;border:1.5px solid #C9A84C;border-radius:8px;">
-<tr><td style="padding:20px 22px;">
-<p style="margin:0 0 6px;font-size:15px;color:#F0EAD6;"><span style="font-size:18px;">🦴</span> <strong>Want me to fix it?</strong> <span style="color:#C9A84C;">The Local Growth System — $497/month</span></p>
-<p style="margin:0 0 12px;font-size:13px;line-height:1.55;color:#C8C0B0;"><strong style="color:#F0EAD6;">Local Growth System — $497/month</strong> (+ a one-time setup from $497) is the complete done-for-you system: a conversion-focused website built in, your Google Business Profile managed, reviews, missed-call text-back, automated follow-up and lead tracking. The simple build is included; complex sites and migrations are quoted separately. Done for you, with a live dashboard you can open any time.</p>
-<p style="margin:0 0 12px;font-size:13px;line-height:1.55;color:#F0EAD6;"><strong>Our launch commitment:</strong> we agree the launch scope and the search terms we track before work starts — and if we don't finish the agreed foundation in the launch window for reasons on our side, we keep working at no extra management charge until it's done.</p>
-<p style="margin:0 0 14px;font-size:13px;line-height:1.55;color:#C8C0B0;"><strong style="color:#F0EAD6;">One client per trade, per agreed territory.</strong> I can't rank two soft-wash companies in the same town against each other — so I don't take the second one.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-radius:6px;background:#C9A84C;">
-<a href="{pricing_url}" target="_blank" rel="noopener" style="display:inline-block;padding:14px 24px;font-size:14px;font-weight:700;color:#0A0A0A;text-decoration:none;min-height:48px;line-height:1.4;">See the plans →</a>
-</td></tr></table>
-</td></tr></table>
-</td></tr>
-
-<tr><td style="padding:0 28px;"><hr style="border:0;border-top:1px solid #1F1F1F;margin:0;"></td></tr>
-
-<tr><td style="padding:24px 28px;">
-<p style="margin:0 0 12px;font-size:14px;line-height:1.65;color:#F0EAD6;font-weight:600;">OR JUST HIT REPLY.</p>
-<p style="margin:0 0 14px;font-size:14px;line-height:1.65;color:#C8C0B0;">Tell me what you want fixed first, and I'll walk you through the order. No pitch, no pressure.</p>
-</td></tr>
-
-<tr><td style="padding:0 28px;"><hr style="border:0;border-top:1px solid #1F1F1F;margin:0;"></td></tr>
-
-<tr><td style="padding:24px 28px;">
-<p style="margin:0 0 14px;font-size:15px;line-height:1.55;color:#F0EAD6;font-weight:600;">🦴 Want us to build it and rank it for you?</p>
-<table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:12px;"><tr><td style="border-radius:6px;background:#C9A84C;">
-<a href="{pricing_url}" target="_blank" rel="noopener" style="display:inline-block;padding:14px 24px;font-size:14px;font-weight:700;color:#0A0A0A;text-decoration:none;min-height:44px;line-height:1.2;">See everything included →</a>
-</td></tr></table>
-<p style="margin:0 0 18px;font-size:13px;line-height:1.55;color:#A89F94;"><a href="{apply_url}" target="_blank" rel="noopener" style="color:#C9A84C;text-decoration:none;font-weight:600;">Or apply first — Coach Ty reviews every application →</a></p>
-<p style="margin:0;font-size:15px;color:#F0EAD6;font-weight:600;">Coach Ty</p>
-<p style="margin:4px 0 0;font-size:12px;line-height:1.6;color:#A89F94;">Founder, Ty Alexander Media<br>Tampa Bay, FL<br><a href="tel:+17273006573" style="color:#C9A84C;text-decoration:none">+1-727-300-6573</a> · <a href="mailto:ty@tyalexandermedia.com" style="color:#C9A84C;text-decoration:none">ty@tyalexandermedia.com</a><br><a href="https://www.instagram.com/tyalexandermedia" target="_blank" rel="noopener" style="color:#C9A84C;text-decoration:none">@tyalexandermedia on IG</a></p>
-</td></tr>
-
-<tr><td style="padding:0 28px 14px;">
-<p style="margin:0;padding:14px 18px;background:#0A0A0A;border-left:3px solid #C9A84C;border-radius:0 6px 6px 0;font-size:13px;line-height:1.6;color:#C8C0B0;font-style:italic;">P.S. — That <strong style="color:#F0EAD6;">{total_score}</strong> score means you're already doing the hard part. The next gap is where the <strong style="color:#F0EAD6;">{monthly_fmt}/mo</strong> lives. Don't leave it on the table.</p>
-</td></tr>
-
-<tr><td style="padding:0 28px 28px;">
-<p style="margin:0;padding:12px 18px;background:#1A1408;border:1px solid #C9A84C;border-radius:6px;font-size:13px;line-height:1.6;color:#F0EAD6;">🦴 <strong>P.P.S.</strong> — <strong style="color:#C9A84C">Our launch commitment</strong>: we agree the launch scope and the search terms we track before work starts, and if we don't finish the agreed foundation in the launch window for reasons on our side, we keep working at no extra management charge until it's done.</p>
-</td></tr>
-
-</table>
 </td></tr></table>
 </body></html>"""
 
@@ -1721,7 +1606,7 @@ REVENUE_LABELS = {
 _LEGACY_LABEL = "A Coach Ty Leads plan (details in the application)"
 TIER_LABELS = {
     # Current plans — must match ApplyPage TIER_OPTIONS values.
-    "growth": "Local Growth System — $497/month + setup from $497",
+    "growth": "Done-For-You Plan — $497/month + setup from $497",
     "expansion": "Expansion — custom, from $1,497/month",
     "both": "Tell me which fits better",
     # Back-compat for older/retired inbound payloads (stale cached bundles). The
@@ -1755,14 +1640,13 @@ async def _send_application_notification(client: httpx.AsyncClient, app_id: int,
                 "subject": f"Got it, {body.first_name} — Coach Ty's reviewing your application",
                 "text": (
                     f"Hey {body.first_name},\n\n"
-                    f"Your Lola application's in. I review every single one personally and "
-                    f"will reach out within 24 hours.\n\n"
+                    f"Got it. I read every one of these myself, and I'll reach out within 24 hours.\n\n"
                     f"What you sent me:\n"
                     f"  Business: {body.business_name} ({body.website})\n"
                     f"  Trade: {body.trade}\n"
                     f"  Monthly revenue: {rev_label}\n"
                     f"  Interested in: {tier_label}\n\n"
-                    f"Talk soon,\nCoach Ty\nFounder, Lola | Ty Alexander Media | Tampa"
+                    f"Talk soon,\nCoach Ty\nCoach Ty Leads · Tampa Bay"
                 ),
             },
             headers={"Authorization": f"Bearer {RESEND_API_KEY}"},
@@ -1779,7 +1663,7 @@ async def _send_application_notification(client: httpx.AsyncClient, app_id: int,
                 "from": AUDIT_FROM_EMAIL,
                 "to": [AUDIT_REPLY_TO_EMAIL],
                 "reply_to": body.email,
-                "subject": f"[Lola Application #{app_id}] {body.business_name} — {tier_label}",
+                "subject": f"[Application #{app_id}] {body.business_name} — {tier_label}",
                 "text": (
                     f"New application from {body.first_name} {body.last_name}.\n\n"
                     f"Email: {body.email}\n"
@@ -2959,25 +2843,25 @@ def draft_outreach_email(
     specific, one ask. Returns (subject, body). No fabricated numbers; every
     figure comes from the grade we just ran."""
     niche_label = (niche or "local").strip()
-    score_line = f"a {score}/100 Growth Score" if score is not None else "some gaps in your AI visibility"
-    leak_line = (
-        f"about ${monthly_leak:,}/mo in jobs slipping to competitors"
-        if monthly_leak else "jobs slipping to competitors who show up first"
+    score_line = (
+        f"It came back {score}/100" if score is not None
+        else "Not enough came back to score it fairly"
     )
-    fix_line = f"The #1 fix: {top_fix}." if top_fix else "There's a clear #1 fix we'd start with."
+    fix_line = f"The first thing I'd fix: {top_fix}." if top_fix else "There's one thing I'd fix first."
 
-    subject = f"{business_name} — invisible when people ask AI for a {niche_label} in {city}?"
+    # monthly_leak is deliberately not quoted: it is a guess from the score band,
+    # not something measured for this business.
+    subject = f"{business_name}: one thing I'd fix first"
     body = (
-        f"Hey — Coach Ty here, Tampa.\n\n"
-        f"I ran {business_name} through our free Growth Score and you came back with "
-        f"{score_line}. When someone asks Google, ChatGPT, or Gemini for a {niche_label} in "
-        f"{city}, you're getting skipped — that's {leak_line}.\n\n"
+        f"Hey, Coach Ty here in Tampa Bay.\n\n"
+        f"I ran {business_name} through my free website and Google check. {score_line}. "
         f"{fix_line}\n\n"
-        f"I do this done-for-you for one {niche_label} per agreed territory (so I'd never take "
-        f"your competitor here). Want me to send your full scorecard + the 3 fixes worth the most? "
-        f"Just reply. Or see the plan — $497/month, backed by my launch commitment: "
-        f"{PUBLIC_APP_URL}/pricing\n\n"
-        f"— Coach Ty\nLola — AI Leads Expert · Ty Alexander Media"
+        f"If you'd rather not touch it, I do the work: your website, your prices online, your "
+        f"Google profile and your lead follow-up. You do the jobs. I take one {niche_label} "
+        f"company per area.\n\n"
+        f"Want me to send you the full list? Just reply. What I do and what it costs is here: "
+        f"{PUBLIC_APP_URL}\n\n"
+        f"Coach Ty\nCoach Ty Leads"
     )
     return subject, body
 
@@ -4207,13 +4091,13 @@ async def _send_purchase_email(to_email: str, tier: str, link: str) -> None:
     complete one. Sent from Lola to Lola's own customer, so it is unaffected by
     OUTBOUND_VIA_GHL, which governs messaging to CLIENTS' customers.
     """
-    label = "Coach Ty Leads Monthly"
-    cta = "Do the 2-minute intake"
+    label = "your Done-For-You Plan"
+    cta = "Tell me about your business"
     html = (
         f'<div style="font-family:sans-serif;max-width:520px;margin:0 auto">'
         f"<h2>You're in! 🐾</h2>"
-        f"<p>Thanks for starting {label}. One thing before I get going — "
-        f"a 2-minute intake so I know your trade, your town and the jobs you want:</p>"
+        f"<p>Thanks for starting {label}. From here I do the work. I need one thing first: "
+        f"two minutes on your trade, your town and the jobs you want.</p>"
         f'<p><a href="{link}" style="display:inline-block;padding:12px 22px;'
         f"background:#D4AF37;color:#0A0A0B;font-weight:700;border-radius:8px;"
         f'text-decoration:none">{cta} →</a></p>'
@@ -4227,9 +4111,9 @@ async def _send_purchase_email(to_email: str, tier: str, link: str) -> None:
                 "https://api.resend.com/emails",
                 headers={"Authorization": f"Bearer {RESEND_API_KEY}"},
                 json={
-                    "from": os.getenv("AUDIT_FROM_EMAIL", "Lola <ty@tyalexandermedia.com>"),
+                    "from": AUDIT_FROM_EMAIL,
                     "to": [to_email],
-                    "subject": "You're in 🐾 — one 2-minute step",
+                    "subject": "You're in. One 2-minute step, then I start",
                     "html": html,
                 },
             )

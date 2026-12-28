@@ -195,8 +195,8 @@ function BuyScreen() {
           .
         </h1>
         <p className="mx-auto mt-5 max-w-[500px] text-[16px] leading-[1.55] text-ink-2 sm:text-[17px]">
-          You do the jobs. We build and run the marketing that brings them in, on
-          Google <span className="text-ink">and</span> in AI answers.
+          You do the jobs. We build and run the marketing that brings them in: your
+          website, your Google profile and your lead follow-up.
         </p>
 
         {/* The VSL belongs HERE, not only on the homepage.
@@ -251,7 +251,7 @@ function BuyScreen() {
         <div className="mx-auto mt-5 grid max-w-[640px] grid-cols-2 gap-3 sm:grid-cols-4">
           {[
             { e: '🌐', t: 'Your Website', s: 'Built + included' },
-            { e: '🔎', t: 'Get Found', s: 'Google + AI' },
+            { e: '📲', t: 'Leads Followed Up', s: 'Set up for you' },
             { e: '📍', t: 'Google Profile', s: 'Run for you' },
             { e: '📊', t: 'Monthly Report', s: 'Plain English' },
           ].map((x) => (

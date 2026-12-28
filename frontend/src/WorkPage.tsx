@@ -42,8 +42,8 @@ export default function WorkPage() {
           </span>
         </h1>
         <p className="mt-5 max-w-[660px] text-[16px] leading-[1.55] text-ink-2 sm:text-[18px]">
-          Built by Ty and still run by Ty. He keeps working to get it found on Google and in
-          AI answers. Tap any card to scroll through the real thing.
+          Built by Ty and still run by Ty. He keeps working to get it found and get it asked for
+          prices. Tap any card to scroll through the real thing.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-ink-3">
           <span className="font-semibold text-ink">{count} live build{count === 1 ? '' : 's'}</span>

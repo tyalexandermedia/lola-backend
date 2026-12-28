@@ -26,7 +26,7 @@ export default function SharedReport({ auditId }: { auditId: string }) {
   useSeo({
     title: audit ? `Growth Score — ${audit.business_name}` : 'Growth Score report',
     description: audit
-      ? `Google and AI search visibility report for ${audit.business_name}.`
+      ? `Website and Google check for ${audit.business_name}.`
       : 'A Growth Score from Coach Ty Leads.',
     robots: 'noindex',
   });

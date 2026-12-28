@@ -66,13 +66,13 @@ export default function AiVisibility({
   return (
     <section className="mx-auto mt-12 w-full max-w-[760px] px-1 sm:mt-16">
       <p className="text-center text-[11px] font-bold uppercase tracking-[0.28em] text-gold">
-        What AI says about you
+        One more check
       </p>
       <h2
         className="mx-auto mt-3 max-w-[620px] text-center font-bold leading-[1.15] tracking-[-0.01em] text-white"
         style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}
       >
-        We just asked ChatGPT &amp; Claude about you.
+        When someone asks AI for your trade, do you come up?
       </h2>
 
       <div className="mx-auto mt-7 max-w-[600px] rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 sm:p-6">
@@ -100,7 +100,7 @@ export default function AiVisibility({
                   />
                 ))}
               </span>
-              Asking ChatGPT and Claude what they say about you…
+              Checking…
             </p>
           ) : (
             <p className="text-[15px] leading-[1.55] text-white">
@@ -124,22 +124,21 @@ export default function AiVisibility({
           {named ? (
             <>
               <p className="text-[15px] font-semibold text-emerald-300">
-                ✓ You&apos;re already on AI&apos;s radar.
+                ✓ You&apos;d likely come up.
               </p>
               <p className="mx-auto mt-2 max-w-[460px] text-[13px] leading-[1.6] text-ink-2">
-                Now let&apos;s make sure you&apos;re the <em>top</em> pick — and that Google agrees.
-                Our plan keeps you there — $497/month.
+                Good. That comes from the same things customers check: your website, your Google
+                profile and your reviews. I keep those looked after for you every month.
               </p>
             </>
           ) : (
             <>
               <p className="text-[15px] font-semibold text-white">
-                That&apos;s the gap — and it&apos;s costing you jobs.
+                You probably wouldn&apos;t come up yet.
               </p>
               <p className="mx-auto mt-2 max-w-[480px] text-[13px] leading-[1.6] text-ink-2">
-                When your next customer asks AI for a {trade || 'business'} in {city}, you want to be
-                the name it gives. The <span className="font-semibold text-gold">Local Growth
-                System</span> gets you found — on Google and in AI answers — backed by our launch commitment.
+                It comes down to the same things customers check: a clear website, an active Google
+                profile and steady reviews. That&apos;s the work I do for you.
               </p>
             </>
           )}
@@ -147,14 +146,14 @@ export default function AiVisibility({
             href="/pricing"
             className="mt-5 inline-flex h-12 items-center justify-center gap-2 rounded-[12px] bg-gradient-to-r from-gold via-gold-bright to-gold px-6 text-[13px] font-bold uppercase tracking-[0.05em] text-on-gold shadow-[0_4px_16px_rgba(212,175,55,0.28)] transition hover:scale-[1.02]"
           >
-            See the plans →
+            See what I&apos;d do for you →
           </a>
         </div>
       )}
 
       <p className="mx-auto mt-3 max-w-[520px] text-center text-[11px] leading-[1.5] text-ink-4">
-        Live check via ChatGPT/Claude-class models. AI answers change over time — that&apos;s exactly
-        why staying visible is ongoing work.
+        This is an estimate of how an AI assistant would answer, not a live search or a ranking.
+        Nobody can promise what AI will say.
       </p>
     </section>
   );

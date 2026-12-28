@@ -810,7 +810,7 @@ export function ResultsStage({
           </h3>
           <p className="mt-3 text-[14px] leading-[1.6] text-ink-2 sm:text-[15px]">
             Pulled live from Google's top results for "{audit.business_type} {audit.city}".
-            These are the businesses showing up before you on the queries that matter.
+            These are names people see when they search for your trade.
           </p>
 
           <ol className="mt-5 flex flex-col gap-2">
@@ -858,7 +858,7 @@ export function ResultsStage({
                   {audit.business_name}
                 </p>
                 <p className="mt-0.5 text-[11px] text-gold/85">
-                  Score {audit.total_score}/100 — currently not on page 1 for this query
+                  {audit.total_score < 0 ? 'Not enough data to score' : `Score ${audit.total_score}/100`}
                 </p>
               </div>
             </li>

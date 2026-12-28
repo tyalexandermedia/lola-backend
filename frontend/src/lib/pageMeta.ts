@@ -145,7 +145,7 @@ export const BRAND_QA: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: 'Does Coach Ty Leads help me show up in ChatGPT and AI search, not just Google?',
-    a: "Yes — that's the whole point. Coach Ty Leads optimizes for both traditional Google local results and AI search (ChatGPT, Perplexity, Gemini, Google AI Overviews), because that's increasingly where buyers ask for a recommendation.",
+    a: "Yes, it's part of the work. AI tools read the same things your customers do: your website, your Google profile and your reviews. I set those up clearly and keep them current. Nobody can promise an AI recommendation.",
   },
   {
     q: 'Why does it cost so much less than a $5,000/month agency?',
@@ -153,7 +153,7 @@ export const BRAND_QA: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: 'Who is behind Coach Ty Leads?',
-    a: `${FOUNDER.fullName} — "${FOUNDER.knownAs}" — based in St. Petersburg and serving all of Tampa Bay. He's a group strength & conditioning coach and a full-time GM who trains for HYROX, and he built the Coach Ty Leads system to fix the local visibility of a real soft-wash business, Sandbar Soft Wash. He now runs that same system for other local service businesses, does the work himself, and answers his own phone.`,
+    a: `${FOUNDER.fullName} — "${FOUNDER.knownAs}" — based in St. Petersburg and serving all of Tampa Bay. He's a group strength & conditioning coach and a full-time GM who trains for HYROX, and he built the website, online pricing and follow-up for a real soft-wash business, Sandbar Soft Wash. He now does the same work for other local service businesses, does it himself, and answers his own phone.`,
   },
   {
     q: 'Why is the dashboard called Lola?',

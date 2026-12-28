@@ -73,7 +73,7 @@ const LOCALIQ: Competitor = {
   oneLine: 'A large-scale digital marketing service used by 1,000s of multi-location franchises and ad-spend-heavy local businesses.',
   priceRange: 'Quote-only (hidden)',
   metaTitle: 'Coach Ty Leads vs LocalIQ — Which Local SEO is Right for You? | Coach Ty Leads',
-  metaDescription: 'Honest comparison: LocalIQ\'s quote-only enterprise model vs Coach Ty Leads\' published plans from $497/month — done-for-you local SEO and AI search visibility.',
+  metaDescription: 'Honest comparison: LocalIQ\'s quote-only enterprise model vs Coach Ty Leads\' published price from $497/month, with the work done for you.',
   tldr: {
     pickThemIf: [
       'You manage 10+ locations and want a full ad-spend partner',
@@ -83,7 +83,7 @@ const LOCALIQ: Competitor = {
     pickLolaIf: [
       'You\'re a single-location or small-multi local business',
       'You want to know exactly what you\'ll pay before any call',
-      'You want done-for-you local SEO + AI search visibility, not paid ads management',
+      'You want your website, Google profile and follow-up done for you, not paid ads management',
     ],
   },
   whereTheyWin: [
@@ -280,7 +280,7 @@ const PODIUM: Competitor = {
     ],
     pickLolaIf: [
       'You need MORE leads, not better conversion of existing ones',
-      'You want to be found on Google + recommended in ChatGPT/Perplexity/Gemini',
+      'You want more people nearby finding you and asking for a price',
       'You want the work done for you, not another inbox to manage',
     ],
   },
@@ -336,7 +336,7 @@ const YEXT: Competitor = {
   category: 'Enterprise listings management + Answers platform',
   oneLine: 'A publicly-traded enterprise platform managing business listings across 200+ directories and AI Answers — used by Fortune 500 brands and multi-location operators.',
   priceRange: 'Enterprise — quote-only',
-  metaTitle: 'Coach Ty Leads vs Yext — Local Listings + AI Search Compared | Coach Ty Leads',
+  metaTitle: 'Coach Ty Leads vs Yext — Done for You or Software? | Coach Ty Leads',
   metaDescription: 'Yext manages listings at enterprise scale. Coach Ty Leads does the work for one business per trade in each area, from $497/month.',
   tldr: {
     pickThemIf: [
@@ -401,7 +401,7 @@ const HIBU: Competitor = {
   category: 'Full-service local digital marketing agency',
   oneLine: 'A full-service local digital marketing agency offering websites, SEO, paid ads, social, and listings management for small businesses.',
   priceRange: 'Quote-only (typically $300 – $2,500+/mo)',
-  metaTitle: 'Coach Ty Leads vs Hibu — Local SEO + AI Visibility Compared | Coach Ty Leads',
+  metaTitle: 'Coach Ty Leads vs Hibu — Local Marketing Compared | Coach Ty Leads',
   metaDescription: 'Hibu is a full-stack local agency. Coach Ty Leads is one person doing the work for you, from $497/month. Which fits your business?',
   tldr: {
     pickThemIf: [
@@ -492,7 +492,7 @@ const LSA: Competitor = {
     ],
     pickLolaIf: [
       "You're tired of renting your leads and want visibility you keep",
-      'You want to show up in ChatGPT and Google AI answers, where LSA does not appear',
+      'You want your website, Google profile and reviews working for you, not only an ad',
       'You want predictable pricing you can plan around, not a per-lead bill that never ends',
     ],
   },
