@@ -557,7 +557,7 @@ export function ResultsStage({
 
   const scoreTone = useMemo(() => {
     if (audit.total_score >= 85) return 'text-emerald-400';
-    if (audit.total_score >= 70) return 'text-amber-300';
+    if (audit.total_score >= 70) return 'text-gold';
     return 'text-gold';
   }, [audit]);
 
@@ -750,9 +750,9 @@ export function ResultsStage({
       </div>
 
       {audit.segment === 'incomplete' && (
-        <section className="mt-5 rounded-3xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm text-amber-100">
-          <p className="font-semibold text-amber-200">I couldn&apos;t check enough to give you a fair score.</p>
-          <p className="mt-1 text-amber-200/90">
+        <section className="mt-5 rounded-3xl border border-gold/40 bg-gold/[0.08] p-5 text-sm text-ink-2">
+          <p className="font-semibold text-ink">I couldn&apos;t check enough to give you a fair score.</p>
+          <p className="mt-1 text-ink-2">
             Google didn&apos;t answer some of my checks, and I won&apos;t guess a number. The steps
             below still apply. Run it again later, or text me and I&apos;ll look at it myself.
           </p>
@@ -760,10 +760,10 @@ export function ResultsStage({
       )}
 
       {audit.recommendations && audit.recommendations.length > 0 && (
-        <section className="mt-5 rounded-3xl border border-slate-800 bg-slate-900/60 p-6">
+        <section className="mt-5 rounded-3xl border border-white/[0.08] bg-white/[0.02] p-6">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-xs uppercase tracking-[0.24em] text-gold-300">What I'd fix first</p>
-            <p className="text-xs text-slate-500">Biggest wins first</p>
+            <p className="text-xs uppercase tracking-[0.24em] text-gold">What I'd fix first</p>
+            <p className="text-xs text-ink-3">Biggest wins first</p>
           </div>
           <ul className="mt-4 space-y-3">
             {audit.recommendations.map((rec, i) => (
@@ -895,11 +895,11 @@ export function ResultsStage({
           wants proof should find it) but it's collapsed by default. Native
           <details> — no JS, works before hydration, and prints expanded in the
           saved PDF. */}
-      <details className="group mt-5 rounded-3xl border border-slate-800 bg-slate-900/60 open:pb-2 print:open">
+      <details className="group mt-5 rounded-3xl border border-white/[0.08] bg-white/[0.02] open:pb-2 print:open">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-6 text-left">
           <span>
             <span className="text-[13px] font-semibold text-white">See the full diagnostic</span>
-            <span className="mt-0.5 block text-[12px] text-slate-400">
+            <span className="mt-0.5 block text-[12px] text-ink-3">
               Every signal behind your score — the receipts
             </span>
           </span>
@@ -913,8 +913,8 @@ export function ResultsStage({
 
         <div className="px-6 pb-2">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Category signals</p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs uppercase tracking-[0.24em] text-ink-3">Category signals</p>
+            <p className="text-xs text-ink-3">
               {categoryRows.filter((r) => r.available).length}/{categoryRows.length} signals available
             </p>
           </div>
@@ -922,21 +922,21 @@ export function ResultsStage({
             {categoryRows.map((row) => (
               <div
                 key={row.title}
-                className={`rounded-2xl bg-slate-950/70 p-4 ring-1 ${
-                  row.available ? 'ring-slate-800' : 'ring-slate-900 opacity-60'
+                className={`rounded-2xl bg-surface-2 p-4 ring-1 ${
+                  row.available ? 'ring-white/[0.08]' : 'ring-white/[0.08] opacity-80'
                 }`}
               >
-                <p className="text-xs uppercase tracking-[0.2em] text-slate-500">{row.title}</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-ink-3">{row.title}</p>
                 <p className="mt-1 text-2xl font-semibold text-white">
                   {row.available ? row.score : '—'}
                 </p>
-                {!row.available && <p className="mt-1 text-xs text-slate-500">Not checked</p>}
-                {row.missing && <p className="mt-1 text-xs text-slate-500">Not found, so no points</p>}
+                {!row.available && <p className="mt-1 text-xs text-ink-3">Not checked</p>}
+                {row.missing && <p className="mt-1 text-xs text-ink-3">Not found, so no points</p>}
               </div>
             ))}
           </div>
 
-          <p className="mt-6 text-xs uppercase tracking-[0.24em] text-slate-400">Business profile</p>
+          <p className="mt-6 text-xs uppercase tracking-[0.24em] text-ink-3">Business profile</p>
           <div className="mt-4 grid gap-2 text-sm">
             <ProfileRow label="Website" value={audit.website || 'None found'} />
             <ProfileRow label="Phone" value={stringOf(businessInfo.phone, 'Not on Google')} />
@@ -1877,25 +1877,25 @@ function RecommendationCard({
     rec.impact === 'critical'
       ? 'bg-gold/15 text-gold ring-gold/40'
       : rec.impact === 'high'
-      ? 'bg-amber-500/15 text-amber-300 ring-amber-500/30'
+      ? 'bg-gold/15 text-gold ring-gold/40'
       : rec.impact === 'medium'
-      ? 'bg-sky-500/15 text-sky-300 ring-sky-500/30'
-      : 'bg-slate-500/15 text-slate-300 ring-slate-500/30';
+      ? 'bg-white/[0.05] text-ink-2 ring-white/[0.08]'
+      : 'bg-white/[0.05] text-ink-3 ring-white/[0.08]';
 
   return (
     <li
       className={`rounded-2xl border p-4 transition ${
         primary
-          ? 'border-gold-400/50 bg-gold-500/[0.07]'
-          : 'border-slate-800 bg-slate-950/60'
+          ? 'border-gold/50 bg-gold/[0.07]'
+          : 'border-white/[0.08] bg-surface-2'
       }`}
     >
       <div className="flex items-start gap-3">
         <div
           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold ring-1 ${
             primary
-              ? 'bg-gold-500/20 text-gold-200 ring-gold-400/40'
-              : 'bg-slate-800 text-slate-300 ring-slate-700'
+              ? 'bg-gold/20 text-gold ring-gold/40'
+              : 'bg-white/[0.05] text-ink-2 ring-white/[0.08]'
           }`}
         >
           {order}
@@ -1904,12 +1904,12 @@ function RecommendationCard({
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-base font-semibold text-white">{rec.title}</h3>
             {primary && (
-              <span className="rounded-full bg-gold-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-200">
+              <span className="rounded-full bg-gold/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
                 I&apos;d start here
               </span>
             )}
           </div>
-          <p className="mt-1.5 text-sm leading-6 text-slate-300">{rec.detail}</p>
+          <p className="mt-1.5 text-sm leading-6 text-ink-2">{rec.detail}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.16em]">
             <span className={`inline-flex rounded-full px-2 py-0.5 font-medium ring-1 ${impactStyle}`}>
               {rec.impact} impact
@@ -1923,14 +1923,14 @@ function RecommendationCard({
 
 function Card({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 shadow-soft">{children}</div>
+    <div className="rounded-3xl border border-white/[0.08] bg-white/[0.02] p-6 shadow-soft">{children}</div>
   );
 }
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
-      <p className="text-xs uppercase tracking-[0.22em] text-slate-500">{label}</p>
+    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
+      <p className="text-xs uppercase tracking-[0.22em] text-ink-3">{label}</p>
       <p className="mt-2 text-xl font-semibold text-white">{value}</p>
     </div>
   );
@@ -1938,9 +1938,9 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function ProfileRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between rounded-2xl bg-slate-950/70 px-4 py-3">
-      <span className="text-slate-400">{label}</span>
-      <span className="ml-3 truncate text-right font-medium text-slate-100">{value}</span>
+    <div className="flex items-center justify-between rounded-2xl bg-surface-2 px-4 py-3">
+      <span className="text-ink-3">{label}</span>
+      <span className="ml-3 truncate text-right font-medium text-ink">{value}</span>
     </div>
   );
 }
