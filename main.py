@@ -578,7 +578,7 @@ def compute_agent_readiness_score(
     # 2. Multi-Source Presence (25) — proxied by GBP presence + has-website
     has_website = bool(business_info.get("website"))
     has_phone = bool(business_info.get("phone"))
-    has_address = bool(business_info.get("address"))
+    has_address = bool(business_info.get("address") or business_info.get("service_area_only"))
     nap_score = sum([has_website, has_phone, has_address]) / 3
     multi_pts = int(25 * nap_score) if bi_ok else 0
 
@@ -723,7 +723,7 @@ def generate_recommendations(
             missing.append("website link")
         if not business_info.get("phone"):
             missing.append("phone number")
-        if not business_info.get("address"):
+        if not business_info.get("address") and not business_info.get("service_area_only"):
             missing.append("address")
         detail = (
             "I'd add your missing "

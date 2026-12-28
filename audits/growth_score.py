@@ -244,6 +244,11 @@ def listing_matches(
     wanted, found = _state_in(city), _state_in(listing.get("address") or "")
     if wanted and found and wanted != found:
         return False
+    # With no address there is no state to compare, so a different website of
+    # its own means a different business with the same name.
+    theirs = listing.get("website") or ""
+    if not listing.get("address") and is_own_site(website) and is_own_site(theirs):
+        return False
     return names_match(name, listing.get("name") or "", city)
 
 
@@ -294,7 +299,9 @@ def compute_home_services_score(
         0.6 * (rating / 5.0) * 100 + 0.4 * min(100, (review_count / 50.0) * 100)
     )
 
-    local_pts = 50 * bool(business_info.get("address")) + 50 * bool(business_info.get("phone"))
+    # A listing that only shows a service area has no address to show, by design.
+    placed = business_info.get("address") or business_info.get("service_area_only")
+    local_pts = 50 * bool(placed) + 50 * bool(business_info.get("phone"))
 
     # Safe Browsing says "no threats" about addresses that don't exist, so a
     # clean answer only earns anything for a site we actually reached.

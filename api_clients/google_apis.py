@@ -220,6 +220,7 @@ PLACES_FIELD_MASK = ",".join(
         "places.primaryType",
         "places.photos",
         "places.reviews",
+        "places.pureServiceAreaBusiness",
     ]
 )
 
@@ -256,7 +257,8 @@ def _place_to_business_info(p: dict, business_name: str) -> dict:
             bool(p.get("regularOpeningHours")),
             len(p.get("photos") or []) > 0,
             review_count > 0,
-            bool(p.get("formattedAddress")),
+            # A business that goes to its customers hides its address on purpose.
+            bool(p.get("formattedAddress")) or bool(p.get("pureServiceAreaBusiness")),
             bool(p.get("nationalPhoneNumber")),
         ]
     )
@@ -267,6 +269,7 @@ def _place_to_business_info(p: dict, business_name: str) -> dict:
         "searched": True,
         "name": (p.get("displayName") or {}).get("text") or business_name,
         "address": p.get("formattedAddress", ""),
+        "service_area_only": bool(p.get("pureServiceAreaBusiness")),
         "phone": p.get("nationalPhoneNumber", ""),
         "website": p.get("websiteUri", ""),
         "rating": p.get("rating", 0),
@@ -302,7 +305,7 @@ async def _search_places(
     if not GOOGLE_PLACES_KEY or not budget.can_spend(1):
         return None
 
-    cache_params = {"name": business_name, "city": city, "results": 5}
+    cache_params = {"name": business_name, "city": city, "results": 5, "service_area": True}
     cached = await cache_get("places", cache_params)
     if cached:
         return cached["places"]
@@ -311,7 +314,12 @@ async def _search_places(
         budget.spend(1)
         resp = await client.post(
             "https://places.googleapis.com/v1/places:searchText",
-            json={"textQuery": f"{business_name} {city}"},
+            # Without this flag Google leaves out every business that hides its
+            # address, which is most home-based contractors.
+            json={
+                "textQuery": f"{business_name} {city}",
+                "includePureServiceAreaBusinesses": True,
+            },
             headers={
                 "Content-Type": "application/json",
                 "X-Goog-Api-Key": GOOGLE_PLACES_KEY,

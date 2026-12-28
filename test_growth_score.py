@@ -143,6 +143,25 @@ def test_listings() -> None:
     assert listing_matches(kc, "Elite Roofing", "Kansas City")
 
 
+def test_service_area_only() -> None:
+    # Sandbar, Dec 28 2026: 5.0 stars, 70 reviews, address hidden. The live score
+    # said it wasn't on Google and gave it 44.
+    hidden = {"ok": True, "searched": True, "name": "Sandbar Soft Wash", "address": "",
+              "service_area_only": True, "website": "https://www.sandbarsoftwash.com/locations/holiday",
+              "phone": "(727) 555-0100", "verification_confidence": "high",
+              "rating": 5.0, "review_count": 70}
+    assert listing_matches(hidden, "Sandbar Soft Wash", "Holiday, FL")
+    assert listing_matches(hidden, "Sandbar Soft Wash", "Holiday, FL", website="sandbarsoftwash.com")
+    # Hiding the address costs nothing…
+    shown = {**hidden, "address": "1 Main St, Holiday, FL 34691, USA", "service_area_only": False}
+    assert total(SPEED_OK, hidden, SAFE, "checked") == total(SPEED_OK, shown, SAFE, "checked") >= 90
+    # …but a listing that shows neither still loses the points.
+    blank = {**hidden, "service_area_only": False}
+    assert total(SPEED_OK, blank, SAFE, "checked") < total(SPEED_OK, hidden, SAFE, "checked")
+    # Same name, different website of its own: another company, address or not.
+    assert not listing_matches(hidden, "Sandbar Soft Wash", "Mobile, AL", website="sandbarwashal.com")
+
+
 if __name__ == "__main__":
     for name, check in list(globals().items()):
         if name.startswith("test_") and callable(check):

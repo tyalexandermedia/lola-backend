@@ -237,3 +237,8 @@ weight unverified the score stops at 79; with more than half unverified there is
 no number. Business-name autofill and the outreach grader use the same match.
 The admin page (`/admin/leads`) can make a payment link for an approved client;
 the admin key is only ever what Ty types, and the server checks it.
+
+**Amended 2026-12-28 (hidden addresses).** Google's lookup leaves out businesses
+that hide their address unless asked for them, so the live score told Sandbar
+(5.0 stars, 70 reviews) it had no Google listing and gave it 44. The lookup now
+asks for them, and a hidden address costs no points.
