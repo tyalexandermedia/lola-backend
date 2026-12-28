@@ -1875,7 +1875,7 @@ function RecommendationCard({
 }) {
   const impactStyle =
     rec.impact === 'critical'
-      ? 'bg-rose-500/15 text-rose-300 ring-rose-500/30'
+      ? 'bg-gold/15 text-gold ring-gold/40'
       : rec.impact === 'high'
       ? 'bg-amber-500/15 text-amber-300 ring-amber-500/30'
       : rec.impact === 'medium'
@@ -1905,7 +1905,7 @@ function RecommendationCard({
             <h3 className="text-base font-semibold text-white">{rec.title}</h3>
             {primary && (
               <span className="rounded-full bg-gold-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-200">
-                Start here
+                I&apos;d start here
               </span>
             )}
           </div>
@@ -1913,9 +1913,6 @@ function RecommendationCard({
           <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.16em]">
             <span className={`inline-flex rounded-full px-2 py-0.5 font-medium ring-1 ${impactStyle}`}>
               {rec.impact} impact
-            </span>
-            <span className="inline-flex rounded-full bg-slate-800/80 px-2 py-0.5 font-medium text-slate-300 ring-1 ring-slate-700">
-              {rec.effort} effort
             </span>
           </div>
         </div>
