@@ -110,7 +110,7 @@ export const AI_QA: ReadonlyArray<{ q: string; a: string }> = [
   {
     q: 'What is a Growth Score?',
     a:
-      "The free Growth Score uses available public business data and website checks to produce a snapshot and recommended fixes. The form takes about one minute; phone is required and email is optional. Your report opens after successful checks. Missing data is labeled. Missed calls, response times, AI recommendations and revenue need separate verification.",
+      "The free Growth Score uses available public business data and website checks to produce a snapshot and recommended fixes. The form takes about one minute; a phone or an email is enough. Your report opens after successful checks. Missing data is labeled. Missed calls, response times, AI recommendations and revenue need separate verification.",
   },
   {
     q: 'What areas does Coach Ty Leads serve?',

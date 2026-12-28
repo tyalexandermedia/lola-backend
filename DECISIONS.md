@@ -201,3 +201,20 @@ Payment Link is still `$397/mo` and `STRIPE_MONTHLY_AMOUNT` still defaults to
 funnel routes "Start" → `/apply`, so nothing is auto-charged the old price).
 `/context/offers.md` and `context/businesses/lola-leads.md` are updated; retired
 offers are marked inactive.
+
+## 2026-12-28 — D-017: Every form saves straight to HighLevel and alerts Ty
+
+**Decision.** The Growth Score and `/apply` save leads through a Vercel function
+(`frontend/api/site-lead.ts`), the same direct HighLevel route `/price` already
+uses, instead of relying on the Railway bridge. Every saved lead, price leads
+included, also emails Ty through HighLevel (`alertTy` in `frontend/api/_hl.ts`).
+
+**Why.** Live tests on 2026-12-28 showed both forms saying it worked while
+nothing reached HighLevel: the bridge was never switched on, and Resend rejects
+the backend's API key, so no alert email went out either.
+
+**Consequences.** `/apply` shows "Got it" only once HighLevel has the lead. The
+Growth Score saves the lead before scoring starts. Both depend on
+`GHL_PRICE_TOKEN` in Vercel, so rotating that token means updating it there.
+`GHL_ALERT_EMAIL` changes where alerts go; previews send none. Leave
+`GHL_INBOUND_WEBHOOK_URL` off, or leads will be saved twice.

@@ -41,12 +41,10 @@ from reviews.sms import send_sms, twilio_enabled
 
 # ── Config (env-overridable; hours) ───────────────────────────────────────
 PUBLIC_APP_URL = os.getenv("PUBLIC_APP_URL", "https://www.coachtyleads.com").rstrip("/")
-# Checkout, not a calendar. These emails used to point at a Google Calendar
-# booking link; Ty doesn't sell on calls, and a booking form is a slower, lossier
-# ask than the Payment Link the rest of the site now uses.
-CHECKOUT_URL = os.getenv(
-    "STRIPE_MONTHLY_URL", "https://buy.stripe.com/00w3cu8e6g3lcLTcTD3oA0c"
-).strip()
+# Where the emails' Start button goes. The old default was the retired $397
+# Payment Link under a button that says $497, so it now goes to /apply, the same
+# place the site's own Start buttons go. STRIPE_MONTHLY_URL still overrides it.
+CHECKOUT_URL = os.getenv("STRIPE_MONTHLY_URL", "").strip() or f"{PUBLIC_APP_URL}/apply"
 PLAN_PRICE = os.getenv("FOLLOWUP_PLAN_PRICE", "$497/month")
 from api_clients.ghl import outbound_via_ghl
 

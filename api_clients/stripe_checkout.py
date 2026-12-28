@@ -4,8 +4,8 @@ Server-created Stripe Checkout Sessions for the real paid plans.
 The single static Payment Link can only charge one fixed recurring amount — it
 can't represent a chosen plan, bundle the plan's one-time setup fee, or carry
 per-application metadata. This mints a Checkout Session per APPROVED buyer: the
-recurring price PLUS the one-time setup fee on the first invoice (via
-subscription_data[add_invoice_items]), tagged with metadata the Stripe webhook
+recurring price PLUS the one-time setup fee as a second line item, which Stripe
+bills once on the first invoice, tagged with metadata the Stripe webhook
 fulfills by — never by fragile amount-matching.
 
   Local Growth System   $497/mo + a one-time setup from $497
@@ -77,10 +77,11 @@ async def create_checkout_session(
     if not rec_price:
         return {"error": f"no_self_serve_price_for_plan:{plan}"}
 
-    # Stripe's API is form-encoded with bracket notation. Recurring line item in
-    # subscription mode; the one-time setup fee rides the first invoice via
-    # subscription_data[add_invoice_items]. {CHECKOUT_SESSION_ID} is substituted
-    # by Stripe into the success redirect (/start reads session_id).
+    # Stripe's API is form-encoded with bracket notation. In subscription mode a
+    # one-time price may sit beside the recurring one and is billed only on the
+    # first invoice. (add_invoice_items belongs to the Subscriptions API; a
+    # Checkout Session rejects it.) {CHECKOUT_SESSION_ID} is substituted by
+    # Stripe into the success redirect (/start reads session_id).
     form: dict = {
         "mode": "subscription",
         "line_items[0][price]": rec_price,
@@ -92,7 +93,8 @@ async def create_checkout_session(
         "allow_promotion_codes": "true",
     }
     if setup_price:
-        form["subscription_data[add_invoice_items][0][price]"] = setup_price
+        form["line_items[1][price]"] = setup_price
+        form["line_items[1][quantity]"] = "1"
     if email:
         form["customer_email"] = email
     if application_id is not None:

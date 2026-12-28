@@ -85,7 +85,10 @@ async def checkout_tests() -> None:
     d = sent["data"]
     assert d["mode"] == "subscription", d
     assert d["line_items[0][price]"] == "price_growth_mo", d
-    assert d["subscription_data[add_invoice_items][0][price]"] == "price_growth_launch", d
+    assert d["line_items[1][price]"] == "price_growth_launch", d
+    assert d["line_items[1][quantity]"] == "1", d
+    # Not a Checkout Session parameter: Stripe rejects the whole request.
+    assert not any("add_invoice_items" in k for k in d), d
     assert d["metadata[plan]"] == "growth", d
     assert d["metadata[application_id]"] == "7", d
     assert d["customer_email"] == "pat@roof.com", d

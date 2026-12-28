@@ -57,6 +57,9 @@ webhook fulfills BY METADATA (plan), not amount → subscription live + setup fe
 - **More static Payment Links** (one per plan/fee): can't bundle the one-time fee with the subscription, can't carry per-application metadata, can't gate territory, and keeps the fragile amount-matching. **Not recommended.**
 - **Stripe Invoices** (approve → Stripe emails a hosted invoice): workable for one-time, clumsier for subscription + setup in one. A fine fallback, but Checkout Sessions are cleaner for subscription + first-invoice setup fee.
 
+> Correction, 2026-12-28: the mechanics below are wrong. A Checkout Session has no
+> `add_invoice_items`; the setup fee is a second, one-time `line_items` entry.
+
 **Key Stripe mechanics (so implementation is correct):** in `mode: subscription`, line items must be recurring; the one-time setup fee is added via `subscription_data.add_invoice_items: [{ price: <setup_price_id> }]` so it lands on the first invoice — one payment, one session. Stripe Prices are immutable (set once).
 
 ---

@@ -22,7 +22,9 @@ import { API_URL } from './api';
 import { track } from './analytics';
 import { usePageMeta } from './lib/seo';
 import { GROWTH_SCORE_CHECKS, GUARANTEE, PLAN, TIERS } from './lib/pricing';
-import { startHref } from './lib/checkout';
+import { startHref, startSmsHref } from './lib/checkout';
+import { HONEYPOT_CLASS, saveSiteLead } from './lib/siteLead';
+import { FOUNDER } from './lib/lola';
 import AnswerBlock from './AnswerBlock';
 import { SITE_ORIGIN, SCORE_QA } from './lib/pageMeta';
 
@@ -42,6 +44,27 @@ const BUSINESS_TYPES = [
   { value: 'pool service', label: '🏊 Pool Service' },
   { value: 'other', label: '🛠️ Other local service business' },
 ] as const;
+
+/** Answers that mean "I don't have a website", which the page invites. */
+const noWebsite = (v: string) => /^(none|no|nope|n\/?a|no (web)?site( yet)?)$/i.test(v.trim());
+
+const websiteError = (v: string): string | undefined => {
+  const w = v.trim();
+  if (noWebsite(w) || (w.length >= 4 && /\./.test(w))) return undefined;
+  return "That doesn't look like a URL. No site yet? Type none.";
+};
+
+/** A phone or an email is enough to reach someone; both must look right. */
+const contactError = (rawPhone: string, rawEmail: string): string | undefined => {
+  const phone = rawPhone.trim();
+  const email = rawEmail.trim();
+  const phoneOk = phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '').length === 10;
+  const emailOk = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email);
+  if (!phone && !email) return 'Add a phone or an email so I can reach you.';
+  if (phone && !phoneOk) return 'That phone number needs 10 digits.';
+  if (email && !emailOk) return 'That email looks off.';
+  return undefined;
+};
 
 type Phase = 'idle' | 'scoring' | 'error';
 type LookupState = 'idle' | 'searching' | 'found' | 'no_match';
@@ -88,6 +111,9 @@ export default function GrowthScore() {
     phone: '',
   });
   const [consent, setConsent] = useState(false);
+  const [company, setCompany] = useState(''); // honeypot
+  /** True once the lead is in HighLevel, so the error screen can say so. */
+  const [leadSaved, setLeadSaved] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [phase, setPhase] = useState<Phase>('idle');
   const [apiError, setApiError] = useState<string | null>(null);
@@ -170,10 +196,10 @@ export default function GrowthScore() {
         description: 'Complete a one-minute form for an on-screen snapshot of available website and business checks, plus recommended fixes.',
         totalTime: 'PT1M',
         step: [
-          { '@type': 'HowToStep', name: 'Enter your business', text: 'Business name, city, website, and phone. Email optional; no account required.' },
+          { '@type': 'HowToStep', name: 'Enter your business', text: 'Business name, city, website, and a phone or email. No account required.' },
           { '@type': 'HowToStep', name: 'Lola scores you', text: 'We check business profile match, reviews, mobile speed, SEO basics, accessibility, local contact information and site safety.' },
           { '@type': 'HowToStep', name: 'See what to fix first', text: 'Your report shows available checks, unavailable signals and recommended fixes. It is not a search ranking or AI recommendation measurement.' },
-          { '@type': 'HowToStep', name: 'Get your results', text: 'Your report opens after successful checks. Optional notifications depend on provider configuration; inbox delivery is not guaranteed.' },
+          { '@type': 'HowToStep', name: 'Get your results', text: 'Your report opens on screen after successful checks.' },
         ],
       },
     ];
@@ -227,24 +253,12 @@ export default function GrowthScore() {
     if (k === 'business_name' && form.business_name.trim().length < 2)
       return 'Real business name, please.';
     if (k === 'city' && form.city.trim().length < 2) return 'City + state works best.';
-    if (k === 'website') {
-      const w = form.website.trim();
-      if (w.length < 4 || !/\./.test(w)) return "That doesn't look like a URL.";
-    }
+    if (k === 'website') return websiteError(form.website);
     if (k === 'phone') {
-      const phone = (form.phone ?? '').trim();
-      const email = form.email.trim();
-      const phoneOk = phone.replace(/\D/g, '').length >= 10;
-      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      // Either contact method is enough. The backend already treats both as
-      // optional ("keep both so a phone-only lead isn't dropped"), so demanding
-      // a phone number for a free tool was UI-only friction — and a phone is
-      // the single highest-refusal field on a form like this. One of the two
-      // still guarantees every completed score is a reachable lead.
-      if (!phoneOk && !emailOk) return 'Add a phone or an email so I can send your score.';
-      if (phone && !phoneOk) return 'That phone number looks short.';
-      if (email && !emailOk) return 'That email looks off.';
-      if (!consent) return 'Please check the box so I can send your results.';
+      return (
+        contactError(form.phone ?? '', form.email) ??
+        (consent ? undefined : 'Please check the box so I can contact you about your results.')
+      );
     }
     return undefined;
   };
@@ -300,16 +314,10 @@ export default function GrowthScore() {
     const e: Errors = {};
     if (form.business_name.trim().length < 2) e.business_name = 'Real business name, please.';
     if (form.city.trim().length < 2) e.city = 'City + state works best.';
-    const w = form.website.trim();
-    if (w.length < 4 || !/\./.test(w)) e.website = "That doesn't look like a URL.";
-    // Phone is required; email is optional but validated if provided.
-    const phone = (form.phone ?? '').trim();
-    if (phone.replace(/\D/g, '').length < 10) e.phone = 'Real phone number, please.';
-    const email = form.email.trim();
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = 'That email looks off.';
-    if (!consent) e.consent = 'Please check the box so we can send your results.';
+    e.website = websiteError(form.website);
+    e.phone = validateField('phone');
     setErrors(e);
-    return Object.keys(e).length === 0;
+    return !Object.values(e).some(Boolean);
   };
 
   const score = async () => {
@@ -317,6 +325,26 @@ export default function GrowthScore() {
     setPhase('scoring');
     setApiError(null);
     track('growth_score_submit', { business_type: form.business_type });
+    // Save the lead before scoring starts, so a slow or failed score never
+    // costs Ty the person who asked for it.
+    const lead = {
+      business: form.business_name,
+      phone: form.phone ?? '',
+      email: form.email,
+      company,
+    };
+    const saving = saveSiteLead({
+      ...lead,
+      kind: 'score',
+      city: form.city,
+      trade: BUSINESS_TYPES.find((t) => t.value === form.business_type)?.label.replace(/^\S+\s/, '') ?? form.business_type,
+      website: noWebsite(form.website) ? '' : form.website,
+      consent,
+    }).then((ok) => {
+      setLeadSaved(ok);
+      track(ok ? 'growth_score_lead_saved' : 'growth_score_lead_failed');
+      return ok;
+    });
     try {
       const r = await fetch(`${API_URL}/audit`, {
         method: 'POST',
@@ -331,6 +359,15 @@ export default function GrowthScore() {
       track('growth_score_success', { score: data.total_score, grade: data.grade });
       const auditId = data.audit_id || '';
       if (auditId) {
+        // Wait for the first save so both notes land on the same contact.
+        if (await saving) {
+          void saveSiteLead({
+            ...lead,
+            kind: 'score_done',
+            score: data.total_score,
+            reportUrl: `${SITE_ORIGIN}/r/${encodeURIComponent(auditId)}`,
+          });
+        }
         window.location.assign(`/r/${encodeURIComponent(auditId)}?from=growth-score`);
       } else {
         setApiError('No score returned. Try again — or text Ty and he’ll run it for you.');
@@ -365,7 +402,12 @@ export default function GrowthScore() {
       <main className="flex flex-1 flex-col items-center justify-center py-20 text-center">
         <h2 className="text-[26px] font-bold text-ink">Lola lost the scent.</h2>
         <p className="mt-3 max-w-md text-[15px] text-ink-3">{apiError}</p>
-        <div className="mt-8 flex gap-3">
+        <p className="mt-3 max-w-md text-[15px] text-ink-2">
+          {leadSaved
+            ? "I have your details, so nothing's lost. I'll look at your business myself and get back to you."
+            : `Text me at ${FOUNDER.phoneDisplay} and I'll run it for you myself.`}
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
             onClick={() => { setPhase('idle'); setApiError(null); }}
@@ -373,6 +415,12 @@ export default function GrowthScore() {
           >
             Try again
           </button>
+          <a
+            href={startSmsHref(`Hi Ty, can you run my Growth Score? My business is ${form.business_name.trim()}.`)}
+            className="text-[14px] font-semibold text-gold underline underline-offset-4"
+          >
+            Text Ty
+          </a>
         </div>
       </main>
     );
@@ -536,7 +584,7 @@ export default function GrowthScore() {
           )}
 
           {current === 'phone' && (
-            <StepShell question="Where do I send your score?" hint="Your number gets the result. Email is optional.">
+            <StepShell question="Last one. How can I reach you?" hint="Your score opens on the next screen. A phone or an email is enough.">
               <input
                 autoFocus
                 type="tel"
@@ -550,10 +598,14 @@ export default function GrowthScore() {
                 type="email"
                 value={form.email}
                 onChange={(e) => update('email', e.target.value)}
-                placeholder="you@business.com (optional)"
+                placeholder="or you@business.com"
                 autoComplete="email"
                 className={`mt-3 ${inputCls(!!errors.email)}`}
               />
+              <label aria-hidden="true" className={HONEYPOT_CLASS}>
+                Company
+                <input tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+              </label>
               <label className="mt-4 flex cursor-pointer items-start gap-3">
                 <input
                   type="checkbox"
@@ -605,7 +657,7 @@ export default function GrowthScore() {
           </div>
 
           <p className="mt-4 text-center text-[12px] text-ink-4">
-            Your report opens after successful checks. Phone required; email optional. Message delivery depends on configured providers. Reply STOP to opt out.
+            Free, with no account. Your report opens on screen when the checks finish. Reply STOP to any text to opt out.
           </p>
         </form>
       </section>

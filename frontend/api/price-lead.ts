@@ -30,21 +30,14 @@
  *   GHL_SEND_QUOTE_EMAIL  "false" turns off the emailed copy (on by default)
  *   GHL_NOTIFY_BCC        optional address that gets a hidden copy of each
  *                         quote email, so Ty hears about every new lead
+ *   GHL_ALERT_EMAIL       where new-lead alerts go; see alertTy in _hl.ts
  *
  * Prices are NOT trusted from the browser for anything but the note text; the
  * note says "as shown on the page". The page's price rules live in
  * src/lib/instantPrice.ts.
  */
 
-const API = 'https://services.leadconnectorhq.com';
-const DEFAULTS = {
-  location: 'ZGaVN1X7cuOVlz0kyr3i',
-  pipeline: 'GbKqvSUDhiEHDrEUPZRX', // Warm Inbound
-  stage: 'eda2d9ca-3f1a-49c4-b267-795667eb3f05', // Lead Captured
-  startStage: 'ad84c8f5-9847-4cae-a935-7f0e168c8474', // Proposal
-};
-
-const ALLOWED_HOST = /(^|\.)coachtyleads\.com$|^lola-[a-z0-9-]+\.vercel\.app$|^localhost$/;
+import { LOCATION_ID, PIPELINE, alertTy, clip, esc, ghl, logFailure, originAllowed, readBody, type Env } from './_hl.js';
 
 type Kind = 'quote' | 'start';
 
@@ -65,8 +58,6 @@ export interface LeadInput {
   plan?: 'own' | 'dfy';
   company?: string; // honeypot: real people never fill it
 }
-
-const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 
 /** Cleans and checks the body. Returns an error string or the clean lead. */
 export function parseLead(body: any): LeadInput | string {
@@ -125,8 +116,6 @@ export function noteFor(l: LeadInput): string {
   ].join('\n');
 }
 
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-
 export function quoteEmail(l: LeadInput): { subject: string; html: string } {
   const who = l.business || 'your business';
   return {
@@ -141,35 +130,13 @@ export function quoteEmail(l: LeadInput): { subject: string; html: string } {
   };
 }
 
-async function ghl(token: string, path: string, body: unknown, version = '2021-07-28'): Promise<any> {
-  const r = await fetch(`${API}${path}`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Version: version,
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify(body),
-  });
-  const text = await r.text();
-  let data: any = null;
-  try { data = JSON.parse(text); } catch { data = { raw: text.slice(0, 300) }; }
-  if (!r.ok) {
-    const err: any = new Error(`ghl ${path} ${r.status}`);
-    err.detail = data;
-    throw err;
-  }
-  return data;
-}
-
-export async function saveLead(l: LeadInput, env: Record<string, string | undefined>) {
+export async function saveLead(l: LeadInput, env: Env) {
   const token = env.GHL_PRICE_TOKEN?.trim();
   if (!token) return { status: 503, body: { ok: false, reason: 'not_configured' } };
-  const locationId = env.GHL_LOCATION_ID?.trim() || DEFAULTS.location;
-  const pipelineId = env.GHL_PIPELINE_ID?.trim() || DEFAULTS.pipeline;
-  const stage = env.GHL_STAGE_ID?.trim() || DEFAULTS.stage;
-  const startStage = env.GHL_START_STAGE_ID?.trim() || DEFAULTS.startStage;
+  const locationId = env.GHL_LOCATION_ID?.trim() || LOCATION_ID;
+  const pipelineId = env.GHL_PIPELINE_ID?.trim() || PIPELINE.id;
+  const stage = env.GHL_STAGE_ID?.trim() || PIPELINE.leadCaptured;
+  const startStage = env.GHL_START_STAGE_ID?.trim() || PIPELINE.proposal;
 
   // 1. Contact. Upsert matches an existing contact by email/phone. Tags are
   //    added separately so we never wipe tags the contact already has.
@@ -205,7 +172,7 @@ export async function saveLead(l: LeadInput, env: Record<string, string | undefi
     });
   } catch (e: any) {
     warnings.push('opportunity');
-    console.error('price-lead opportunity failed', e?.message, JSON.stringify(e?.detail ?? {}).slice(0, 300));
+    logFailure('price-lead opportunity failed', e);
   }
 
   // 4. Emailed copy of their price (quote only). Sent from the sub-account's
@@ -224,8 +191,17 @@ export async function saveLead(l: LeadInput, env: Record<string, string | undefi
       emailed = true;
     } catch (e: any) {
       warnings.push('email');
-      console.error('price-lead email failed', e?.message, JSON.stringify(e?.detail ?? {}).slice(0, 300));
+      logFailure('price-lead email failed', e);
     }
+  }
+
+  // 5. Tell Ty. Skipped when he already gets a hidden copy of the quote.
+  if (!emailed || !env.GHL_NOTIFY_BCC?.trim()) {
+    await alertTy(token, env, locationId, {
+      subject: l.kind === 'start' ? `READY TO START: ${who}` : `New price lead: ${who}`,
+      note: [`Name: ${l.firstName}`, `Phone: ${l.phone}`, `Email: ${l.email}`, '', noteFor(l)].join('\n'),
+      contactId,
+    });
   }
 
   return { status: 200, body: { ok: true, emailed, warnings } };
@@ -236,14 +212,9 @@ export default async function handler(req: any, res: any) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, reason: 'method' });
   }
-  const origin = String(req.headers?.origin || '');
-  let host = '';
-  try { host = origin ? new URL(origin).hostname : ''; } catch { host = ''; }
-  if (host && !ALLOWED_HOST.test(host)) return res.status(403).json({ ok: false, reason: 'origin' });
+  if (!originAllowed(req)) return res.status(403).json({ ok: false, reason: 'origin' });
 
-  let body = req.body;
-  if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = null; } }
-  const lead = parseLead(body);
+  const lead = parseLead(readBody(req));
   if (typeof lead === 'string') return res.status(400).json({ ok: false, reason: lead });
   // Honeypot: pretend it worked so bots learn nothing.
   if (lead.company) return res.status(200).json({ ok: true, emailed: false, warnings: [] });
@@ -252,7 +223,7 @@ export default async function handler(req: any, res: any) {
     const out = await saveLead(lead, process.env);
     return res.status(out.status).json(out.body);
   } catch (e: any) {
-    console.error('price-lead failed', e?.message, JSON.stringify(e?.detail ?? {}).slice(0, 300));
+    logFailure('price-lead failed', e);
     return res.status(502).json({ ok: false, reason: 'save_failed' });
   }
 }

@@ -2,10 +2,9 @@
 /**
  * Lola SEO — /apply — roadmap pre-qualification form.
  *
- * Posts to backend POST /applications. Backend:
- *   - Saves to SQLite (applications table)
- *   - Emails ty@tyalexandermedia.com with all submission details (Resend)
- *   - Emails the applicant a confirmation
+ * Saves to HighLevel through /api/site-lead, which also alerts Ty. "Got it"
+ * shows only once that save worked. The backend POST /applications still gets
+ * a copy for the admin list, but nothing depends on it.
  *
  * Single column form, mobile-first, no signup required.
  */
@@ -15,6 +14,7 @@ import { useReveal } from './lib/useReveal';
 import { API_URL } from './api';
 import { track } from './analytics';
 import { startSmsHref } from './lib/checkout';
+import { HONEYPOT_CLASS, saveSiteLead } from './lib/siteLead';
 import { FOUNDER } from './lib/lola';
 import { usePageMeta } from './lib/seo';
 
@@ -51,6 +51,8 @@ export default function ApplyPage() {
   const [first_name, setFirstName] = useState('');
   const [last_name, setLastName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [company, setCompany] = useState(''); // honeypot
   const [business_name, setBusinessName] = useState('');
   const [website, setWebsite] = useState('');
   const [monthly_revenue, setMonthlyRevenue] = useState<RevenueBand | ''>('');
@@ -82,12 +84,16 @@ export default function ApplyPage() {
   // "mybiz.com", "mybiz.com/path", "https://mybiz.com". Rejects "mybiz" alone.
   const websiteLooksReal = /^(https?:\/\/)?[\w-]+(\.[\w-]+)+([/?#].*)?$/i.test(website.trim());
 
+  const websiteOk = !website.trim() || websiteLooksReal;
+  const phoneOk = !phone.trim() || phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '').length === 10;
+
   const valid =
     first_name.trim() &&
     last_name.trim() &&
-    /\S+@\S+\.\S+/.test(email) &&
+    /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email.trim()) &&
+    phoneOk &&
     business_name.trim() &&
-    websiteLooksReal &&
+    websiteOk &&
     monthly_revenue &&
     trade &&
     tier;
@@ -105,33 +111,44 @@ export default function ApplyPage() {
     if (!valid || submitting) return;
     setSubmitting(true);
     setError(null);
-    try {
-      const resp = await fetch(`${API_URL}/applications`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          first_name: first_name.trim(),
-          last_name: last_name.trim(),
-          email: email.trim(),
-          business_name: business_name.trim(),
-          website: website.trim(),
-          monthly_revenue,
-          trade,
-          frustration: frustration.trim(),
-          tier,
-        }),
-      });
-      if (!resp.ok) {
-        const body = await resp.json().catch(() => null);
-        throw new Error(body?.detail || 'Submission failed — please try again or email ty@tyalexandermedia.com directly.');
-      }
-      track('application_completed', { tier });
-      setSubmitted(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something broke.');
-    } finally {
-      setSubmitting(false);
+    // Best-effort copy for the backend's admin list. Never blocks the applicant.
+    fetch(`${API_URL}/applications`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        first_name: first_name.trim(),
+        last_name: last_name.trim(),
+        email: email.trim(),
+        business_name: business_name.trim(),
+        website: website.trim() || 'none',
+        monthly_revenue,
+        trade,
+        frustration: frustration.trim(),
+        tier,
+      }),
+    }).catch(() => undefined);
+    const saved = await saveSiteLead({
+      kind: 'apply',
+      firstName: first_name,
+      lastName: last_name,
+      email,
+      phone,
+      business: business_name,
+      website,
+      revenue: REVENUE_BANDS.find((b) => b.value === monthly_revenue)?.label ?? '',
+      trade,
+      frustration,
+      plan: TIER_OPTIONS.find((t) => t.value === tier)?.label ?? tier,
+      company,
+    });
+    setSubmitting(false);
+    if (!saved) {
+      track('application_failed', { tier });
+      setError("That didn't go through on my end. Try once more, or text me and I'll take it from there.");
+      return;
     }
+    track('application_completed', { tier });
+    setSubmitted(true);
   };
 
   if (submitted) {
@@ -228,6 +245,19 @@ export default function ApplyPage() {
         />
 
         <FieldText
+          label="Mobile number"
+          note="(optional, so I can text you back)"
+          type="tel"
+          value={phone}
+          onChange={setPhone}
+          autoComplete="tel"
+        />
+        <label aria-hidden="true" className={HONEYPOT_CLASS}>
+          Company
+          <input tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+        </label>
+
+        <FieldText
           label="Business name"
           value={business_name}
           onChange={setBusinessName}
@@ -237,13 +267,13 @@ export default function ApplyPage() {
 
         <FieldText
           label="Business website"
+          note="(leave blank if you don't have one)"
           type="url"
           placeholder="https://"
           value={website}
           onChange={setWebsite}
           onBlur={normalizeWebsite}
           autoComplete="url"
-          required
         />
 
         {/* Revenue band */}
@@ -360,7 +390,10 @@ export default function ApplyPage() {
             role="alert"
             className="rounded-[10px] border border-red-500/30 bg-red-500/10 p-3 text-[13px] text-red-300"
           >
-            {error}
+            {error}{' '}
+            <a href={startSmsHref("Hi Ty, I tried to apply on your site and it didn't go through.")} className="font-semibold underline underline-offset-4">
+              Text Ty at {FOUNDER.phoneDisplay}
+            </a>
           </p>
         )}
 
@@ -387,6 +420,7 @@ export default function ApplyPage() {
 
 function FieldText({
   label,
+  note,
   value,
   onChange,
   onBlur,
@@ -396,6 +430,7 @@ function FieldText({
   autoComplete,
 }: {
   label: string;
+  note?: string;
   value: string;
   onChange: (v: string) => void;
   onBlur?: () => void;
@@ -409,6 +444,7 @@ function FieldText({
     <div>
       <label htmlFor={id} className="block text-[12px] font-bold uppercase tracking-[0.18em] text-gold/85">
         {label}
+        {note && <span className="text-[12px] font-medium normal-case tracking-normal text-ink-3"> {note}</span>}
       </label>
       <input
         id={id}
