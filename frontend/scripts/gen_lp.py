@@ -205,7 +205,7 @@ SERVICES = {
     "pressure-washing": _svc(
         "Pressure Washing", "pressure washing pros", "Pressure Washing", "Pressure Washing",
         h1=lambda c: f'{c["name"]} pressure washing: you wash the houses. I run the marketing.',
-        sub=lambda c: f'Homeowners in {c["name"]} search the second they see the green creeping up the driveway. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
+        sub=lambda c: f'Homeowners in {c["name"]} search the second they see the green creeping up the driveway. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
         not_this=[
             'Buying shared leads you split with 3 other washers',
             'Boosting Facebook posts that never reach buyers ready to book',
@@ -231,7 +231,7 @@ SERVICES = {
             (f'Will you work on getting me found for "roof cleaning {c["name"]}"?',
              "Yes. Soft-wash and roof-cleaning searches are what I build your site and Google profile around. No one can guarantee you a spot on Google, but the work gets done."),
             ("How fast will I see new bookings?",
-             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
+             "Google profile fixes and reviews usually move first. Busy searches take months, which is why the plan starts with 90 days. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Do you understand soft wash vs pressure wash?",
              "Yes. The first business I did this for is Sandbar Soft Wash, a soft-wash company in Holiday, FL with 15+ years in business, fully insured and Trident Master Certified for pavers. I know the difference, and your site will show it."),
             ("Is there a contract?",
@@ -244,7 +244,7 @@ SERVICES = {
     "plumber": _svc(
         "Plumbing", "plumbers", "Plumber", "Plumbing",
         h1=lambda c: f'{c["name"]} plumbers: you fix the pipes. I run the marketing.',
-        sub=lambda c: f'Emergency plumbing searches in {c["name"]} happen on phones, mostly at night, mostly desperate. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
+        sub=lambda c: f'Emergency plumbing searches in {c["name"]} happen on phones, mostly at night, mostly desperate. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
         not_this=[
             '"Pay $50/lead" services that share your leads with 3 competitors',
             '$2,500/mo plumbing agencies with 12-month contracts',
@@ -270,7 +270,7 @@ SERVICES = {
             (f'Will you work on getting me found for "emergency plumber {c["name"]}"?',
              "Yes. That's exactly the kind of search I build your site and Google profile around. No one can guarantee you a spot on Google, but the work gets done."),
             ("How fast will I see new calls?",
-             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
+             "Google profile fixes and reviews usually move first. Busy searches take months, which is why the plan starts with 90 days. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("What if my Google profile is a mess?",
              "Then that's where I start. I clean it up, fix the categories, add your services and photos, and keep it posted to. It's part of the Done-For-You Plan, $497/month."),
             ("Do you do Google LSA (Local Service Ads)?",
@@ -283,7 +283,7 @@ SERVICES = {
     "hvac": _svc(
         "HVAC", "HVAC contractors", "HVAC", "HVAC",
         h1=lambda c: f'{c["name"]} HVAC: you keep the AC running. I run the marketing.',
-        sub=lambda c: f'When the AC dies in a {c["name"]} summer, people grab a phone and search — fast. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
+        sub=lambda c: f'When the AC dies in a {c["name"]} summer, people grab a phone and search — fast. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
         not_this=[
             'Lead resellers who sell the same homeowner to 4 HVAC shops',
             '$3,000/mo agencies locking you into a year',
@@ -309,7 +309,7 @@ SERVICES = {
             (f'Will you work on getting me found for "AC repair {c["name"]}"?',
              "Yes. Emergency AC searches are what I build your site and Google profile around. No one can guarantee you a spot on Google, but the work gets done."),
             ("How fast will I see new calls?",
-             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
+             "Google profile fixes and reviews usually move first. Busy searches take months, which is why the plan starts with 90 days. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Can you handle our seasonal swings?",
              f"Yes. I match your Google posts to the {c['name']} season: emergency repair in peak summer, maintenance the rest of the year."),
             ("Do you optimize for replace-vs-repair searches?",
@@ -322,7 +322,7 @@ SERVICES = {
     "roofing": _svc(
         "Roofing", "roofers", "Roofing", "Roofing",
         h1=lambda c: f'{c["name"]} roofers: you put on the roofs. I run the marketing.',
-        sub=lambda c: f'After a {c["name"]} storm, homeowners search "roof repair near me" and call whoever shows up first on Google. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
+        sub=lambda c: f'After a {c["name"]} storm, homeowners search "roof repair near me" and call whoever shows up first on Google. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
         not_this=[
             'Out-of-state storm-chasers buying your local keywords',
             '$4,000/mo agencies on 12-month contracts',
@@ -350,7 +350,7 @@ SERVICES = {
             ("How do you beat out-of-state storm-chasers?",
              "Local trust signals: a complete Google profile, steady real reviews, and storm pages that are up before they roll into town."),
             ("How fast will I see new leads?",
-             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
+             "Google profile fixes and reviews usually move first. Busy searches take months, which is why the plan starts with 90 days. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Do you build insurance-claim content?",
              "Yes — insurance-claim and storm-inspection pages are high-intent and I build them in."),
             ("Is there a contract?",
@@ -361,7 +361,7 @@ SERVICES = {
     "pool-service": _svc(
         "Pool Service", "pool service pros", "Pool Service", "Pool Service",
         h1=lambda c: f'{c["name"]} pool service: you clean the pools. I run the marketing.',
-        sub=lambda c: f'In {c["name"]}, a pool that turns green sends the owner straight to Google. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
+        sub=lambda c: f'In {c["name"]}, a pool that turns green sends the owner straight to Google. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
         not_this=[
             'Shared-lead apps that pit you against every other route',
             '$2,000/mo agencies that never sold a weekly service plan',
@@ -389,7 +389,7 @@ SERVICES = {
             ("Can you help me sell recurring contracts, not one-offs?",
              "Yes, that's the whole point. I build your site and Google profile to sell the weekly plan first, not just the single job."),
             ("How fast will I see new accounts?",
-             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
+             "Google profile fixes and reviews usually move first. Busy searches take months, which is why the plan starts with 90 days. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Do you handle seasonal demand?",
              f"Yes — we keep {c['name']} ranking signals warm year-round so you're first in line when pool season ramps."),
             ("Is there a contract?",
@@ -400,7 +400,7 @@ SERVICES = {
     "lawn-care": _svc(
         "Lawn Care", "lawn care pros", "Lawn Care", "Lawn Care",
         h1=lambda c: f'{c["name"]} lawn care: you cut the grass. I run the marketing.',
-        sub=lambda c: f'In {c["name"]}, "lawn care near me" searches turn into recurring weekly routes — if you show up first. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
+        sub=lambda c: f'In {c["name"]}, "lawn care near me" searches turn into recurring weekly routes — if you show up first. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
         not_this=[
             'Lead apps that auction you against every mower in town',
             '$1,500/mo agencies that never built a route business',
@@ -428,7 +428,7 @@ SERVICES = {
             ("Can you help me build recurring routes?",
              "Yes. I build your site and Google profile to sell the weekly route first, not just one mow."),
             ("How fast will I see new accounts?",
-             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
+             "Google profile fixes and reviews usually move first. Busy searches take months, which is why the plan starts with 90 days. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Do you optimize for fertilization and treatment too?",
              "Yes — treatment and fertilization searches are higher-margin and high-intent. We target them alongside mowing."),
             ("Is there a contract?",
@@ -439,7 +439,7 @@ SERVICES = {
     "electrician": _svc(
         "Electrical", "electricians", "Electrician", "Electrical",
         h1=lambda c: f'{c["name"]} electricians: you do the wiring. I run the marketing.',
-        sub=lambda c: f'When a panel trips or the power\'s out in {c["name"]}, people search and call the first trusted result. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
+        sub=lambda c: f'When a panel trips or the power\'s out in {c["name"]}, people search and call the first trusted result. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
         not_this=[
             'Lead resellers selling the same homeowner to 4 shops',
             '$2,500/mo agencies on 12-month contracts',
@@ -465,7 +465,7 @@ SERVICES = {
             (f'Will you work on getting me found for "electrician {c["name"]}"?',
              "Yes. Emergency and panel-upgrade searches are what I build your site and Google profile around. No one can guarantee you a spot on Google, but the work gets done."),
             ("How fast will I see new calls?",
-             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
+             "Google profile fixes and reviews usually move first. Busy searches take months, which is why the plan starts with 90 days. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Do you optimize for high-ticket jobs like panel upgrades and EV chargers?",
              "Yes. I build pages and Google services for exactly those jobs."),
             ("What if my licensing info is inconsistent online?",
@@ -478,7 +478,7 @@ SERVICES = {
     "cleaning": _svc(
         "Cleaning Services", "cleaning companies", "Cleaning", "Cleaning",
         h1=lambda c: f'{c["name"]} cleaning services: you clean the homes. I run the marketing.',
-        sub=lambda c: f'In {c["name"]}, "house cleaning near me" and "move-out cleaning" searches turn into recurring clients — if you rank. I build your website, run your Google profile and make sure missed calls get a text back, so more of those searches turn into your jobs. You do the work you\'re good at. I do the rest.',
+        sub=lambda c: f'In {c["name"]}, "house cleaning near me" and "move-out cleaning" searches turn into recurring clients — if you rank. I build your website, run your Google profile and make sure missed calls get a text back, so more of those people end up asking you for a price. You quote it and do the job. I do the rest.',
         not_this=[
             'Lead apps that auction you against every cleaner in town',
             '$1,800/mo agencies that never sold a recurring plan',
@@ -506,7 +506,7 @@ SERVICES = {
             ("Can you help me sell recurring plans, not one-time cleans?",
              "Yes. I build your site and Google profile to sell weekly and biweekly plans first."),
             ("How fast will I see new clients?",
-             "I won't give you a date I can't stand behind. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
+             "Google profile fixes and reviews usually move first. Busy searches take months, which is why the plan starts with 90 days. It depends on your competition, your reviews and how fast you answer. We agree the search terms we track in week 1, and if the agreed setup isn't finished on time for reasons on our side, we keep working at no extra management charge until it is."),
             ("Do you target commercial cleaning too?",
              "Yes — the plan can add commercial and office-cleaning keywords and service-area pages so you show up for those searches too."),
             ("Is there a contract?",
@@ -653,8 +653,8 @@ def render_page(svc_slug, svc, city_slug, city):
     title = f'{svc["name"]} SEO {cname}, Done for You | Coach Ty Leads'
     if len(title) > 60:
         title = f'{svc["name"]} SEO {cname} | Coach Ty Leads'
-    desc = (f'Ty builds your website, runs your Google profile and follows up your leads. '
-            f'Done for you, for {cname} {svc["noun"]}.')
+    desc = (f'More {cname} customers asking you for a price. Ty builds the website, runs the '
+            f'Google profile and follows up leads for {svc["noun"]}.')
 
     faqs = svc["faqs"](city)
     do_items = svc["do"](city)
@@ -853,7 +853,7 @@ def render_page(svc_slug, svc, city_slug, city):
 </div>
 
 <h2>One plan. All of it done for you.</h2>
-<p>The <strong>Done-For-You Plan is $497/month</strong> plus a one-time setup from $497. I build your website, run your Google profile, send your review requests, get missed calls texted back and send you a monthly report. You send me your prices, your towns and a few job photos. That's your part. It's a 90-day initial term, then month-to-month, backed by our launch commitment. Not ready? Your <strong>free Growth Score</strong> shows what needs fixing first.</p>
+<p>The <strong>Done-For-You Plan is $497/month</strong> plus a one-time setup from $497. The point is more people asking you for a price. I build your website, run your Google profile, send your review requests, get missed calls texted back and send you a monthly report. You send me your prices, your towns and a few job photos. That's your part. It's a 90-day initial term, then month-to-month, backed by our launch commitment. Not ready? Your <strong>free Growth Score</strong> shows what needs fixing first.</p>
 <a class="cta" href="{esc(primary_cta)}">See what I do for $497/mo &rarr;</a>
 <a class="cta-secondary" href="{BASE_URL}/growth-score?utm_source=lp&utm_medium=cta&utm_campaign={slug}&trade={esc(svc['trade_param'])}">Or get your free Growth Score first &rarr;</a>
 

@@ -125,12 +125,12 @@ function Hero() {
 
             <h1 className="mt-5 text-balance font-display text-[36px] font-bold leading-[1.0] tracking-[-0.035em] text-[#FFFFFF] sm:text-[56px] lg:text-[64px]">
               You do the jobs. I run the{' '}
-              <span className="text-[#F4D47C]">marketing that books them.</span>
+              <span className="text-[#F4D47C]">marketing that brings them in.</span>
             </h1>
 
             <p className="mt-5 max-w-[540px] text-[16.5px] leading-[1.55] text-[#C9CED8] sm:text-[18.5px]">
-              I build your website, put your prices online, run your Google profile and make sure missed calls get a text back.{' '}
-              <span className="font-semibold text-[#FFFFFF]">Nothing for you to set up, learn or manage.</span>
+              More people nearby asking you for a price. I build your website, put your prices online, run your Google profile and make sure missed calls get a text back.{' '}
+              <span className="font-semibold text-[#FFFFFF]">You don&apos;t set up, learn or manage any of it.</span>
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
@@ -214,7 +214,7 @@ function ProofSection() {
           </blockquote>
           <p className="mt-8 max-w-[520px] text-[17px] leading-[1.65] text-ink-2">
             Sandbar is a soft-wash business in Holiday, FL, and the first one I built this for. Customers price the job on the site,
-            pick a day and prepay. I built it and I run it. That's the work behind the numbers above.
+            pick a day and can prepay. All 20 jobs above came through that page. I built it and I run it.
           </p>
           <a href="/case-studies/sandbar" onClick={cta('proof', 'case_study')} className={`${LINK} mt-6 inline-block text-[15px]`}>
             What I did for Sandbar
@@ -276,7 +276,7 @@ function OfferSection() {
           One offer: <span className="text-[#F4D47C]">the same work I do for Sandbar.</span>
         </h2>
         <p className="mt-4 max-w-[560px] text-[16.5px] leading-[1.6] text-[#C9CED8] sm:text-[18px]">
-          I build it, then I run it every month. No software for you to learn. When something needs to change, you text me and I do it.
+          The point is more chances to quote. I build it, then I run it every month. When something needs to change, you text me and I do it.
         </p>
 
         <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">

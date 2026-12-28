@@ -251,7 +251,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   '/': {
     title: 'Tampa Bay Contractor SEO, Done for You | Coach Ty Leads',
     description:
-      'Ty builds your website, puts your prices online, runs your Google profile and follows up your leads. Done for you, for Tampa Bay contractors.',
+      'More local customers asking you for a price. Ty builds your website, runs your Google profile and follows up your leads. Done for you in Tampa Bay.',
     path: '/',
     faq: HOME_QA,
   },

@@ -243,7 +243,7 @@ export default function SandbarCaseStudy() {
           finally looks like a 15-year operation, matching listings, business details Google and AI
           can actually read, and a site with prices on it that turns visits into booked
           jobs. Since Sep 29 that has come to 20 paid jobs worth $15,109, counted in
-          Sandbar&apos;s own CRM. Closing the leads is still on
+          Sandbar&apos;s own CRM. All 20 came through the quote page on the website, three of them from past customers. Closing the leads is still on
           the crew — that&apos;s the craft, and they&apos;re great at it.
         </p>
       </section>
