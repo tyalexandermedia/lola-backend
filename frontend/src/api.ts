@@ -6,4 +6,4 @@
  * lazy-loaded module as a signal to fold it back into the parent chunk.)
  */
 
-export const API_URL = (import.meta.env.VITE_API_URL as string | undefined) || '';
+export const API_URL = '/backend' // PREVIEW ONLY, never merge;
