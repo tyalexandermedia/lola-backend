@@ -89,7 +89,7 @@ export const WHAT_YOU_GET: ReadonlyArray<{ group: string; rows: ReadonlyArray<In
   {
     group: 'Your leads, followed up',
     rows: [
-      { item: 'Missed calls and new leads answered', detail: 'Missed calls get a text back. New leads get a follow-up by text or email.', own: true, dfy: true },
+      { item: 'Missed calls texted back, new leads followed up', detail: 'Missed calls get a text back. New leads get a follow-up by text or email.', own: true, dfy: true },
       { item: 'Every lead sent to your phone', detail: 'Who they are, where the job is and what they want, so you know who to call.', own: true, dfy: true },
       { item: 'Your customers asked for reviews', detail: 'After a job, they get a text asking for a Google review.', own: true, dfy: true },
     ],

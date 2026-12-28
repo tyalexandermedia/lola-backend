@@ -129,7 +129,7 @@ function Hero() {
             </h1>
 
             <p className="mt-5 max-w-[540px] text-[16.5px] leading-[1.55] text-[#C9CED8] sm:text-[18.5px]">
-              More people nearby asking you for a price. I build your website, put your prices online, run your Google profile and make sure missed calls get a text back.{' '}
+              I build you more ways to get found, so more people nearby ask you for a price. Your website, your prices online, your Google profile, and a text back when you miss a call.{' '}
               <span className="font-semibold text-[#FFFFFF]">You don&apos;t set up, learn or manage any of it.</span>
             </p>
 
