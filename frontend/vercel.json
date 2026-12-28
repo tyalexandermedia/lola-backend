@@ -200,6 +200,10 @@
   ],
   "rewrites": [
     {
+      "source": "/backend/:path*",
+      "destination": "https://lola-backend-production.up.railway.app/:path*"
+    },
+    {
       "source": "/lp/pressure-washing-seo-tampa",
       "destination": "/lp/pressure-washing-seo-tampa.html"
     },
