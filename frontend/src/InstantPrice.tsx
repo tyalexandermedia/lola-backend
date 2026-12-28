@@ -460,6 +460,7 @@ function Result(props: {
             `All ${buildCount} parts below, built and set up for ${who}`,
             `Plus ${runCount} things I handle every month`,
             'You do the jobs. I run the site, the Google profile and the follow-up.',
+            'The website is yours. If you leave, I hand you the site and the domain.',
           ]}
           featured
           active={picked === 'dfy'}
@@ -473,8 +474,8 @@ function Result(props: {
           then={`Then ${usd(q.ownIt.monthly)}/month for hosting, to keep your site online.`}
           lines={[
             `The same ${buildCount} parts, built and set up for ${who}`,
-            'I walk you through running it',
-            'You keep the site',
+            'I walk you through it, then you run it yourself',
+            'The website is yours on this one too',
           ]}
           active={picked === 'own'}
           onPick={() => onPick('own')}

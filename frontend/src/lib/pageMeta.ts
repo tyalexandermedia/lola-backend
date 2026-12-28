@@ -224,7 +224,7 @@ export const PRICING_QA: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: 'Do I own my website and my assets?',
-    a: "Yes. The website, content and profile we build are yours. Your Google Business Profile, reviews and domain stay in your name — we manage them, we don't hold them hostage. If you ever leave, you keep what was built.",
+    a: "Yes. The website is yours. While we work together I host it and make the updates. If you leave, I hand you the site and the domain. Your Google Business Profile and your reviews stay in your name the whole time.",
   },
   {
     q: 'Are Google Ads or Local Service Ads included?',

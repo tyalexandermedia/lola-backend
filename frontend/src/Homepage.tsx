@@ -397,6 +397,7 @@ function HowItWorks() {
 const CHECKS: ReadonlyArray<{ title: string; body: string }> = [
   { title: 'It’s in writing before you pay.', body: 'What I’ll build and what I’ll do each month. If I don’t finish what we agreed for launch, I keep working at no extra management charge until it’s done.' },
   { title: 'You can check my work.', body: 'You see every lead and booked job, and you get a report each month in plain English.' },
+  { title: 'The website is yours.', body: 'If you leave, I hand you the site and the domain.' },
   { title: 'No long contract.', body: '90 days, then month to month.' },
   { title: 'I don’t work for your competitor.', body: 'One client per trade, per area.' },
   { title: 'I won’t promise you a number of leads.', body: 'Nobody honestly can. I promise the work gets done.' },
