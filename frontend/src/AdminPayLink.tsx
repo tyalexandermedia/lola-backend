@@ -74,9 +74,9 @@ export default function AdminPayLink({ adminKey }: { adminKey: string }) {
   };
 
   return (
-    <section className="mt-5 rounded-3xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6">
-      <h3 className="text-lg font-semibold text-white">Payment link for a new client</h3>
-      <p className="mt-1 text-sm leading-relaxed text-slate-400">
+    <section className="mt-5 rounded-3xl border border-black/10 bg-surface p-5 sm:p-6">
+      <h3 className="text-lg font-semibold text-ink">Payment link for a new client</h3>
+      <p className="mt-1 text-sm leading-relaxed text-ink-2">
         For someone you've already said yes to. They pay on Stripe's page: the{' '}
         {SETUP ? `${SETUP.amount} setup and the first ${PLAN.price} month together` : `first ${PLAN.price} month`}, then{' '}
         {PLAN.price} a month. Making a link charges nobody, and each one works for 24 hours.
@@ -88,7 +88,7 @@ export default function AdminPayLink({ adminKey }: { adminKey: string }) {
           if (!busy) void make();
         }}
       >
-        <label className="flex-1 text-sm text-slate-300">
+        <label className="flex-1 text-sm text-ink-2">
           Client's email (optional)
           <input
             type="email"
@@ -101,7 +101,7 @@ export default function AdminPayLink({ adminKey }: { adminKey: string }) {
               setLink(null);
               setError(null);
             }}
-            className="mt-1.5 h-12 w-full rounded-2xl border border-slate-800 bg-slate-950/70 px-4 text-base text-white outline-none focus:border-gold-400"
+            className="mt-1.5 h-12 w-full rounded-2xl border border-black/20 bg-transparent px-4 text-base text-ink outline-none focus:border-gold"
           />
         </label>
         <button
@@ -115,14 +115,14 @@ export default function AdminPayLink({ adminKey }: { adminKey: string }) {
 
       <div aria-live="polite">
         {error && (
-          <p className="mt-4 rounded-2xl border border-gold/40 bg-gold/[0.08] px-4 py-3 text-sm text-slate-100">{error}</p>
+          <p className="mt-4 rounded-2xl border border-gold/40 bg-gold/[0.08] px-4 py-3 text-sm text-ink">{error}</p>
         )}
         {link && (
           <div className="mt-4 rounded-2xl border border-gold/40 bg-gold/[0.06] p-4">
-            <p className="text-sm font-medium text-white">
+            <p className="text-sm font-medium text-ink">
               Ready to send{link.buyer ? ` to ${link.buyer}` : ''}
             </p>
-            <p className="mt-2 max-h-20 overflow-y-auto break-all text-xs text-slate-400">{link.url}</p>
+            <p className="mt-2 max-h-20 overflow-y-auto break-all text-xs text-ink-2">{link.url}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
@@ -135,7 +135,7 @@ export default function AdminPayLink({ adminKey }: { adminKey: string }) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center rounded-xl border border-slate-700 px-5 text-sm font-medium text-slate-200 hover:border-slate-500"
+                className="inline-flex h-11 items-center rounded-xl border border-black/20 px-5 text-sm font-medium text-ink hover:border-black/40"
               >
                 Look at the page
               </a>
