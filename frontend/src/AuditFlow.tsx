@@ -558,7 +558,7 @@ export function ResultsStage({
   const scoreTone = useMemo(() => {
     if (audit.total_score >= 85) return 'text-emerald-400';
     if (audit.total_score >= 70) return 'text-amber-300';
-    return 'text-rose-300';
+    return 'text-gold';
   }, [audit]);
 
   const categoryRows = useMemo(
@@ -567,6 +567,7 @@ export function ResultsStage({
         title: key.replace(/_/g, ' '),
         score: details.score,
         available: audit.signals?.[key]?.available ?? true,
+        missing: audit.signals?.[key]?.status === 'missing',
       })),
     [audit]
   );
@@ -606,6 +607,9 @@ export function ResultsStage({
       : audit.total_score >= 65
       ? 'Solid base, with clear and winnable opportunities below.'
       : 'Real upside here — the fixes below are where your growth is.';
+
+  // Checks we couldn't run today. They earn no credit, and the report says so.
+  const notChecked = categoryRows.filter((r) => !r.available).map((r) => r.title);
 
   const heroCtaHref = startHref(true);
 
@@ -664,6 +668,11 @@ export function ResultsStage({
               {audit.total_score < 0 ? '—' : audit.total_score}
             </p>
             <p className="mt-2 text-[13px] text-ink-3">{audit.grade} — {audit.grade_label}</p>
+            {audit.total_score >= 0 && notChecked.length > 0 && (
+              <p className="mt-2 text-[13px] leading-[1.5] text-ink-3">
+                Not checked this time, so not counted: {notChecked.join(', ')}.
+              </p>
+            )}
           </div>
           <div className="rounded-[12px] border-2 border-gold/45 bg-gradient-to-br from-gold/[0.10] via-gold-deep/[0.05] to-transparent p-6 shadow-[inset_0_0_40px_rgba(212,175,55,0.08)]">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">Where you stand</p>
@@ -742,11 +751,10 @@ export function ResultsStage({
 
       {audit.segment === 'incomplete' && (
         <section className="mt-5 rounded-3xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm text-amber-100">
-          <p className="font-semibold text-amber-200">Some checks didn&apos;t come back.</p>
+          <p className="font-semibold text-amber-200">I couldn&apos;t check enough to give you a fair score.</p>
           <p className="mt-1 text-amber-200/90">
-            Google didn't send back enough to grade you fairly, so treat this score as a rough
-            start. The fixes below are the safe place to begin. Text me and I'll look at the rest
-            myself.
+            Google didn&apos;t answer some of my checks, and I won&apos;t guess a number. The steps
+            below still apply. Run it again later, or text me and I&apos;ll look at it myself.
           </p>
         </section>
       )}
@@ -922,18 +930,19 @@ export function ResultsStage({
                 <p className="mt-1 text-2xl font-semibold text-white">
                   {row.available ? row.score : '—'}
                 </p>
-                {!row.available && <p className="mt-1 text-xs text-slate-500">No data</p>}
+                {!row.available && <p className="mt-1 text-xs text-slate-500">Not checked</p>}
+                {row.missing && <p className="mt-1 text-xs text-slate-500">Not found, so no points</p>}
               </div>
             ))}
           </div>
 
           <p className="mt-6 text-xs uppercase tracking-[0.24em] text-slate-400">Business profile</p>
           <div className="mt-4 grid gap-2 text-sm">
-            <ProfileRow label="Website" value={audit.website} />
+            <ProfileRow label="Website" value={audit.website || 'None found'} />
             <ProfileRow label="Phone" value={stringOf(businessInfo.phone, 'Not on Google')} />
             <ProfileRow label="Address" value={stringOf(businessInfo.address, 'Not on Google')} />
             <ProfileRow label="Rating" value={stringOf(businessInfo.rating, 'Unknown')} />
-            <ProfileRow label="Reviews" value={stringOf(businessInfo.review_count, 'Unknown')} />
+            <ProfileRow label="Reviews" value={stringOf(businessInfo.review_count, businessInfo.ok ? '0' : 'Unknown')} />
           </div>
         </div>
       </details>
