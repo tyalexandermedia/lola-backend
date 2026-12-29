@@ -35,6 +35,7 @@ import StatCounter from './StatCounter';
 import JobWorth from './JobWorth';
 import { usePageMeta } from './lib/seo';
 import { useReveal } from './lib/useReveal';
+import { useEffect, useRef, useState } from 'react';
 
 /** Sandbar's real result, re-counted 2026-12-11: 20 won jobs since Sep 29,
  *  $15,109 in all ($8,602 paid in HighLevel + $6,507 Ty confirmed as paid
@@ -105,7 +106,7 @@ function Hero() {
       <div className="relative mx-auto max-w-[1120px] px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
           {/* LEFT — the statement */}
-          <div className="animate-slide-up">
+          <div className="animate-slide-up lg:order-1">
             <div className="flex items-center gap-3">
               <img
                 src="/images/ty-lola-avatar.jpg"
@@ -160,8 +161,14 @@ function Hero() {
             </p>
           </div>
 
+          {/* THE 60-SECOND VIDEO — under the top buttons on a phone, full width
+              under both columns on a desktop. */}
+          <div className="lg:order-3 lg:col-span-2">
+            <HomeVideo />
+          </div>
+
           {/* RIGHT — try it */}
-          <div className="animate-slide-up">
+          <div className="animate-slide-up lg:order-2">
             <QuoteMachine />
           </div>
         </div>
@@ -480,5 +487,121 @@ function BookSection() {
         </p>
       </div>
     </section>
+  );
+}
+
+
+/* ── THE 60-SECOND VIDEO ──────────────────────────────────────────────────
+   Dec 29: Ty's 60-second video. Results first, one ask (Get my price).
+   Fast on a phone: nothing downloads until the video scrolls into view
+   (preload="none" plus the poster), then it plays muted and inline. One tap
+   turns the sound on and starts it from the top. It never autoplays for
+   people who ask for reduced motion or data saving. A button inside a video
+   can't be pressed, so the real Get my price button sits right under it. */
+const HOME_VIDEO = {
+  src: '/video/coach-ty-leads-60s.mp4',
+  poster: '/video/coach-ty-leads-60s-poster.webp',
+};
+
+const HOME_VIDEO_LINES: ReadonlyArray<{ at: string; text: string }> = [
+  { at: '0:00', text: 'My first soft wash client got 20 paid jobs through the website I built: $15,109 in paid work in 10 weeks, counted in their CRM.' },
+  { at: '0:09', text: 'Homeowners want a price tonight, not a callback tomorrow.' },
+  { at: '0:13', text: 'On a site I build for you, they pick what needs cleaning, see a real price from your prices, and pick a day. The job lands on your phone, booked.' },
+  { at: '0:27', text: "While you're on a roof, the follow-up still happens: missed calls get a text back, every lead goes to your phone, and reviews get asked for after each job." },
+  { at: '0:35', text: 'See what yours would cost. Tap Get my price.' },
+  { at: '0:41', text: "What's one more job a month worth to you? My first client's average paid job was $755. I don't promise a number of jobs. You decide what one is worth." },
+  { at: '0:48', text: "I won't promise you a number of leads. I promise the work gets done." },
+  { at: '0:53', text: 'You do the jobs. I run the marketing that brings them in. Get my price.' },
+];
+
+function HomeVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [sound, setSound] = useState(false);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || typeof IntersectionObserver === 'undefined') return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (reduce || saveData) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          v.play().catch(() => { /* autoplay refused: the poster and the sound button stay */ });
+        } else if (v.muted) {
+          v.pause();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
+  function turnSoundOn() {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = false;
+    v.loop = false;
+    v.currentTime = 0;
+    v.controls = true;
+    v.play().catch(() => { /* noop */ });
+    setSound(true);
+    try { track('home_video', { action: 'sound_on' }); } catch { /* noop */ }
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-[960px]">
+      <div className="relative overflow-hidden rounded-xl border border-[#F4D47C]/25 bg-black shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]">
+        <video
+          ref={ref}
+          src={HOME_VIDEO.src}
+          poster={HOME_VIDEO.poster}
+          width={1280}
+          height={720}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-label="Coach Ty Leads in 60 seconds: how the website gets soft wash owners paid jobs"
+          className="block aspect-video w-full bg-black"
+        />
+        {!sound && (
+          <button
+            type="button"
+            onClick={turnSoundOn}
+            className="absolute bottom-3 left-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-black/75 px-4 text-[13.5px] font-semibold text-[#FFFFFF] ring-1 ring-[#F4D47C]/50 backdrop-blur transition hover:bg-black/90 sm:bottom-4 sm:left-4"
+          >
+            <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="#F4D47C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+            Tap for sound
+          </button>
+        )}
+      </div>
+
+      <div className="mt-5 flex flex-col items-center gap-2">
+        <a
+          href="/price"
+          onClick={cta('video', 'price')}
+          className={`${GOLD_CTA} w-full whitespace-nowrap px-7 py-3 sm:w-auto`}
+        >
+          Get my price
+          <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+        </a>
+      </div>
+
+      <details className="mt-4 rounded-xl border border-white/[0.08]">
+        <summary className="cursor-pointer list-none px-4 py-3 text-center text-[13px] font-semibold text-[#AEB5C2] transition hover:text-[#FFFFFF]">
+          Read what the video says
+        </summary>
+        <div className="space-y-2.5 border-t border-white/[0.07] px-4 py-4">
+          {HOME_VIDEO_LINES.map((l) => (
+            <p key={l.at} className="text-[14px] leading-[1.6] text-[#C9CED8]">
+              <span className="mr-2 font-mono text-[11px] tabular-nums text-[#8B93A3]">{l.at}</span>
+              {l.text}
+            </p>
+          ))}
+        </div>
+      </details>
+    </div>
   );
 }
