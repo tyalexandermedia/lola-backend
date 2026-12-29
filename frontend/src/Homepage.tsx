@@ -561,7 +561,7 @@ function HomeVideo() {
   const media = cut ? HOME_VIDEO[cut] : null;
 
   return (
-    <div className="mx-auto w-full max-w-[420px] md:max-w-[960px]">
+    <div className="mx-auto w-full max-w-[min(420px,calc(74svh*0.5625))] md:max-w-[960px]">
       <div className="relative aspect-[9/16] overflow-hidden rounded-xl border border-[#F4D47C]/25 bg-black shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] md:aspect-video">
         {media && (
           <video
