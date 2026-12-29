@@ -581,7 +581,7 @@ function HomeVideo() {
           <button
             type="button"
             onClick={turnSoundOn}
-            className="absolute bottom-3 left-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-black/75 px-4 text-[13.5px] font-semibold text-[#FFFFFF] ring-1 ring-[#F4D47C]/50 backdrop-blur transition hover:bg-black/90 sm:bottom-4 sm:left-4"
+            className="absolute right-3 top-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-black/75 px-4 text-[13.5px] font-semibold text-[#FFFFFF] ring-1 ring-[#F4D47C]/50 backdrop-blur transition hover:bg-black/90 md:bottom-4 md:left-4 md:right-auto md:top-auto"
           >
             <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="#F4D47C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg>
             Tap for sound
