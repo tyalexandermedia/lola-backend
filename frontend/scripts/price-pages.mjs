@@ -156,7 +156,7 @@ select,input[type=text]{width:100%;padding:12px;border:1.5px solid var(--line);b
 .gold:hover{background:#F4D47C}.ty .after{text-align:center;font-size:15px;margin:14px auto 0}.ty .after b{color:#fff}
 .ty details{max-width:560px;margin:26px auto 0;border-top:1px solid rgba(255,255,255,.14)}.ty summary{cursor:pointer;padding:14px 0;text-align:center;font-size:14.5px;font-weight:600;color:#AEB5C2}.ty details p{font-size:15px}
 footer{padding:22px 16px 34px;text-align:center;font-size:13.5px;color:var(--muted)}footer a{color:var(--teal);font-weight:700}
-@media(max-width:520px){.svc,.row{grid-template-columns:1fr}.svc label{padding:11px 12px}}
+@media(max-width:520px){.row{grid-template-columns:1fr}.svc{gap:8px}.svc label{padding:12px 10px;gap:8px;align-items:center;min-height:62px}.svc input{margin:0}.svc b{font-size:14.5px}.svc small{display:none}}
 @media(min-width:768px){h1{font-size:36px}.ty h2{font-size:42px}.vid{aspect-ratio:16/9;max-width:860px}.snd{right:auto;top:auto;left:16px;bottom:16px}.ty{padding:64px 24px 72px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
