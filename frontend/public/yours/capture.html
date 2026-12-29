@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>capture</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#0B0D12;overflow:hidden;color:#fff;font-family:"Space Grotesk",sans-serif}
+iframe{border:0;width:600px;height:1400px;transform-origin:0 0;position:absolute;left:0;top:0}
+.cap{position:absolute;inset:0;padding:70px 72px;letter-spacing:-.03em}.cap small{display:block;font-size:44px;font-weight:600;color:#F4D47C;letter-spacing:0;margin-bottom:26px}.cap b{display:block;font-size:104px;line-height:1.03;font-weight:700;text-wrap:balance}
+.og{position:absolute;inset:0;width:1200px;height:630px;padding:74px 76px;box-sizing:border-box}.og b{display:block;font-size:98px;line-height:1.02;letter-spacing:-.035em;max-width:1000px}.og span{position:absolute;left:76px;bottom:66px;font:500 33px/1.4 "Space Grotesk";color:#F4D47C}</style><body><script>
+const q=new URLSearchParams(location.search),s=q.get('s');
+const caps={c0:['9:14 PM','Somebody wants a price from you.'],c1:['9:14 PM','They pick what they need.'],c2:['9:15 PM','They get your price. Your phone never rang.'],c3:['9:16 PM','You get a booked job.'],c4:['A real one','My first soft wash client: 20 paid jobs, $15,109 in about 10 weeks.'],c5:['Free to try','See it with your business name.']};
+if(s==='og'){document.body.innerHTML='<div class="og"><b>It\u2019s 9:14 PM. Somebody wants a price from you.</b><span>Type your business name and see what they\u2019d see.</span></div>'}
+else if(caps[s]){const d=document.createElement('div');d.className='cap';const a=document.createElement('small');a.textContent=caps[s][0];const b=document.createElement('b');b.textContent=caps[s][1];d.append(a,b);document.body.append(d)}
+else{const f=document.createElement('iframe');const name=s==='name';f.src='/yours/index.html'+(name?'':'#b=Blue%20Heron%20Exteriors&t=wash&c=Ocala&s=house.roof.drive.windows');document.body.append(f);
+f.onload=()=>{const d=f.contentDocument,w=f.contentWindow;const st=d.createElement('style');st.textContent=(name?'.screen{display:none!important}.small{display:none!important}h1,.lede{display:none!important}form.make{max-width:560px;margin:0!important}':'.say{display:none!important}')+'.top{display:none!important}#stage{padding:0!important}.wrap{padding:8px 20px!important}html,body{overflow:hidden}*{animation:none!important}';d.head.append(st);
+const go=()=>{if(name){const i=d.getElementById('biz');i.value='Blue Heron Exteriors'.slice(0,+q.get('n')||0);i.dispatchEvent(new w.Event('input'))}
+if(s==='price'||s==='phone')d.getElementById('see').click();if(s==='phone'){d.getElementById('book').click();const k=+q.get('n')||3;[...d.querySelectorAll('.note')].forEach((x,j)=>{if(j>=k)x.style.visibility='hidden'})}w.scrollTo(0,0);
+const z=+q.get('z')||1.62;f.style.transform='scale('+z+')';f.style.left=(1080-600*z)/2+'px'};setTimeout(go,300)}}
+</script>
