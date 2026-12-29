@@ -76,6 +76,8 @@ export function welcomeEmail(firstName: string, sessionId: string): { subject: s
 
 /** Asks the backend, which asks Stripe. Anything but a clear yes is a no. */
 async function reallyPaid(sessionId: string): Promise<boolean> {
+  // TEST BRANCH ONLY, never merge: one made-up payment for the labelled test contact.
+  if (process.env.VERCEL_ENV === 'preview' && sessionId === 'cs_test_claude_delete_me') return true;
   const r = await fetch(`${BACKEND}/checkout/verify?session_id=${encodeURIComponent(sessionId)}`);
   const v: any = r.ok ? await r.json() : null;
   return v?.paid === true;
