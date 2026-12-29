@@ -207,7 +207,7 @@ export default function ApplyPage() {
         }}
       />
 
-      <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">Apply</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">{paid ? 'Setup form' : 'Apply'}</p>
       <h1
         className="mt-4 font-bold leading-[1.05] tracking-[-0.02em] text-white"
         style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)' }}
@@ -215,8 +215,14 @@ export default function ApplyPage() {
         Tell me about your business.
       </h1>
       <p className="mt-5 max-w-[640px] text-[15px] leading-[1.55] text-ink-2 sm:text-[17px]">
-        Two minutes here, then I take it from there. I read every one myself and reach out within 24 hours.{' '}
-        <span className="font-semibold text-white">No payment required to apply.</span>
+        {paid ? (
+          "Your payment went through. Two minutes here and I have what I need. You'll look over a preview before anything goes live."
+        ) : (
+          <>
+            Two minutes here, then I take it from there. I read every one myself and reach out within 24 hours.{' '}
+            <span className="font-semibold text-white">No payment required to apply.</span>
+          </>
+        )}
       </p>
 
       <form onSubmit={onSubmit} className="mt-10 flex flex-col gap-6 sm:gap-7">
@@ -405,13 +411,15 @@ export default function ApplyPage() {
           disabled={!valid || submitting}
           className="mt-2 flex min-h-[60px] w-full items-center justify-center rounded-[12px] bg-gradient-to-r from-gold via-gold-bright to-gold bg-[length:200%_100%] bg-left px-6 text-[14px] font-bold uppercase tracking-[0.05em] text-on-gold shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_20px_rgba(212,175,55,0.32)] transition hover:bg-right disabled:cursor-not-allowed disabled:opacity-50 sm:text-[15px]"
         >
-          {submitting ? 'Submitting…' : 'Submit my application'}
+          {submitting ? 'Submitting…' : paid ? 'Send my details' : 'Submit my application'}
         </button>
 
-        <p className="text-center text-[12px] leading-[1.5] text-ink-4">
-          Coach Ty reviews every application personally and reaches out within 24 hours.
-          No payment required to apply.
-        </p>
+        {!paid && (
+          <p className="text-center text-[12px] leading-[1.5] text-ink-4">
+            Coach Ty reviews every application personally and reaches out within 24 hours.
+            No payment required to apply.
+          </p>
+        )}
       </form>
 
       <div className="mt-16 pb-10 text-center text-[12px] leading-[1.6] text-ink-4">

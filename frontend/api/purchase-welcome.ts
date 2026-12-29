@@ -59,14 +59,14 @@ export function parsePurchase(event: any): Purchase | string {
 }
 
 export function welcomeEmail(firstName: string, sessionId: string): { subject: string; html: string } {
-  const form = `${SITE}/apply?session_id=${encodeURIComponent(sessionId)}`;
+  const form = `${SITE}/apply?plan=growth&session_id=${encodeURIComponent(sessionId)}`;
   return {
     subject: "You're in. One 2-minute form, then I start",
     html: [
       `<p>Hi${firstName ? ` ${esc(firstName)}` : ''},</p>`,
       '<p>Your payment went through and your plan is active. Thank you.</p>',
       '<p>I need one thing before I start: your trade, the towns you work in and the jobs you want more of. It takes about two minutes.</p>',
-      `<p><a href="${form}"><b>Fill in the setup form</b></a></p>`,
+      `<p><a href="${esc(form)}"><b>Fill in the setup form</b></a></p>`,
       "<p>If you already filled it in, you're all set. You'll look over a preview before anything goes live.</p>",
       '<p>Questions? Text me at (727) 300-6573.</p>',
       '<p>Ty<br>Coach Ty Leads</p>',
