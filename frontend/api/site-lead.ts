@@ -9,14 +9,18 @@
  * Kinds:
  *   "score"       sent when the owner taps for their score, before scoring
  *                 starts, so a slow or failed score never loses the lead.
- *   "score_done"  adds the finished score to that contact as a note.
- *   "apply"       an application from /apply.
+ *   "score_done"  adds the finished score to that contact as a note, and
+ *                 emails the owner their copy when they gave an email.
+ *   "apply"       an application from /apply. Emails them a confirmation.
+ *
+ * Both emails answer something the person just did and hold nothing else. They
+ * go through HighLevel because the backend's email key is rejected.
  *
  * With no GHL_PRICE_TOKEN this returns 503 {ok:false, reason:"not_configured"}.
  */
 
 import {
-  LOCATION_ID, PIPELINE, alertTy, clip, emailOk, ghl, logFailure, originAllowed, readBody, usPhone,
+  LOCATION_ID, PIPELINE, alertTy, clip, emailOk, esc, ghl, logFailure, originAllowed, readBody, usPhone,
   type Env,
 } from './_hl.js';
 
@@ -33,6 +37,7 @@ export interface SiteLead {
   city: string;
   website: string;
   consent: boolean;
+  paid: boolean; // came to /apply from checkout
   revenue: string;
   plan: string;
   frustration: string;
@@ -68,6 +73,7 @@ export function parseSiteLead(body: any): SiteLead | string {
     city: clip(body.city, 60),
     website: clip(body.website, 120),
     consent: body.consent === true,
+    paid: body.paid === true,
     revenue: clip(body.revenue, 40),
     plan: clip(body.plan, 80),
     frustration: clip(body.frustration, 2000),
@@ -97,7 +103,7 @@ export function siteNote(l: SiteLead): string {
     ].join('\n');
   }
   return [
-    'Application from coachtyleads.com/apply',
+    l.paid ? 'Setup form from a client who came from checkout' : 'Application from coachtyleads.com/apply',
     `Name: ${l.firstName} ${l.lastName}`.trim(),
     `Business: ${l.business}`,
     `Trade: ${l.trade}`,
@@ -106,8 +112,48 @@ export function siteNote(l: SiteLead): string {
     `Monthly revenue: ${l.revenue}`,
     `Wants: ${l.plan}`,
     `Frustration: ${l.frustration || '(not given)'}`,
-    'The page promised a reply within 24 hours.',
+    ...(l.paid ? [] : ['The page promised a reply within 24 hours.']),
   ].join('\n');
+}
+
+/** The copy the person gets, or null when there is nothing to send. */
+export function siteEmail(l: SiteLead): { subject: string; html: string } | null {
+  if (!l.email) return null;
+  const sign = ['<p>Questions? Text me at (727) 300-6573.</p>', '<p>Ty<br>Coach Ty Leads</p>'];
+  if (l.kind === 'score_done') {
+    if (!l.consent || !l.reportUrl) return null;
+    return {
+      subject: `Your Growth Score for ${l.business}`,
+      html: [
+        '<p>Hi,</p>',
+        l.score === null
+          ? `<p>Here's the report you asked for on ${esc(l.business)}. There wasn't enough public information to give you a fair number, so the report shows what I could and couldn't see.</p>`
+          : `<p>${esc(l.business)} scored <b>${l.score} out of 100</b>.</p>`,
+        `<p><a href="${l.reportUrl}"><b>Open your report</b></a> to see what's helping you and what's holding you back.</p>`,
+        ...sign,
+      ].join('\n'),
+    };
+  }
+  if (l.kind === 'apply') {
+    const got = [
+      `Business: ${l.business}`,
+      `Trade: ${l.trade}`,
+      `Website: ${l.website || 'none yet'}`,
+      ...(l.paid ? [] : [`Interested in: ${l.plan}`]),
+    ];
+    return {
+      subject: l.paid ? 'Got it. I have what I need to start' : 'Got it. Your application is in',
+      html: [
+        `<p>Hi ${esc(l.firstName)},</p>`,
+        l.paid
+          ? "<p>Your setup form came through, and that's everything I need. I'll send you a preview to look over before anything goes live.</p>"
+          : "<p>Your application came through. I read every one myself, and I'll reply within 24 hours.</p>",
+        `<p>What you sent me:<br>${got.map(esc).join('<br>')}</p>`,
+        ...sign,
+      ].join('\n'),
+    };
+  }
+  return null;
 }
 
 export async function saveSiteLead(l: SiteLead, env: Env) {
@@ -137,7 +183,16 @@ export async function saveSiteLead(l: SiteLead, env: Env) {
   };
 
   await attempt('note', () => ghl(token, `/contacts/${contactId}/notes`, { body: note }));
-  if (l.kind === 'score_done') return { status: 200, body: { ok: true, alerted: false, warnings } };
+
+  let emailed = false;
+  const mail = siteEmail(l);
+  if (mail) {
+    await attempt('email', async () => {
+      await ghl(token, '/conversations/messages', { type: 'Email', contactId, ...mail }, '2021-04-15');
+      emailed = true;
+    });
+  }
+  if (l.kind === 'score_done') return { status: 200, body: { ok: true, emailed, alerted: false, warnings } };
 
   await attempt('tags', () => ghl(token, `/contacts/${contactId}/tags`, { tags: [apply ? 'applied' : 'growth-score'] }));
 
@@ -159,11 +214,11 @@ export async function saveSiteLead(l: SiteLead, env: Env) {
   });
 
   const alerted = await alertTy(token, env, locationId, {
-    subject: apply ? `New application: ${l.business}` : `New Growth Score lead: ${l.business}`,
+    subject: apply ? `${l.paid ? 'Setup form' : 'New application'}: ${l.business}` : `New Growth Score lead: ${l.business}`,
     note,
     contactId,
   });
-  return { status: 200, body: { ok: true, alerted, warnings } };
+  return { status: 200, body: { ok: true, emailed, alerted, warnings } };
 }
 
 export default async function handler(req: any, res: any) {

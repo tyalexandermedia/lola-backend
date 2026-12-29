@@ -248,3 +248,21 @@ filled in the website it found and skipped that question, so "St. Pete Pressure
 Washing" was handed the website of "St Pete Pressure Wash". The form now looks
 up name and city, names the listing it found and always asks "Is this your
 website?". When several listings fit, the exact name wins.
+
+## 2026-12-29 — D-019: Client and visitor emails go through HighLevel, not Resend
+
+**Decision.** `/api/purchase-welcome` takes Stripe's checkout event, asks the
+backend whether that session was really paid, then emails the new client their
+setup form link and tells Ty who paid. `/api/site-lead` also emails the Growth
+Score copy and the application confirmation. Each answers something the person
+just did and carries no offer.
+
+**Why.** Resend rejects the backend's API key, so all three were lost. A client
+who paid and closed the tab had no way back to the form, and Ty wasn't told.
+
+**Consequences.** Stripe needs a second webhook endpoint for
+`checkout.session.completed` pointing at `/api/purchase-welcome`; the backend's
+own stays. Only checkouts that carry `metadata.plan = growth` get the welcome.
+The tags `welcome-sent` and `paid-client` stop repeats when Stripe retries.
+Before a new Resend key goes on the backend, remove its versions of these three
+emails, or people get each one twice.

@@ -129,6 +129,7 @@ export default function ApplyPage() {
     }).catch(() => undefined);
     const saved = await saveSiteLead({
       kind: 'apply',
+      paid,
       firstName: first_name,
       lastName: last_name,
       email,
