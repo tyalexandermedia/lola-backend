@@ -141,6 +141,13 @@ export default function QuoteMachine() {
               <p className="mt-3 text-center text-[11.5px] text-[#8B93A3]">
                 Sample prices for a made-up company. Nothing is sent.
               </p>
+              <a
+                href="/yours?from=home"
+                onClick={() => { try { track('home_cta_click', { location: 'quote_machine', cta: 'yours' }); } catch { /* noop */ } }}
+                className="mt-1 flex min-h-[44px] items-center justify-center text-center text-[14px] font-semibold text-[#F4D47C] underline decoration-[#F4D47C]/35 underline-offset-[6px] hover:decoration-[#F4D47C]"
+              >
+                See it with your own business name
+              </a>
               {/* What happens after the price, so the reserved space under the
                   button reads as the rest of the flow instead of an empty box. */}
               <ol className="mt-6 grid grid-cols-3 gap-2 border-t border-[#232834] pt-5 lg:mt-auto">
