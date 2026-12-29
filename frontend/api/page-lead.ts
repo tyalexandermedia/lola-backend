@@ -12,7 +12,8 @@
  * Area: one client per trade, per area (docs/PRICING.md). TAKEN lists what is
  * spoken for. Update it when a client signs. A taken area is never charged.
  *
- * Previews save the lead tagged preview-test and send no email or alert.
+ * Previews save nothing and send nothing. They answer as the live page would, so
+ * the whole path can be tried without touching HighLevel.
  */
 
 import {
@@ -133,11 +134,13 @@ export function payUrl(link: string, l: PageLead, area: Area): string {
 }
 
 export async function savePageLead(l: PageLead, env: Env) {
+  const area = areaFor(l.trade, l.town);
+  if (env.VERCEL_ENV !== 'production') {
+    return { status: 200, body: { ok: true, preview: true, area, emailed: false, pay: '', warnings: [] } };
+  }
   const token = env.GHL_PRICE_TOKEN?.trim();
   if (!token) return { status: 503, body: { ok: false, reason: 'not_configured' } };
-  const live = env.VERCEL_ENV === 'production';
   const locationId = env.GHL_LOCATION_ID?.trim() || LOCATION_ID;
-  const area = areaFor(l.trade, l.town);
 
   const up = await ghl(token, '/contacts/upsert', {
     locationId, firstName: l.firstName, email: l.email, phone: l.phone, companyName: l.business, source: 'coachtyleads.com price page',
@@ -152,34 +155,30 @@ export async function savePageLead(l: PageLead, env: Env) {
   };
   const tags = ['own-price-page', `trade-${l.trade}`];
   if (area === 'taken') tags.push('area-taken');
-  if (!live) tags.push('preview-test');
   await attempt('tags', () => ghl(token, `/contacts/${contactId}/tags`, { tags }));
-  await attempt('note', () => ghl(token, `/contacts/${contactId}/notes`, { body: live ? note : `PREVIEW TEST\n${note}` }));
+  await attempt('note', () => ghl(token, `/contacts/${contactId}/notes`, { body: note }));
 
-  let emailed = false;
-  if (live) {
-    if (area !== 'taken') {
-      // Create, never upsert: see site-lead.ts. A duplicate is refused, which is fine.
-      await attempt('opportunity', async () => {
-        try {
-          await ghl(token, '/opportunities/', {
-            locationId, contactId, name: `${l.business}: price page`, status: 'open', monetaryValue: 497,
-            pipelineId: env.GHL_PIPELINE_ID?.trim() || PIPELINE.id,
-            pipelineStageId: env.GHL_STAGE_ID?.trim() || PIPELINE.leadCaptured,
-          });
-        } catch (e: any) {
-          if (!/duplicate/i.test(JSON.stringify(e?.detail ?? {}))) throw e;
-        }
-      });
-    }
-    const m = pageEmail(l, area);
-    emailed = await attempt('email', () => ghl(token, '/conversations/messages', { type: 'Email', contactId, subject: m.subject, html: m.html }, '2021-04-15'));
-    await alertTy(token, env, locationId, {
-      subject: area === 'taken' ? `Area taken: ${l.business}` : `Wants their price page set up: ${l.business}`,
-      note: [`Name: ${l.firstName}`, `Phone: ${l.phone}`, `Email: ${l.email}`, '', note].join('\n'),
-      contactId,
+  if (area !== 'taken') {
+    // Create, never upsert: see site-lead.ts. A duplicate is refused, which is fine.
+    await attempt('opportunity', async () => {
+      try {
+        await ghl(token, '/opportunities/', {
+          locationId, contactId, name: `${l.business}: price page`, status: 'open', monetaryValue: 497,
+          pipelineId: env.GHL_PIPELINE_ID?.trim() || PIPELINE.id,
+          pipelineStageId: env.GHL_STAGE_ID?.trim() || PIPELINE.leadCaptured,
+        });
+      } catch (e: any) {
+        if (!/duplicate/i.test(JSON.stringify(e?.detail ?? {}))) throw e;
+      }
     });
   }
+  const m = pageEmail(l, area);
+  const emailed = await attempt('email', () => ghl(token, '/conversations/messages', { type: 'Email', contactId, subject: m.subject, html: m.html }, '2021-04-15'));
+  await alertTy(token, env, locationId, {
+    subject: area === 'taken' ? `Area taken: ${l.business}` : `Wants their price page set up: ${l.business}`,
+    note: [`Name: ${l.firstName}`, `Phone: ${l.phone}`, `Email: ${l.email}`, '', note].join('\n'),
+    contactId,
+  });
   return { status: 200, body: { ok: true, area, emailed, pay: payUrl(PAY_LINK, l, area), warnings } };
 }
 

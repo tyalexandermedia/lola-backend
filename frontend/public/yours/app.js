@@ -204,7 +204,7 @@
     if (last.off) { var li = el('li', 'off'); li.append(el('span', '', 'Bundle savings, 10%'), el('span', '', '\u2212' + money(last.off))); L.append(li); }
     $('total').textContent = money(last.total);
     if (!quiet || !$('days').children.length) {
-      var D = $('days'), d = new Date(); D.textContent = '';
+      var D = $('days'), d = new Date(); D.textContent = ''; d.setDate(d.getDate() + 1);
       for (var n = 0; n < 3;) {
         d.setDate(d.getDate() + 1); if (!d.getDay()) continue;
         (function (label) {
@@ -260,8 +260,7 @@
   $('backShop').onclick = function () { go('shop'); };
   $('again').onclick = function () { $('bar').classList.remove('ready'); go('shop'); };
   $('rename').onclick = function () { go('type'); $('biz').focus(); };
-  $('edit').addEventListener('toggle', function () { if ($('edit').open) track('yours_prices_opened', { trade: st.t }); });
-  $('job').addEventListener('input', function () { jobTouched = true; setJob(0); });
+    $('job').addEventListener('input', function () { jobTouched = true; setJob(0); });
 
   /* share */
   $('share').onclick = function () {
@@ -321,6 +320,7 @@
     io.observe(tix);
   } else { $('tix').classList.add('in'); }
 
+  if (matchMedia('(min-width: 900px)').matches) $('edit').open = true;
   setText(); buildShop(); buildEditor(); setJob(quote(st.t, pick, size, st.own).total);
   if (st.c) $('lead').town.value = st.c;
   if (st.b) { $('lead').business.value = st.b; start(true); } else go('type', true);
