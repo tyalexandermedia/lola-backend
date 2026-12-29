@@ -1,0 +1,10 @@
+<!doctype html><meta name="robots" content="noindex"><title>Email test</title><h1>Email test</h1>
+<button id="w">Welcome</button> <button id="f">Fake payment</button> <button id="s">Score copy</button> <button id="a">Application</button> <button id="p">Setup form</button><pre id="o"></pre>
+<script>
+const mail='ty+claudetest@tyalexandermedia.com', biz='Claude Test Lead - delete me';
+const ev=id=>({type:'checkout.session.completed',data:{object:{id,payment_status:'paid',metadata:{plan:'growth'},amount_total:99400,customer_details:{email:mail,name:'Claude Test'}}}});
+const lead={business:biz,email:mail};
+const app={...lead,kind:'apply',firstName:'Claude',lastName:'Test',trade:'Soft wash',plan:'Done-For-You Plan',revenue:'test',website:''};
+const jobs={w:['purchase-welcome',ev('cs_test_claude_delete_me')],f:['purchase-welcome',ev('cs_live_madeupsession')],s:['site-lead',{...lead,kind:'score_done',consent:true,score:70,reportUrl:'https://www.coachtyleads.com/r/f571326c-e84a-4370-aee5-69678b39b6fa'}],a:['site-lead',app],p:['site-lead',{...app,paid:true}]};
+for(const [k,[u,b]] of Object.entries(jobs))document.getElementById(k).onclick=async()=>{const r=await fetch('/api/'+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});document.getElementById('o').textContent+=k+' '+r.status+' '+await r.text()+'\n'};
+</script>
