@@ -44,6 +44,8 @@ const DiyAccess = lazy(() => import('./DiyAccess'));
 const WorkPage = lazy(() => import('./WorkPage'));
 const Book = lazy(() => import('./Book'));
 const InstantPrice = lazy(() => import('./InstantPrice'));
+const Checkout = lazy(() => import('./Checkout'));
+const Terms = lazy(() => import('./Terms'));
 
 type Route =
   | { name: 'home' }
@@ -51,6 +53,8 @@ type Route =
   | { name: 'start' }
   | { name: 'book' }
   | { name: 'price' }
+  | { name: 'checkout' }
+  | { name: 'terms' }
   | { name: 'methodology' }
   | { name: 'lola-os' }
   | { name: 'case-studies-index' }
@@ -88,6 +92,8 @@ function parseRoute(pathname: string): Route {
   if (pathname === '/start' || pathname === '/start/') return { name: 'start' };
   if (pathname === '/book' || pathname === '/book/') return { name: 'book' };
   if (pathname === '/price' || pathname === '/price/' || pathname === '/instant-price' || pathname === '/instant-price/') return { name: 'price' };
+  if (pathname === '/checkout' || pathname === '/checkout/') return { name: 'checkout' };
+  if (pathname === '/terms' || pathname === '/terms/') return { name: 'terms' };
   if (pathname === '/methodology' || pathname === '/methodology/') return { name: 'methodology' };
   if (pathname === '/os' || pathname === '/os/' || pathname === '/client-status' || pathname === '/client-status/') return { name: 'lola-os' };
   if (pathname === '/case-studies' || pathname === '/case-studies/') return { name: 'case-studies-index' };
@@ -211,6 +217,10 @@ function App({ ssrPath }: { ssrPath?: string } = {}) {
       ? 'max-w-[820px] pt-6 sm:pt-10'
       : route.name === 'start'
       ? 'max-w-[820px] pt-2 sm:pt-6'
+      : route.name === 'checkout'
+      ? 'max-w-[1080px] pt-6 sm:pt-12'
+      : route.name === 'terms'
+      ? 'max-w-[820px] pt-6 sm:pt-12'
       : route.name === 'book' || route.name === 'price'
       ? 'max-w-[820px] pt-6 sm:pt-10'
       : route.name === 'methodology'
@@ -253,6 +263,8 @@ function App({ ssrPath }: { ssrPath?: string } = {}) {
           {route.name === 'start' && <Start />}
           {route.name === 'book' && <Book />}
           {route.name === 'price' && <InstantPrice />}
+          {route.name === 'checkout' && <Checkout />}
+          {route.name === 'terms' && <Terms />}
           {route.name === 'methodology' && <Methodology />}
           {route.name === 'lola-os' && <LolaOS />}
           {route.name === 'case-studies-index' && <CaseStudiesIndex />}
@@ -342,7 +354,7 @@ function RouteFallback() {
 function SiteFooter({ route }: { route: Route }) {
   // Routes that own their own bottom-of-page footer or shouldn't have a
   // global one (admin / report dashboards / interactive tools).
-  const HIDE = new Set(['admin', 'admin-hq', 'admin-calls', 'admin-revenue', 'report', 'client-report', 'lead-gen', 'swarm', 'start', 'brief']);
+  const HIDE = new Set(['admin', 'admin-hq', 'admin-calls', 'admin-revenue', 'report', 'client-report', 'lead-gen', 'swarm', 'start', 'brief', 'checkout']);
   if (HIDE.has(route.name)) return null;
 
   return (
@@ -398,6 +410,7 @@ function SiteFooter({ route }: { route: Route }) {
           <FooterLink href="/methodology">How the score works</FooterLink>
           <FooterLink href="/lp/industries">Industries we serve</FooterLink>
           <FooterLink href="/apply">Get started</FooterLink>
+          <FooterLink href="/terms">Terms and privacy</FooterLink>
           {/* Moved here from the founder letter's sign-off. Honest by default:
               it claims a verified listing only when VITE_GBP_URL points at a
               real one; otherwise it is a Maps search, labelled as such. */}

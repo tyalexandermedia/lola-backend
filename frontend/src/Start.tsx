@@ -36,7 +36,7 @@
  * that is now the only thing carrying noindex.
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { FOUNDER } from './lib/lola';
 import { AFTER_YOU_START, GUARANTEE, MONTHLY_AT_A_GLANCE, PLAN } from './lib/pricing';
@@ -98,7 +98,33 @@ export default function Start() {
 /* ─────────────────────────────────────────────────────────────────────────
    PAID — receipt and next step. No pricing, no pitch, nothing to buy.
    ───────────────────────────────────────────────────────────────────────── */
+/** After paying: the promises made on /checkout, in the same order. */
+const AFTER_YOU_PAID = [
+  { step: 'Do the 2-minute form', detail: 'Your towns, your services and the jobs you want more of.' },
+  { step: 'I send your plan in writing', detail: 'Within 1 business day. If you don’t approve it, I refund everything you paid.' },
+  { step: 'I build it, then run it', detail: 'You look over a preview before it goes live. After that I run it every month.' },
+] as const;
+
+/** Tells Ty, and emails the owner their next step. Once per payment. The
+ *  function checks the session with Stripe before it does anything. */
+function usePaidNotice(sessionId: string) {
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem('ctl_buyer');
+      if (!raw) return;
+      sessionStorage.removeItem('ctl_buyer');
+      void fetch('/api/checkout-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: 'paid', sessionId, ...JSON.parse(raw) }),
+        keepalive: true,
+      }).catch(() => undefined);
+    } catch { /* storage blocked: Ty still has the "at checkout" email */ }
+  }, [sessionId]);
+}
+
 function Welcome({ sessionId }: { sessionId: string }) {
+  usePaidNotice(sessionId);
   return (
     <main className="flex flex-1 flex-col">
       <section className="mx-auto w-full max-w-[640px] pt-8 text-center sm:pt-14">
@@ -110,8 +136,8 @@ function Welcome({ sessionId }: { sessionId: string }) {
           You&apos;re in.
         </h1>
         <p className="mx-auto mt-4 max-w-[460px] text-[16px] leading-[1.6] text-ink-2">
-          Payment went through and your plan is active. Ty starts on your build
-          today — here&apos;s the one thing he needs from you.
+          Your payment went through. I need one thing from you, and I send your
+          written plan within 1 business day.
         </p>
 
         <a
@@ -133,7 +159,7 @@ function Welcome({ sessionId }: { sessionId: string }) {
           What happens next
         </p>
         <ol className="mt-5 space-y-3">
-          {AFTER_YOU_START.map((s, i) => (
+          {AFTER_YOU_PAID.map((s, i) => (
             <li
               key={s.step}
               className="flex items-start gap-3 rounded-[12px] border border-white/[0.08] bg-white/[0.02] p-4"

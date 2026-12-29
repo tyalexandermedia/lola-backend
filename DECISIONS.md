@@ -248,3 +248,19 @@ filled in the website it found and skipped that question, so "St. Pete Pressure
 Washing" was handed the website of "St Pete Pressure Wash". The form now looks
 up name and city, names the listing it found and always asks "Is this your
 website?". When several listings fit, the exact name wins.
+
+## D-019 — An owner can pay on the site without Ty (2026-12-29, PREVIEW, not approved)
+
+**Decision.** `/checkout` shows what is paid today and later, takes six details
+and a tick on `/terms`, saves the owner through `/api/checkout-lead`, then opens
+a Stripe Payment Link. `/start` asks the same function to email the next step
+and tell Ty, after the backend has checked the payment with Stripe.
+
+**Why.** The $497 checkout could only be opened with Ty's admin key, so every
+button on the site ended in a form or a text to him. A Payment Link needs no new
+server key and no change to `main.py`, so nothing on Railway restarts.
+
+**Consequences.** Payment now comes before the written plan, so an owner who
+doesn't approve the plan, or whose area is taken, gets a full refund. Soft wash
+in the first client's ZIP prefixes is refused before payment. Until
+`VITE_PLAN_PAY_URL` or the constant is set, `/checkout` takes no money.
