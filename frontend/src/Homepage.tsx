@@ -492,35 +492,43 @@ function BookSection() {
 
 
 /* ── THE 60-SECOND VIDEO ──────────────────────────────────────────────────
-   Dec 29: Ty's 60-second video. Results first, one ask (Get my price).
-   Fast on a phone: nothing downloads until the video scrolls into view
-   (preload="none" plus the poster), then it plays muted and inline. One tap
-   turns the sound on and starts it from the top. It never autoplays for
-   people who ask for reduced motion or data saving. A button inside a video
-   can't be pressed, so the real Get my price button sits right under it. */
+   Dec 29: Ty's 60-second video, results first, one ask (Get my price).
+   Two cuts of the same film: an upright one laid out for phones and a wide
+   one for computers, picked by screen width when the page loads. Fast on a
+   phone: nothing downloads until the video scrolls into view (preload="none"
+   plus a poster), then it plays muted and inline. One tap turns the sound on
+   and starts it from the top. It never autoplays for people who ask for
+   reduced motion or data saving. A button inside a video can't be pressed,
+   so the real Get my price button sits right under it. */
 const HOME_VIDEO = {
-  src: '/video/coach-ty-leads-60s.mp4',
-  poster: '/video/coach-ty-leads-60s-poster.webp',
+  wide: { src: '/video/coach-ty-leads-wide.mp4', poster: '/video/coach-ty-leads-wide-poster.webp' },
+  phone: { src: '/video/coach-ty-leads-phone.mp4', poster: '/video/coach-ty-leads-phone-poster.webp' },
 };
+const PHONE_QUERY = '(max-width: 767px)';
 
 const HOME_VIDEO_LINES: ReadonlyArray<{ at: string; text: string }> = [
-  { at: '0:00', text: 'My first soft wash client got 20 paid jobs through the website I built: $15,109 in paid work in 10 weeks, counted in their CRM.' },
-  { at: '0:09', text: 'Homeowners want a price tonight, not a callback tomorrow.' },
-  { at: '0:13', text: 'On a site I build for you, they pick what needs cleaning, see a real price from your prices, and pick a day. The job lands on your phone, booked.' },
-  { at: '0:27', text: "While you're on a roof, the follow-up still happens: missed calls get a text back, every lead goes to your phone, and reviews get asked for after each job." },
-  { at: '0:35', text: 'See what yours would cost. Tap Get my price.' },
-  { at: '0:41', text: "What's one more job a month worth to you? My first client's average paid job was $755. I don't promise a number of jobs. You decide what one is worth." },
-  { at: '0:48', text: "I won't promise you a number of leads. I promise the work gets done." },
-  { at: '0:53', text: 'You do the jobs. I run the marketing that brings them in. Get my price.' },
+  { at: '0:00', text: 'My first soft wash client got 20 paid jobs, $15,109 in 10 weeks. Counted in their CRM. Every job came through the website I built.' },
+  { at: '0:08', text: 'Homeowners want a price tonight, not a callback tomorrow.' },
+  { at: '0:12', text: 'On a site I build for you, they pick the job, see your price and book a day. The job lands on your phone.' },
+  { at: '0:22', text: "While you're on a roof, missed calls get a text back, every lead goes to your phone, and reviews get asked for." },
+  { at: '0:29', text: 'See what yours would cost. Tap Get my price.' },
+  { at: '0:35', text: "What's one more job a month worth to you? My first client's average paid job was $755." },
+  { at: '0:42', text: "I won't promise a number of leads. I promise the work gets done." },
+  { at: '0:50', text: 'You do the jobs. I run the marketing that brings them in. Get my price.' },
 ];
 
 function HomeVideo() {
   const ref = useRef<HTMLVideoElement>(null);
+  const [cut, setCut] = useState<'wide' | 'phone' | null>(null);
   const [sound, setSound] = useState(false);
 
   useEffect(() => {
+    setCut(window.matchMedia?.(PHONE_QUERY).matches ? 'phone' : 'wide');
+  }, []);
+
+  useEffect(() => {
     const v = ref.current;
-    if (!v || typeof IntersectionObserver === 'undefined') return;
+    if (!v || !cut || typeof IntersectionObserver === 'undefined') return;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (reduce || saveData) return;
@@ -536,7 +544,7 @@ function HomeVideo() {
     );
     io.observe(v);
     return () => io.disconnect();
-  }, []);
+  }, [cut]);
 
   function turnSoundOn() {
     const v = ref.current;
@@ -547,26 +555,29 @@ function HomeVideo() {
     v.controls = true;
     v.play().catch(() => { /* noop */ });
     setSound(true);
-    try { track('home_video', { action: 'sound_on' }); } catch { /* noop */ }
+    try { track('home_video', { action: 'sound_on', cut: cut || 'unknown' }); } catch { /* noop */ }
   }
 
+  const media = cut ? HOME_VIDEO[cut] : null;
+
   return (
-    <div className="mx-auto w-full max-w-[960px]">
-      <div className="relative overflow-hidden rounded-xl border border-[#F4D47C]/25 bg-black shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]">
-        <video
-          ref={ref}
-          src={HOME_VIDEO.src}
-          poster={HOME_VIDEO.poster}
-          width={1280}
-          height={720}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-label="Coach Ty Leads in 60 seconds: how the website gets soft wash owners paid jobs"
-          className="block aspect-video w-full bg-black"
-        />
-        {!sound && (
+    <div className="mx-auto w-full max-w-[420px] md:max-w-[960px]">
+      <div className="relative aspect-[9/16] overflow-hidden rounded-xl border border-[#F4D47C]/25 bg-black shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] md:aspect-video">
+        {media && (
+          <video
+            key={cut || 'none'}
+            ref={ref}
+            src={media.src}
+            poster={media.poster}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-label="Coach Ty Leads in 60 seconds: how the website gets soft wash owners paid jobs"
+            className="block h-full w-full bg-black object-cover"
+          />
+        )}
+        {!sound && media && (
           <button
             type="button"
             onClick={turnSoundOn}
