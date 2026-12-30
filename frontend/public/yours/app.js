@@ -231,7 +231,7 @@
   }
 
   function booked() {
-    var names = last.lines.map(function (l) { return l.n; }).join(', ');
+    var names = last.lines.map(function (l) { return l.n; }).join(' + ');
     $('nJob').textContent = names;
     $('nCash').textContent = money(last.total);
     $('nDay').textContent = day;
