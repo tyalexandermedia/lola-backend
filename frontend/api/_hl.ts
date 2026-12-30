@@ -18,6 +18,12 @@ export const PIPELINE = {
 /** The address already published in the site footer and src/lib/lola.ts. */
 const DEFAULT_ALERT_EMAIL = 'ty@tyalexandermedia.com';
 
+/**
+ * Sender on emails to buyers and visitors. Without it HighLevel signs them
+ * with the account's name, "Ty Alexander Media", which they don't know.
+ */
+export const SENDER = `Coach Ty Leads <${DEFAULT_ALERT_EMAIL}>`;
+
 const ALLOWED_HOST = /(^|\.)coachtyleads\.com$|^lola-[a-z0-9-]+\.vercel\.app$|^localhost$/;
 
 /** False when a browser on some other site is calling us. */

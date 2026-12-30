@@ -17,7 +17,7 @@
  */
 
 import {
-  LOCATION_ID, PIPELINE, alertTy, clip, emailOk, esc, ghl, logFailure, originAllowed, readBody, usPhone,
+  LOCATION_ID, PIPELINE, alertTy, clip, emailOk, esc, ghl, logFailure, originAllowed, readBody, usPhone, SENDER,
   type Env,
 } from './_hl.js';
 
@@ -175,7 +175,7 @@ export async function savePageLead(l: PageLead, env: Env) {
     });
   }
   const m = pageEmail(l, area);
-  const emailed = await attempt('email', () => ghl(token, '/conversations/messages', { type: 'Email', contactId, subject: m.subject, html: m.html }, '2021-04-15'));
+  const emailed = await attempt('email', () => ghl(token, '/conversations/messages', { type: 'Email', contactId, emailFrom: SENDER, subject: m.subject, html: m.html }, '2021-04-15'));
   await alertTy(token, env, locationId, {
     subject: area === 'taken' ? `Area taken: ${l.business}` : `Wants their price page set up: ${l.business}`,
     note: [`Name: ${l.firstName}`, `Phone: ${l.phone}`, `Email: ${l.email}`, '', note].join('\n'),
