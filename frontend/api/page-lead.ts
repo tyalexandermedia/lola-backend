@@ -23,11 +23,12 @@ import {
 
 const PAY_LINK = '';
 
-/** Trades and places that already have a client. Tampa Bay soft wash, for now. */
+/** Trades and places that already have a client. Tampa Bay soft wash, for now.
+ *  Same six counties as lib/checkoutPlan.ts on pay-on-site-preview: change both. */
 const TAKEN: ReadonlyArray<{ trade: string; zips: RegExp; towns: ReadonlyArray<string> }> = [
   {
     trade: 'wash',
-    zips: /^(335|336|337|346)\d\d$/,
+    zips: /^(335|336|337|342|346)\d\d$/,
     towns: [
       'tampa', 'tampa bay', 'st petersburg', 'saint petersburg', 'st pete', 'saint pete', 'st pete beach', 'clearwater', 'clearwater beach',
       'largo', 'dunedin', 'palm harbor', 'tarpon springs', 'safety harbor', 'oldsmar', 'east lake', 'crystal beach', 'ozona', 'seminole',
@@ -35,7 +36,8 @@ const TAKEN: ReadonlyArray<{ trade: string; zips: RegExp; towns: ReadonlyArray<s
       'holiday', 'new port richey', 'port richey', 'trinity', 'odessa', 'hudson', 'bayonet point', 'land o lakes', 'lutz', 'wesley chapel',
       'pasco', 'pasco county', 'zephyrhills', 'dade city', 'spring hill', 'hernando', 'hernando county', 'brooksville', 'brandon', 'riverview',
       'valrico', 'plant city', 'temple terrace', 'town n country', 'westchase', 'citrus park', 'carrollwood', 'hillsborough', 'hillsborough county',
-      'ruskin', 'apollo beach', 'sun city center',
+      'ruskin', 'apollo beach', 'sun city center', 'sarasota', 'sarasota county', 'bradenton', 'bradenton beach', 'manatee', 'manatee county',
+      'lakewood ranch', 'palmetto', 'ellenton', 'parrish', 'siesta key', 'longboat key', 'anna maria', 'holmes beach', 'osprey', 'nokomis', 'venice',
     ],
   },
 ];
