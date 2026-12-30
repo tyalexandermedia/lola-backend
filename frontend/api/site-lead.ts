@@ -20,7 +20,7 @@
  */
 
 import {
-  LOCATION_ID, PIPELINE, alertTy, clip, emailOk, esc, ghl, logFailure, originAllowed, readBody, usPhone,
+  LOCATION_ID, PIPELINE, SENDER, alertTy, clip, emailOk, esc, ghl, logFailure, originAllowed, readBody, usPhone,
   type Env,
 } from './_hl.js';
 
@@ -188,7 +188,7 @@ export async function saveSiteLead(l: SiteLead, env: Env) {
   const mail = siteEmail(l);
   if (mail) {
     await attempt('email', async () => {
-      await ghl(token, '/conversations/messages', { type: 'Email', contactId, ...mail }, '2021-04-15');
+      await ghl(token, '/conversations/messages', { type: 'Email', contactId, emailFrom: SENDER, ...mail }, '2021-04-15');
       emailed = true;
     });
   }

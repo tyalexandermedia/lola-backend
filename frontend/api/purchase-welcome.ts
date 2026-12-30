@@ -17,7 +17,7 @@
  */
 
 import {
-  LOCATION_ID, alertTy, clip, emailOk, esc, ghl, logFailure, readBody, usPhone,
+  LOCATION_ID, SENDER, alertTy, clip, emailOk, esc, ghl, logFailure, readBody, usPhone,
   type Env,
 } from './_hl.js';
 
@@ -101,7 +101,7 @@ export async function welcome(p: Purchase, env: Env) {
   if (!emailed) {
     try {
       const m = welcomeEmail(firstName, p.sessionId);
-      await ghl(token, '/conversations/messages', { type: 'Email', contactId, ...m }, '2021-04-15');
+      await ghl(token, '/conversations/messages', { type: 'Email', contactId, emailFrom: SENDER, ...m }, '2021-04-15');
       emailed = true;
     } catch (e: any) {
       logFailure('welcome email failed', e);
