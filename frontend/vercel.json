@@ -210,6 +210,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/old-home", "destination": "https://www.coachtyleads.com/" },
     {
       "source": "/lp/pressure-washing-seo-tampa",
       "destination": "/lp/pressure-washing-seo-tampa.html"

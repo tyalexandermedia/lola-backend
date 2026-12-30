@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>phone check</title><style>body{margin:0;background:#666;font:16px sans-serif;color:#fff}iframe{border:0;background:#fff;display:block}#w{padding:6px}</style>
+<div id=w>counting</div><div style="display:flex;gap:20px"><iframe id=f width=390 height=780></iframe><iframe id=g width=360 height=780></iframe><iframe id=h width=390 height=780></iframe></div>
+<script>
+const q=new URLSearchParams(location.search),p=q.get('p')||'/',y=+q.get('y')||0;f.src=p;g.src=p;h.src=p;
+const go=(e,o)=>e.onload=()=>setTimeout(()=>{const w=e.contentWindow;let i=0;const s=()=>{w.scrollTo({top:Math.min(i,y+o),behavior:'instant'});if(i<y+o){i+=400;setTimeout(s,60)}};s()},1200);go(f,0);go(g,0);go(h,760);
+const cnt=async u=>{const d=new DOMParser().parseFromString(await(await fetch(u)).text(),'text/html');d.querySelectorAll('script,style,noscript').forEach(x=>x.remove());const r=d.getElementById('root')||d.body;const n=e=>{const c=e.cloneNode(true);const t=document.createTreeWalker(c,4);let s='';while(t.nextNode())s+=' '+t.currentNode.data;return s.trim().split(/\s+/).filter(x=>/[A-Za-z0-9]/.test(x)).length};const all=n(r);r.querySelectorAll('details').forEach(x=>[...x.children].forEach(c=>{if(c.tagName!=='SUMMARY')c.remove()}));return all+' in all, '+n(r)+' unfolded, buttons to price '+r.querySelectorAll('a[href="/price"]').length};
+(async()=>{w.textContent='NEW '+await cnt('/')+' | LIVE '+await cnt('/old-home')})();
+</script>
