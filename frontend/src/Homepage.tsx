@@ -118,7 +118,7 @@ function Hero() {
               />
               <p className="text-[15px] font-semibold leading-tight text-[#FFFFFF]">
                 {FOUNDER.knownAs}
-                <span className="block font-medium text-[#F4D47C]">Marketing for Tampa Bay contractors</span>
+                <span className="block font-medium text-[#F4D47C]">Marketing for Florida contractors</span>
               </p>
             </div>
 

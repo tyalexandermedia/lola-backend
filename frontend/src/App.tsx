@@ -360,7 +360,7 @@ function SiteFooter({ route }: { route: Route }) {
             </span>
           </a>
           <p className="mt-2 max-w-[260px] text-[12px] leading-[1.55] text-ink-3">
-            Websites, Google and lead follow-up, done for you, for Tampa Bay
+            Websites, Google and lead follow-up, done for you, for Florida
             home-service contractors.
           </p>
           {/* #5A5F68 on #0A0A0B is 3.08:1 — below the 4.5:1 AA minimum for
