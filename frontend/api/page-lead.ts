@@ -21,7 +21,7 @@ import {
   type Env,
 } from './_hl.js';
 
-const PAY_LINK = '';
+const PAY_LINK = 'https://buy.stripe.com/3cI9AScumdVdeU1f1L3oA0d';
 
 /** Trades and places that already have a client. Tampa Bay soft wash, for now.
  *  Same six counties as lib/checkoutPlan.ts on pay-on-site-preview: change both. */
