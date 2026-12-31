@@ -441,7 +441,7 @@ function HomeFooter() {
         ))}
       </ul>
       <p className="mt-3 text-[13px] leading-[1.6] text-ink-3">
-        © 2026 Ty Alexander Traufield · Coach Ty Leads · St. Pete, serving all of Tampa Bay
+        © 2026 Ty Alexander Traufield · Coach Ty Leads · St. Pete, Florida
       </p>
     </footer>
   );
