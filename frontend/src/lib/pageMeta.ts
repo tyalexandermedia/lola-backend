@@ -168,16 +168,13 @@ const pick = (src: ReadonlyArray<{ q: string; a: string }>, qs: string[]) =>
     return hit;
   });
 
-/** Homepage (one-offer funnel, Dec 10): only what a buyer asks right
- *  before booking. Dec 28: opens with "is this software?" and "what do I do?". The price itself is on the page, so no cost question. */
+/** Homepage: only what a buyer asks right before getting a price. Dec 29: cut
+ *  from six to four with the rest of the page. The price itself is on the page,
+ *  so no cost question; trades and agency costs are answered on /pricing. */
 export const HOME_QA = [
   ...pick(BRAND_QA, ['Is this software I have to run?', 'What do I have to do?']),
   ...pick(AI_QA, ['How long does local SEO take to work?']),
-  ...pick(BRAND_QA, [
-    'What kinds of businesses does Coach Ty Leads work with?',
-    'Can you actually guarantee leads?',
-    'Why does it cost so much less than a $5,000/month agency?',
-  ]),
+  ...pick(BRAND_QA, ['Can you actually guarantee leads?']),
 ];
 
 /** The three a Growth Score visitor is actually asking. */

@@ -344,13 +344,12 @@ function SiteFooter({ route }: { route: Route }) {
   // global one (admin / report dashboards / interactive tools).
   const HIDE = new Set(['admin', 'admin-hq', 'admin-calls', 'admin-revenue', 'report', 'client-report', 'lead-gen', 'swarm', 'start', 'brief']);
   if (HIDE.has(route.name)) return null;
+  // Dec 29: the homepage has one path, so its footer is one short row. The
+  // full directory stays on every other page, one tap away through these.
+  if (route.name === 'home') return <HomeFooter />;
 
   return (
-    // Flush under the homepage's closing band: both are surface-2, and the
-    // default mt-12 left a strip of paper between two grey blocks — measured
-    // as a 233px void on a phone. Other routes end in a rounded card and keep
-    // the gap.
-    <footer className={`no-print ${route.name === 'home' ? 'mt-0' : 'mt-12'} border-t border-gold/15 bg-surface-2 pb-24 pt-8 sm:pb-12 sm:pt-12`}>
+    <footer className={`no-print mt-12 border-t border-gold/15 bg-surface-2 pb-24 pt-8 sm:pb-12 sm:pt-12`}>
       <div className="mx-auto grid max-w-[1120px] grid-cols-2 gap-x-6 gap-y-6 px-5 sm:grid-cols-4 sm:gap-8 sm:px-6">
         <div className="col-span-2 sm:col-span-1">
           {/* min-h-[44px]: measured 27px tall on a 390px viewport. */}
@@ -416,6 +415,34 @@ function SiteFooter({ route }: { route: Route }) {
       <div className="mx-auto mt-6 max-w-[1120px] border-t border-white/[0.04] px-5 pt-4 text-center text-[11px] leading-[1.6] text-ink-4 sm:px-6">
         <p>© 2026 Ty Alexander Traufield · Coach Ty Leads · Tampa Bay</p>
       </div>
+    </footer>
+  );
+}
+
+const HOME_FOOTER_LINKS: ReadonlyArray<[label: string, href: string]> = [
+  ['Pricing', '/pricing'],
+  ['Our work', '/work'],
+  ['Case studies', '/case-studies'],
+  ['Free Growth Score', '/growth-score'],
+  ['Compare', '/vs'],
+  ['Industries', '/lp/industries'],
+];
+
+function HomeFooter() {
+  return (
+    <footer className="no-print border-t border-gold/15 bg-surface-2 px-5 pb-28 pt-7 text-center sm:pb-10">
+      <ul className="mx-auto flex max-w-[720px] flex-wrap justify-center gap-x-5">
+        {HOME_FOOTER_LINKS.map(([label, href]) => (
+          <li key={href}>
+            <a href={href} className="inline-flex min-h-[44px] items-center text-[14px] text-ink-2 underline-offset-2 transition hover:text-gold hover:underline">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-[13px] leading-[1.6] text-ink-3">
+        © 2026 Ty Alexander Traufield · Coach Ty Leads · St. Pete, serving all of Tampa Bay
+      </p>
     </footer>
   );
 }
@@ -487,10 +514,9 @@ function useOnScreen(ids: string[]): boolean {
  */
 function MobileStickyCTA({ route }: { route: Route }) {
   const STICKY_ROUTES = new Set(['home', 'pricing', 'vs', 'vs-hub', 'methodology', 'case-study', 'case-studies-index']);
-  // Dec 13: on the homepage the bar steps aside while the hero's own book
-  // button or the calendar itself is on screen, so a phone never shows two
-  // identical gold buttons at once or covers the calendar's last row.
-  const covered = useOnScreen(route.name === 'home' ? ['hero-cta', 'book'] : []);
+  // On the homepage the bar steps aside while one of the page's own Get my
+  // price buttons is on screen, so a phone never shows two of them at once.
+  const covered = useOnScreen(route.name === 'home' ? ['hero-cta', 'home-video', 'offer-cta', 'final-cta'] : []);
   if (!STICKY_ROUTES.has(route.name)) return null;
 
   // Self-serve, not scheduled. The gold button used to open a calendar — the
@@ -502,8 +528,8 @@ function MobileStickyCTA({ route }: { route: Route }) {
   // readers still in the pitch to /pricing and readers already on the offer to
   // the pre-filled text, so the button always advances the sale.
   const buyHref = startHref(route.name === 'pricing');
-  // The homepage sells one thing (Dec 10): its bar has one gold button that
-  // books the call on the page, plus the text-Ty square.
+  // The homepage sells one thing: its bar has one gold button to /price, plus
+  // the text-Ty square.
   const funnel = route.name === 'home';
 
   return (
@@ -551,7 +577,7 @@ function MobileStickyCTA({ route }: { route: Route }) {
             screen readers, since an emoji alone announces as "envelope". */}
         <a
           href={route.name === 'home'
-            ? startSmsHref(`Hi ${FOUNDER.knownAs}, I'd like to book a free call.`)
+            ? startSmsHref(`Hi ${FOUNDER.knownAs}, I have a question about your service.`)
             : startSmsHref()}
           aria-label={`Text ${FOUNDER.knownAs} directly at ${FOUNDER.phoneDisplay}`}
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-gold/40 bg-white/[0.02] text-gold transition-transform duration-150 ease-press active:scale-[0.97]"
@@ -601,8 +627,7 @@ function Header({ bare = false, funnel = false }: { bare?: boolean; funnel?: boo
         {/* Plain sentence-case labels at a legible size — the previous nav was
             12px UPPERCASE with letter-spacing, which reads as a tech product and
             is harder to scan for the audience (busy owners on a phone). */}
-        {/* Homepage is a one-ask funnel (Dec 10): the only header control
-            books the call, on the page itself. */}
+        {/* Homepage is a one-ask funnel: the only header control is the price. */}
         {bare ? null : funnel ? (
           <a
             href="/price"
