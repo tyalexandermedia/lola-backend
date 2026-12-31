@@ -46,7 +46,7 @@ BASE_URL = os.getenv("VITE_SITE_ORIGIN", "https://www.coachtyleads.com").rstrip(
 # secret; the Stripe API keys live in Railway.
 CHECKOUT_URL = "https://buy.stripe.com/00w3cu8e6g3lcLTcTD3oA0c"
 PHONE = "+1-727-300-6573"
-EMAIL = "ty@tyalexandermedia.com"
+EMAIL = "ty@coachtyleads.com"
 
 # One flagship plan (source of truth: docs/PRICING.md): the Done-For-You Plan
 # ($497/mo + a one-time setup from $497, with a conversion-focused website built

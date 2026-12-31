@@ -22,8 +22,7 @@ const DEFAULT_ALERT_EMAIL = 'ty@coachtyleads.com';
  * Sender on emails to buyers and visitors. Without it HighLevel signs them
  * with the account's name, "Ty Alexander Media", which they don't know.
  */
-// Kept apart from the alert address: moving alerts must not change who emails come from.
-export const SENDER = 'Coach Ty Leads <ty@tyalexandermedia.com>';
+export const SENDER = 'Coach Ty Leads <ty@coachtyleads.com>';
 
 const ALLOWED_HOST = /(^|\.)coachtyleads\.com$|^lola-[a-z0-9-]+\.vercel\.app$|^localhost$/;
 

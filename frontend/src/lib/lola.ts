@@ -40,7 +40,7 @@ export const FOUNDER = {
    *  surfaces where a client would reach for it. */
   phone: '+1-727-300-6573',
   phoneDisplay: '(727) 300-6573',
-  email: 'ty@tyalexandermedia.com',
+  email: 'ty@coachtyleads.com',
   // No `calendar` field on purpose. Ty doesn't sell on calls, and a booking URL
   // sitting in the founder record is how one keeps reappearing in new CTAs.
 } as const;

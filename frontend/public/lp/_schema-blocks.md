@@ -14,7 +14,7 @@ Edit here, then sync into each HTML file.
   "image": "https://lola.tyalexandermedia.com/coach-ty.jpg",
   "url": "https://tyalexandermedia.com",
   "telephone": "+1-727-300-6573",
-  "email": "ty@tyalexandermedia.com",
+  "email": "ty@coachtyleads.com",
   "priceRange": "$397/month",
   "address": {
     "@type": "PostalAddress",
@@ -55,7 +55,7 @@ Edit here, then sync into each HTML file.
   "jobTitle": "Founder, Local SEO Strategist",
   "image": "https://lola.tyalexandermedia.com/coach-ty.jpg",
   "url": "https://tyalexandermedia.com",
-  "email": "ty@tyalexandermedia.com",
+  "email": "ty@coachtyleads.com",
   "telephone": "+1-727-300-6573",
   "address": { "@type": "PostalAddress", "addressLocality": "Tampa Bay", "addressRegion": "FL", "addressCountry": "US" },
   "sameAs": ["https://www.instagram.com/tyalexandermedia"],
