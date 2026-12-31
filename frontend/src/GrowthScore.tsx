@@ -340,6 +340,7 @@ export default function GrowthScore() {
           void saveSiteLead({
             ...lead,
             kind: 'score_done',
+            consent,
             score: data.total_score,
             reportUrl: `${SITE_ORIGIN}/r/${encodeURIComponent(auditId)}`,
           });

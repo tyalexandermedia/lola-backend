@@ -37,7 +37,7 @@
  * src/lib/instantPrice.ts.
  */
 
-import { LOCATION_ID, PIPELINE, alertTy, clip, esc, ghl, logFailure, originAllowed, readBody, type Env } from './_hl.js';
+import { LOCATION_ID, PIPELINE, SENDER, alertTy, clip, esc, ghl, logFailure, originAllowed, readBody, type Env } from './_hl.js';
 
 type Kind = 'quote' | 'start';
 
@@ -186,7 +186,7 @@ export async function saveLead(l: LeadInput, env: Env) {
       await ghl(
         token,
         '/conversations/messages',
-        { type: 'Email', contactId, subject: m.subject, html: m.html, ...(bcc ? { emailBcc: [bcc] } : {}) },
+        { type: 'Email', contactId, emailFrom: SENDER, subject: m.subject, html: m.html, ...(bcc ? { emailBcc: [bcc] } : {}) },
         '2021-04-15',
       );
       emailed = true;
