@@ -15,14 +15,15 @@ export const PIPELINE = {
   proposal: 'ad84c8f5-9847-4cae-a935-7f0e168c8474',
 };
 
-/** The address already published in the site footer and src/lib/lola.ts. */
-const DEFAULT_ALERT_EMAIL = 'ty@tyalexandermedia.com';
+/** Where new-lead and new-client alerts go. */
+const DEFAULT_ALERT_EMAIL = 'ty@coachtyleads.com';
 
 /**
  * Sender on emails to buyers and visitors. Without it HighLevel signs them
  * with the account's name, "Ty Alexander Media", which they don't know.
  */
-export const SENDER = `Coach Ty Leads <${DEFAULT_ALERT_EMAIL}>`;
+// Kept apart from the alert address: moving alerts must not change who emails come from.
+export const SENDER = 'Coach Ty Leads <ty@tyalexandermedia.com>';
 
 const ALLOWED_HOST = /(^|\.)coachtyleads\.com$|^lola-[a-z0-9-]+\.vercel\.app$|^localhost$/;
 
