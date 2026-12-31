@@ -124,7 +124,7 @@ export function pageEmail(l: PageLead, area: Area): { subject: string; html: str
       `<p>Hi ${esc(l.firstName)},</p>`,
       `<p>Here's the sample you made for ${esc(l.business)}: <a href="${esc(sampleUrl(l))}">open your page</a>. Show it to whoever you decide things with.</p>`,
       next,
-      '<p>Ty<br>Coach Ty Leads</p>',
+      '<p>Ty<br>Coach Ty Leads<br>ty@coachtyleads.com</p>',
     ].join('\n'),
   };
 }

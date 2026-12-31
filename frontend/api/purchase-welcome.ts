@@ -69,7 +69,7 @@ export function welcomeEmail(firstName: string, sessionId: string): { subject: s
       `<p><a href="${esc(form)}"><b>Fill in the setup form</b></a></p>`,
       "<p>If you already filled it in, you're all set. You'll look over a preview before anything goes live.</p>",
       '<p>Questions? Text me at (727) 300-6573.</p>',
-      '<p>Ty<br>Coach Ty Leads</p>',
+      '<p>Ty<br>Coach Ty Leads<br>ty@coachtyleads.com</p>',
     ].join('\n'),
   };
 }

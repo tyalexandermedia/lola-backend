@@ -119,7 +119,7 @@ export function siteNote(l: SiteLead): string {
 /** The copy the person gets, or null when there is nothing to send. */
 export function siteEmail(l: SiteLead): { subject: string; html: string } | null {
   if (!l.email) return null;
-  const sign = ['<p>Questions? Text me at (727) 300-6573.</p>', '<p>Ty<br>Coach Ty Leads</p>'];
+  const sign = ['<p>Questions? Text me at (727) 300-6573.</p>', '<p>Ty<br>Coach Ty Leads<br>ty@coachtyleads.com</p>'];
   if (l.kind === 'score_done') {
     if (!l.consent || !l.reportUrl) return null;
     return {
